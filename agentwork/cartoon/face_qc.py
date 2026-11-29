@@ -45,6 +45,9 @@ qs.pop("brow_drop", None)
 # hardware pick and score "no pupils" for a rig that is fine.
 qs.pop("take", None)
 qs.pop("accents", None)
+# The stance is a POSE, not rig hardware: a shifted torso and a counter-shifted head
+# would score the pose in the anatomy gate, and the brow/pupil bands are absolute rows.
+qs.pop("sway", None)
 qpath = os.path.join(os.path.dirname(SJ), "session_qc.json")
 json.dump(qs, open(qpath, "w"))
 os.makedirs(OUTDIR, exist_ok=True)
