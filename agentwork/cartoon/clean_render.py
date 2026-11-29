@@ -112,15 +112,28 @@ ROOT = [0.0, 0.0, 0.0]  # head-centered rig, body below
 # torso + legs + feet (STATIC)
 torso = box("torso", (0, 0, 0.30), (0.50, 0.34, 0.62), body_m)
 TORSO_Z = 0.62
-box("hip", (0, 0, -0.34), (0.46, 0.30, 0.14), acc_m)
+hip = box("hip", (0, 0, -0.34), (0.46, 0.30, 0.14), acc_m)
+# Stance group: what a weight shift moves (Garcia, 2026-11-29). The upper torso and
+# the shoulders carry most of the read; the thin hip band follows at a third so the
+# waist does not tear; legs and feet stay planted (a planted foot is where the weight
+# GOES). Each entry: (object, base location, x-follow, roll-factor).
+STANCE = [(torso, torso.location.copy(), 1.0, 1.0, 0.0),
+          (hip, hip.location.copy(), 0.35, -0.55, 0.0)]
 for side in (-1, 1):
     box("leg_%d" % side, (side * 0.24, 0, -0.72), (0.17, 0.19, 0.42), body_m)
     box("foot_%d" % side, (side * 0.24, -0.10, -1.12), (0.20, 0.30, 0.13), dark_m)
     # arms touch the torso (inner edge 0.51 vs torso edge 0.50 = 1.7 px contact).
     # At x=0.80 they read as detached sleeves floating beside the body — measured
     # 26 px of background between arm and torso on the full frame 2026-11-25.
-    box("arm_%d" % side, (side * 0.66, 0, 0.32), (0.15, 0.17, 0.56), arm_m)
-    box("hand_%d" % side, (side * 0.66, 0, -0.24), (0.17, 0.18, 0.15), skin_m)
+    _arm = box("arm_%d" % side, (side * 0.66, 0, 0.32), (0.15, 0.17, 0.56), arm_m)
+    _hand = box("hand_%d" % side, (side * 0.66, 0, -0.24), (0.17, 0.18, 0.15), skin_m)
+    # The arm rolls with the torso about its OWN centre, so at the arm's top its
+    # inner edge walks ~2-3 px off the leaning torso and a hairline of background
+    # shows (measured at row 440 on the first stance probe: runs 141-191 / 194-363 /
+    # 366-416 = a 2-3 px gap each side). A 2.5 px inward drift while swayed closes it
+    # without changing the rest contact.
+    STANCE.append((_arm, _arm.location.copy(), 1.0, 1.0, -side * 0.015))
+    STANCE.append((_hand, _hand.location.copy(), 1.0, 1.0, -side * 0.015))
 
 # head
 HEAD_PARTS = []  # (object, base_z) — the whole head group can breathe together
@@ -172,6 +185,13 @@ elif feat == "crown":
         head_part(box("crown_%d" % side, (side * 0.30, 0, 2.06), (0.09, 0.12, 0.30), acc_m))
     head_part(box("crown_base", (0, 0, 1.98), (0.72, 0.55, 0.10), acc_m))
 
+# Rest columns for the head group, so the stance counter-shift is an offset, not a
+# reset. Built AFTER the silhouette feature so every head part is in the table.
+HD_X0 = {o.name: o.location.x for o, _ in HEAD_PARTS}
+for _b in BROWS:
+    HD_X0[_b.name] = _b.location.x
+HD_X0[mouth.name] = mouth.location.x
+
 # ---------- set: stage line + contact shadow (staging law) ----------
 # A character with no ground line floats. One thin stage line just under the
 # feet plus a shadow ellipse behind them reads as standing, and it never
@@ -215,6 +235,15 @@ DROP0, DROP1 = int(_BD[0]), int(_BD[1])
 # the button's expression change is a BROW POP: the same lift at 2.4x, which reads
 # as one clear change instead of a 3 px slide nobody sees.
 BROW_POP = float(os.environ.get("BROW_POP_MULT", "2.4"))
+
+# ---------- stance / weight shift (Garcia + Mendenhall, 2026-11-29) ----------
+# The driver writes a per-frame `sway` 0..1 in a quiet pause. Body shifts and rolls,
+# head counter-shifts a quarter of it so it stays level and inside the fixed face crop
+# (Vilppu: the shift "extends to the neck and head, going up, which tends to move in
+# the opposite direction again").
+SWAY_X = float(os.environ.get("SWAY_X", "0.055"))      # 0.055 world = 9.3 px @540x960
+SWAY_ROLL = float(os.environ.get("SWAY_ROLL", "2.2"))  # degrees, screen-plane lean
+SWV = S.get("sway") or []
 # ---------- character take on the button (School of Motion, 2026-11-28) ----------
 # Four poses: start -> ANTICIPATION (the opposite of the accent: head DOWN, eyes
 # closing) -> 1-frame POP to the accent (head up, eyes open, brow pop) -> SETTLE (a
@@ -352,6 +381,22 @@ for i in range(_FROM, _TO):
     # slow push-in across the clip: 1.4% of frame — enough to stop the shot
     # reading as a locked-off slab, too small to notice as a move
     cam.ortho_scale = CAM_O - 0.08 * (i / max(1, N - 1))
+    # ---- stance: body shifts and rolls, head counter-shifts ----
+    _sv = float(SWV[i]) if i < len(SWV) else 0.0
+    _hx = -0.28 * SWAY_X * _sv
+    for _o, _bl, _fx, _fr, _dxe in STANCE:
+        _o.location.x = _bl.x + SWAY_X * _fx * _sv + _dxe * _sv
+        _o.rotation_euler.y = math.radians(SWAY_ROLL * _fr * _sv)
+    if _sv:
+        for _o, _z0 in HEAD_PARTS:
+            if _o.name.startswith("pupil_"):
+                continue                    # pupils own their own x (gaze darts)
+            _o.location.x = HD_X0[_o.name] + _hx
+        for _b in BROWS:
+            _b.location.x = HD_X0[_b.name] + _hx
+        mouth.location.x = HD_X0[mouth.name] + _hx
+        for p in PUPS:
+            p.location.x += _hx
     if LIVING:
         for _o, _z0 in HEAD_PARTS:
             _o.location.z = _z0 + _hp
