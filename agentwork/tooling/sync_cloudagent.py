@@ -21,7 +21,8 @@ from huggingface_hub import HfApi
 from huggingface_hub.utils import HfHubHTTPError
 
 REPO = "WaefreBeorn/cloudagent"
-ROOTS = ["/opt/data/work", "/opt/data/shitpost-box/cartoons", "/opt/data/shitpost-box/brainrot"]
+ROOTS = ["/opt/data/work", "/opt/data/shitpost-box/cartoons", "/opt/data/shitpost-box/brainrot",
+         "/opt/data/shitpost-box/fruit", "/opt/data/shitpost-box/mixed_world"]
 MANIFEST = "/opt/data/work/cloudagent_manifest.json"
 STAGE = "/opt/data/cache/cloudagent_staging"
 EXTS = {".mp4", ".mov", ".wav", ".mp3", ".m4a", ".png", ".jpg", ".gif", ".webp"}
