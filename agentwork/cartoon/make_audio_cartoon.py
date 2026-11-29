@@ -395,6 +395,53 @@ if _still[1] - _still[0] >= 6 and float(os.environ.get("STILL_REST", "0") or 0) 
     print("STILL REST clamp %d-%d (ramp in from %d, out to %d) to %.2f" % (
         _sa, _sb, _j0, min(N, _sb + _rout), _rest), flush=True)
 
+# ---------- gaze darts: interior monologue (Sintay + Kelly, 2026-11-29) ----------
+# The rig could hold a pose and flap a jaw, but the pupils never left centre, so the
+# character had no thought process on screen. Kelly: subtext drives "searching eye
+# movements"; Sintay: the acting lives in the BUSINESS inside a major pose. A dart is
+# authored in a vocal gap (one action at a time — the mouth owns the loud frames),
+# translated in X only, and snapped back before the next word so the eyes are on the
+# viewer when the line lands. Three darts maximum: uniform darts are chatter.
+gaze = [0.0] * N
+_ws = sorted(words, key=lambda w: w[1])
+_gaps = []
+for _p, _q in zip(_ws[:-1], _ws[1:]):
+    _gl = _q[1] - _p[2]
+    if _gl >= 0.55:
+        _gaps.append((_gl, _p[2], _q[1]))
+_gaps.sort(reverse=True)
+_nd = 0
+for _gl, _ga, _gb in _gaps[:5]:
+    _f0 = int(round((_ga + 0.08) * FPS))
+    _f1 = int(round((_gb - 0.10) * FPS))
+    if _f1 - _f0 < 5:
+        continue
+    _mid = (_f0 + _f1) // 2
+    if (_still[1] > _still[0] and _still[0] - 2 <= _mid < _still[1]) or (TAKE[1] > TAKE[0] and _mid >= TAKE[0]):
+        continue          # the freeze and the take own their frames
+    # One action at a time: a dart under a loud band envelope (an instrumental fill
+    # keeps the jaw flapping with nobody singing) competes with the mouth. Measured
+    # mean opening in the window decides; > 0.45 is a talking frame, not a thinking one.
+    _mm = sum(mouth[_f0:_f1 + 1]) / float(max(1, _f1 - _f0 + 1))
+    if _mm > 0.45:
+        print("GAZE skip gap %.2fs at %.2f (mouth mean %.2f)" % (_gl, _ga, _mm), flush=True)
+        continue
+    _d = 1.0 if _nd % 2 == 0 else -1.0
+    _h1 = min(_f1, _f0 + 2 + int(round(min(_gl - 0.30, 0.70) * FPS)))
+    for _j in range(_f0, _f1):
+        if _j < _f0 + 2:                      # 2-frame lead into the dart
+            gaze[_j] = _d * 0.55 * (_j - _f0 + 1) / 2.0
+        elif _j < _h1:                        # hold off-camera (the thinking pose)
+            gaze[_j] = _d
+        else:                                 # 3-frame snap back to the viewer
+            gaze[_j] = _d * max(0.0, 1.0 - (_j - _h1 + 1) / 3.0)
+    _nd += 1
+    if _nd >= 3:
+        break
+print("GAZE darts %d at gaps %s (frames %s)" % (
+    _nd, [round(g[0], 2) for g in _gaps[:3]],
+    [i for i, v in enumerate(gaze) if abs(v) > 0.9][:6]), flush=True)
+
 def caption_at(t):
     gi = 0
     for k, g in enumerate(groups):
@@ -449,7 +496,7 @@ bg, bg2 = BGS[brot % len(BGS)]
 bg = shift(bg, hue * 0.4); bg2 = shift(bg2, hue * 0.4)
 
 session = dict(w=W, h=H, fps=FPS, nframes=N, mouth=mouth, char=ch, bg=bg, bg2=bg2,
-               still=_still, brow_pop=_drop, accents=_acc, take=TAKE)
+               still=_still, brow_pop=_drop, accents=_acc, take=TAKE, gaze=gaze)
 sd = os.path.join(ROOT, "cache", "session_%s.json" % BASE)
 os.makedirs(os.path.dirname(sd), exist_ok=True)
 json.dump(session, open(sd, "w"))
