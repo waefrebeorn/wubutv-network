@@ -442,6 +442,52 @@ print("GAZE darts %d at gaps %s (frames %s)" % (
     _nd, [round(g[0], 2) for g in _gaps[:3]],
     [i for i, v in enumerate(gaze) if abs(v) > 0.9][:6]), flush=True)
 
+# ---------- stance / weight shift (Garcia, 2026-11-29) ----------
+# A symmetric, dead-centred standing figure reads as a mannequin. Garcia: the CG over
+# one foot shifts weight, hips rise on that side and shoulders drop (contrapposto), and
+# the upper torso counter-shifts so the body does not tip — Vilppu: the shift "extends
+# to the neck and head, going up, which tends to move in the opposite direction again".
+# Mendenhall: a weight shift is a KEY POSE, "even if you are just animating a weight
+# shift" every part of the body changes.
+#
+# This rig cannot reframe (the face gates measure a fixed crop), but it does not need
+# to: the head stays level and inside the crop while the body moves under it. One
+# shift per clip, authored in a PAUSE whose band envelope is quiet (one action at a
+# time), 10 frames of 70% ease-out, then held — that is the second major pose.
+sway = [0.0] * N
+_sw_gap = None
+for _p, _q in zip(_ws[:-1], _ws[1:]):
+    _gl = _q[1] - _p[2]
+    if _gl < 0.70 or _p[2] < 0.22 * DUR:
+        continue
+    _f0 = int(round((_p[2] + 0.10) * FPS))
+    _f1 = int(round((_q[1] - 0.15) * FPS))
+    if _f1 - _f0 < 4:
+        continue
+    if _still[1] > _still[0] and _f0 < _still[1] + 6 and _f1 > _still[0] - 6:
+        continue                                  # the freeze owns its frames
+    if TAKE[1] > TAKE[0] and _f1 >= TAKE[0] - 4:
+        continue                                  # the take owns the button
+    _mm = sum(mouth[_f0:_f1 + 1]) / float(max(1, _f1 - _f0 + 1))
+    if _mm > 0.45:
+        print("SWAY skip gap %.2fs at %.2f (mouth mean %.2f)" % (_gl, _p[2], _mm), flush=True)
+        continue
+    if any(abs(_j - (_f0 + _f1) // 2) < 26 for _j, v in enumerate(gaze) if v):
+        continue                                  # a dart and a stance both own a pause
+    if _sw_gap is None or _gl > _sw_gap[0]:
+        _sw_gap = (_gl, _p[2], _f0, _f1)
+if _sw_gap is not None:
+    _gl, _ga, _f0, _f1 = _sw_gap
+    _ramp = 10
+    _s0 = max(_f0, 2)
+    for _j in range(_s0, N):
+        _u = min(1.0, (_j - _s0 + 1) / float(_ramp))
+        sway[_j] = 1.0 - (1.0 - _u) ** 2.2        # 70% ease-out: settle, do not snap
+    print("SWAY %.2fs gap at %.2f -> frames %d..%d ramp, held to end %d"
+          % (_gl, _ga, _s0, _s0 + _ramp, N), flush=True)
+else:
+    print("SWAY no quiet pause found: stance held at rest", flush=True)
+
 def caption_at(t):
     gi = 0
     for k, g in enumerate(groups):
@@ -496,7 +542,8 @@ bg, bg2 = BGS[brot % len(BGS)]
 bg = shift(bg, hue * 0.4); bg2 = shift(bg2, hue * 0.4)
 
 session = dict(w=W, h=H, fps=FPS, nframes=N, mouth=mouth, char=ch, bg=bg, bg2=bg2,
-               still=_still, brow_pop=_drop, accents=_acc, take=TAKE, gaze=gaze)
+               still=_still, brow_pop=_drop, accents=_acc, take=TAKE, gaze=gaze,
+               sway=sway)
 sd = os.path.join(ROOT, "cache", "session_%s.json" % BASE)
 os.makedirs(os.path.dirname(sd), exist_ok=True)
 json.dump(session, open(sd, "w"))
