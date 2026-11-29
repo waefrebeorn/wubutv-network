@@ -141,6 +141,9 @@ for side in (-1, 1):
     b = box("brow_%d" % side, (ex, -0.652, 1.55), (0.17, 0.02, 0.032), dark_m)
     EYES.append(e); PUPS.append(p); BROWS.append(b)
 BROW_Z = 1.55
+# Pupils keep their rest column so a gaze dart can translate them without losing the
+# plate (Sintay "business in the hold" + Kelly "interior monologue", 2026-11-29).
+PUP_X0 = {p.name: p.location.x for p in PUPS}
 
 # mouth: dark horizontal opening, anchored at top (jaw drops from upper lip line)
 MOUTH_TOP = 1.20
@@ -225,6 +228,17 @@ TK_ANT, TK_ACC, TK_SET = -0.024, 0.042, 0.026     # world units (4.0 / 7.1 / 4.4
 # The envelope detector below needs six quiet frames before a word; a music bed has
 # none (measured 0 onsets on two Suno cuts). The driver also sends word-gap onsets.
 ACC = [int(f) for f in (S.get("accents") or [])]
+# ---------- gaze darts (Sintay / Kelly, 2026-11-29) ----------
+# The only piece of face hardware nothing drove: pupils sat centred for the whole
+# clip, so the character had no interior life. A dart is authored in the GAPS (the
+# mouth owns the loud frames) and translated in X only, so it cannot cross the face,
+# rotate a brow, or move the head out of a measurement crop.
+GZ = [float(v) for v in (S.get("gaze") or [])]
+GAZE_X = float(os.environ.get("GAZE_X", "0.045"))   # world; 0.045 = 7.6 px at 540x960
+if GZ:
+    _dg = [i for i, v in enumerate(GZ) if abs(v) > 0.01]
+    print("GAZE darts %d frames, peak %.2f (%d px)" % (
+        len(_dg), max(abs(v) for v in GZ), round(max(abs(v) for v in GZ) * GAZE_X * 169)))
 if STILL1 > STILL0:
     print("STILL window %d-%d (%.2fs)" % (STILL0, STILL1, (STILL1 - STILL0) / FPS))
 if DROP1 > DROP0:
@@ -328,6 +342,13 @@ for i in range(_FROM, _TO):
         e.scale.z = ez
     for p in PUPS:
         p.scale.z = pz
+    _gv = GZ[i] if i < len(GZ) else 0.0
+    if _gv:
+        for p in PUPS:
+            p.location.x = PUP_X0[p.name] + GAZE_X * _gv
+    else:
+        for p in PUPS:
+            p.location.x = PUP_X0[p.name]
     # slow push-in across the clip: 1.4% of frame — enough to stop the shot
     # reading as a locked-off slab, too small to notice as a move
     cam.ortho_scale = CAM_O - 0.08 * (i / max(1, N - 1))
