@@ -19,13 +19,28 @@ WJ = sys.argv[6] if len(sys.argv) > 6 else os.path.splitext(SRC)[0] + "_words.js
 
 dur = END - START
 fade_at = max(0.0, dur - 0.7)
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "%0.3f" % START, "-t", "%0.3f" % dur,
-                "-i", SRC, "-af", "afade=t=out:st=%0.3f:d=0.7" % fade_at,
-                "-ac", "2", "-ar", "44100", OUT], check=True)
 
 src = json.load(open(WJ))
 if isinstance(src, dict):
     src = src.get("words", src.get("segments", []))
+# The fade must start AFTER the last lyric. A fade that begins under the final word
+# makes the segment filter drop that word as a hallucinated tail (measured: a 1.6 s
+# fade at 37.9 s deleted "whenever we want" from a lyric ending at 39.14 s).
+_last_end = 0.0
+for w in src:
+    if isinstance(w, dict):
+        w = [w.get("word", w.get("text", "")), w["start"], w["end"]]
+    if float(w[2]) <= END:
+        _last_end = max(_last_end, float(w[2]) - START)
+if _last_end + 0.75 > fade_at:
+    fade_at = min(dur - 0.05, _last_end + 0.05)
+    if fade_at < dur - 0.25:
+        print("FADE moved to %.2f (last word ends %.2f): cut ends sooner than 0.7 s after "
+              "the lyric -- extend END next time" % (fade_at, _last_end))
+
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "%0.3f" % START, "-t", "%0.3f" % dur,
+                "-i", SRC, "-af", "afade=t=out:st=%0.3f:d=%0.3f" % (fade_at, max(0.15, dur - fade_at)),
+                "-ac", "2", "-ar", "44100", OUT], check=True)
 words = []
 for w in src:
     if isinstance(w, dict):
