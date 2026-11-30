@@ -541,9 +541,34 @@ BGS = [
 bg, bg2 = BGS[brot % len(BGS)]
 bg = shift(bg, hue * 0.4); bg2 = shift(bg2, hue * 0.4)
 
+# ---------- second framing: cut to a head-and-shoulders close-up ----------
+# The rig's full-body framing has no room for a zoom (title rows 14-78, caption band
+# from 715), so the second MAJOR pose is a CUT: the freeze plays wide, the button
+# plays on the face. Cut on the take's anticipation so the dip/pop/settle read in the
+# close-up. Guarded so each shot owns at least a third / 1.2 s of the clip.
+_shot_cut = 0
+if TAKE[1] > TAKE[0]:
+    _shot_cut = int(TAKE[0])
+elif _acc:
+    # No authored freeze on this cut (the music bed keeps the band envelope loud
+    # through every gap), so the close-up opens on the BUTTON LINE: the last word-gap
+    # accent, i.e. the line that starts after the written pause and ends the picture.
+    _shot_cut = int(_acc[-1])
+elif _still[1] > _still[0]:
+    _shot_cut = int(_still[1])
+if _shot_cut < int(0.35 * N) or _shot_cut > N - int(1.2 * FPS):
+    if _shot_cut:
+        print("SHOT cut refused (%d frames): each shot needs >=35%% / 1.2 s" % _shot_cut,
+              flush=True)
+    _shot_cut = 0
+else:
+    print("SHOT cut at frame %d (%.2fs) -> close-up ortho %s"
+          % (_shot_cut, _shot_cut / FPS, os.environ.get("SHOT_ORTHO_B", "3.60")),
+          flush=True)
+
 session = dict(w=W, h=H, fps=FPS, nframes=N, mouth=mouth, char=ch, bg=bg, bg2=bg2,
                still=_still, brow_pop=_drop, accents=_acc, take=TAKE, gaze=gaze,
-               sway=sway)
+               sway=sway, shot_cut=_shot_cut)
 sd = os.path.join(ROOT, "cache", "session_%s.json" % BASE)
 os.makedirs(os.path.dirname(sd), exist_ok=True)
 json.dump(session, open(sd, "w"))
