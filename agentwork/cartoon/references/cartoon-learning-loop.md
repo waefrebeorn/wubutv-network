@@ -597,6 +597,17 @@ BY USE (18.25 s, 438 frames, lime/peach/fig) shipped after three gate rewrites:
   by FRAME NUMBER from the encoded file, never by fast seek, before reporting a
   caption-timing fault.
 
+### Fruit arms: the widest row decides the read (2026-11-30)
+
+- **An arm whose shoulder sits on the body's widest row reads as horizontal**, even when
+  the arm cube is vertical: on a wide body (lemon, round tomato) the shoulder and hand are
+  both at wide rows, so the stub + hand ball reads as a barbell held out to the sides. The
+  pear reads correctly because its arms ride the narrow lower body. The arms are still
+  STATIC and attached, so this is not the "flailing arms" rejection — but a new wide-bodied
+  lead should be checked on a full frame before it is cast as sympathetic.
+- `fruit/qc_mouth.py` is shape-blind and will PASS either way (r 0.998 on THE COMPOST CLUB);
+  the arms are a LOOK call, so read them on `sheet_full.py` tiles, never on the numbers.
+
 ### Fruit QC tooling (new, all measure pixels)
 - `fruit/qc_face.py OUTDIR SHEET [tom:0.0,tom:0.65,...]` (env `FRUIT_CAST`) renders
   mouth states on the REAL cast (STILLS mode now loads `FRUIT_ENV` when set) and
