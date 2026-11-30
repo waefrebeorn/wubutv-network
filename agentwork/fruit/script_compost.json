@@ -1,0 +1,54 @@
+{
+ "title": "THE COMPOST CLUB",
+ "bg": [0.06, 0.08, 0.05],
+ "bg2": [0.20, 0.22, 0.12],
+ "shelf": [0.12, 0.09, 0.06],
+ "cast": {
+  "lime": {
+   "voice": "en-GB-MaisieNeural",
+   "rate": "+6%",
+   "pitch": "+4Hz",
+   "body": [0.52, 0.76, 0.22],
+   "shade": [0.24, 0.42, 0.09],
+   "accent": [0.30, 0.50, 0.22],
+   "leaf": [0.26, 0.52, 0.24],
+   "lip": [0.22, 0.05, 0.06],
+   "shape": "lemon",
+   "hook": "nubs",
+   "gaze": 1.0
+  },
+  "tomato": {
+   "voice": "en-US-GuyNeural",
+   "rate": "-2%",
+   "pitch": "-1Hz",
+   "body": [0.92, 0.26, 0.20],
+   "shade": [0.55, 0.12, 0.10],
+   "accent": [0.30, 0.48, 0.20],
+   "leaf": [0.24, 0.46, 0.20],
+   "lip": [0.30, 0.06, 0.08],
+   "shape": "round",
+   "hook": "stem",
+   "gaze": -1.0
+  },
+  "pear": {
+   "voice": "en-US-ChristopherNeural",
+   "rate": "-10%",
+   "pitch": "-4Hz",
+   "body": [0.74, 0.72, 0.34],
+   "shade": [0.42, 0.40, 0.16],
+   "accent": [0.34, 0.44, 0.22],
+   "leaf": [0.32, 0.38, 0.16],
+   "lip": [0.40, 0.12, 0.10],
+   "shape": "pear",
+   "hook": "leafcap",
+   "gaze": 0.6
+  }
+ },
+ "lines": [
+  {"name": "lime", "text": "Everyone says I'm going to the garden."},
+  {"name": "tomato", "text": "You're going in a bin."},
+  {"name": "lime", "text": "A private bin. With a lid.", "gap_after": 1.2},
+  {"name": "pear", "text": "I've been in here three weeks. I'm the soil now."},
+  {"name": "lime", "text": "So there's growth."}
+ ]
+}
