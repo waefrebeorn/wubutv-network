@@ -44,9 +44,14 @@ if r.returncode != 0:
 if len(sys.argv) > 4 and os.path.exists(sys.argv[4]):
     import array, math
     AUDIO = sys.argv[4]
+    # The mouth box is env-overridable: a clip with a camera CUT has two framings, and
+    # a fixed 200x110 box can only ever see one of them. WIDEN it (CROP=w:h:x:y) so the
+    # lip-colour mask — the only lip-coloured geometry in the scene — is found in both.
+    _cw, _ch, _cx, _cy = [int(v) for v in os.environ.get("CROP", "200:110:170:275").split(":")]
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", MP4, "-vf",
-                                   "crop=200:110:170:275,format=rgb24", "-f", "rawvideo", "-"])
-    frgb = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 110, 200, 3).astype(np.int16)
+                                   "crop=%d:%d:%d:%d,format=rgb24" % (_cw, _ch, _cx, _cy),
+                                   "-f", "rawvideo", "-"])
+    frgb = np.frombuffer(raw, dtype=np.uint8).reshape(-1, _ch, _cw, 3).astype(np.int16)
     # Measure the MOUTH by its own colour, not by "any dark pixels in a box".
     # The gray box also caught the bottom rows of the pupils, and the living-hold
     # head bob (2026-11-25) walks those rows in and out of the crop, which
@@ -84,7 +89,6 @@ if len(sys.argv) > 4 and os.path.exists(sys.argv[4]):
         env.append(math.sqrt(acc / max(1, c)))
     e95 = max(sorted(env)[int(len(env) * 0.95)], 1e-4)
     env = [min(1.0, x / e95) for x in env]
-    r = np.corrcoef(np.array(hs, dtype=float), np.array(env))[0, 1]
     # Authored consonant contacts (ARTIC=1) close the mouth ON word onsets, where
     # the mix is loud: they are anti-correlated by design and must not be scored
     # as a sync failure. Report r with and without +-1 frame of each onset.
@@ -92,37 +96,49 @@ if len(sys.argv) > 4 and os.path.exists(sys.argv[4]):
     for w in words:
         i0 = int(round(w[1] * fps))
         onsets.update((i0 - 1, i0, i0 + 1))
-    keep = [i for i in range(len(hs)) if i not in onsets]
-    r_x = None
-    if len(keep) > 10:
-        r_x = np.corrcoef(np.array([hs[i] for i in keep], dtype=float),
-                          np.array([env[i] for i in keep]))[0, 1]
-    loud = [i for i in range(len(env)) if env[i] > 0.3]
-    closed_loud = sum(1 for i in loud if hs[i] < min(hs) + 4)
     # frozen runs whose frames are mostly loud. Threshold: 10 frames (0.42 s) is
     # the speech rule — a sung vowel legitimately sustains longer, so a song run
     # sets FROZEN_MIN=18 (0.75 s). The value used is printed.
     FROZEN_MIN = int(os.environ.get("FROZEN_MIN", "10"))
-    frozen = []
-    i = 0
-    while i < len(hs):
-        j = i
-        while j + 1 < len(hs) and hs[j + 1] == hs[i]:
-            j += 1
-        if j - i + 1 >= FROZEN_MIN and (len([k for k in range(i, j + 1) if env[k] > 0.25]) > (j - i + 1) // 2):
-            frozen.append((i, j - i + 1, hs[i]))
-        i = j + 1
-    print("e2e mouth/envelope r = %.3f  closed-while-loud %d  frozen-on-speech %s (run>=%dfr)"
-          % (r, closed_loud, frozen[:4], FROZEN_MIN))
-    if r_x is not None:
-        print("r excluding word-onset contacts (authored) = %.3f on %d/%d frames"
-              % (r_x, len(keep), len(hs)))
-    if (r_x if r_x is not None else r) < 0.90:
-        fails.append("mouth does not track the audio (r %.2f)" % (r_x if r_x is not None else r))
-    if closed_loud > len(loud) // 20:
-        fails.append("mouth closed on %d loud frames" % closed_loud)
-    for (st, ln, hh) in frozen:
-        fails.append("mouth frozen %.2fs at frame %d (h=%d)" % (ln / fps, st, hh))
+
+    def shot_metrics(idx, tag):
+        hs_ = [hs[i] for i in idx]
+        en_ = [env[i] for i in idx]
+        r_ = float(np.corrcoef(np.array(hs_, dtype=float), np.array(en_))[0, 1])
+        keep_ = [k for k, i in enumerate(idx) if i not in onsets]
+        r_x_ = None
+        if len(keep_) > 10:
+            r_x_ = float(np.corrcoef(np.array([hs_[k] for k in keep_], dtype=float),
+                                     np.array([en_[k] for k in keep_]))[0, 1])
+        loud_ = [k for k in range(len(en_)) if en_[k] > 0.3]
+        closed_ = sum(1 for k in loud_ if hs_[k] < min(hs_) + 4)
+        fr = []
+        k = 0
+        while k < len(hs_):
+            j = k
+            while j + 1 < len(hs_) and hs_[j + 1] == hs_[k]:
+                j += 1
+            if j - k + 1 >= FROZEN_MIN and (len([q for q in range(k, j + 1) if en_[q] > 0.25]) > (j - k + 1) // 2):
+                fr.append((idx[k], j - k + 1, hs_[k]))
+            k = j + 1
+        print("  shot %-9s frames %4d..%4d  mouth %d-%d px  r %.3f  r_ex %s  "
+              "closed-while-loud %d/%d  frozen %s"
+              % (tag, idx[0], idx[-1], min(hs_), max(hs_), r_,
+                 ("%.3f" % r_x_) if r_x_ is not None else "n/a", closed_, len(loud_), fr[:3]))
+        return r_, r_x_, closed_, len(loud_), fr
+
+    CUT = int(S.get("shot_cut") or 0)
+    segs = [((0, CUT), "A-wide"), ((CUT, len(hs)), "B-close")] if CUT and CUT > 12 \
+        else [((0, len(hs)), "single")]
+    for (a, b), tag in segs:
+        r, r_x, closed_loud, nloud, frozen = shot_metrics(list(range(a, b)), tag)
+        gate_r = r_x if r_x is not None else r
+        if gate_r < 0.90:
+            fails.append("%s: mouth does not track the audio (r_ex %.2f)" % (tag, gate_r))
+        if closed_loud > nloud // 20:
+            fails.append("%s: mouth closed on %d loud frames" % (tag, closed_loud))
+        for (st, ln, hh) in frozen:
+            fails.append("%s: mouth frozen %.2fs at frame %d (h=%d)" % (tag, ln / fps, st, hh))
 
 
 # written pause before the button: the button is its own spliced segment, so the
