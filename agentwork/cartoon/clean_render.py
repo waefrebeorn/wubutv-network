@@ -176,6 +176,10 @@ MOUTH_W = 0.52
 mouth = box("mouth", (0, -0.67, 1.16), (MOUTH_W / 2, 0.03, 0.02), lip_m)
 
 # one clean silhouette feature
+# The hardware that rides the skull is the trailing end of the chain: it is recorded
+# separately from the skull/face so it can drag 2 frames behind it (Wong, overlap =
+# timing offsets; learned 2026-11-30, wizard_hut/studied/2026-11-30-overlap-and-the-place.md).
+_FEAT_I0 = len(HEAD_PARTS)
 feat = CH.get("feature", "antenna")
 if feat == "antenna":
     head_part(box("stalk", (0, 0, 2.10), (0.045, 0.045, 0.32), acc_m))
@@ -199,6 +203,7 @@ elif feat == "crown":
 
 # Rest columns for the head group, so the stance counter-shift is an offset, not a
 # reset. Built AFTER the silhouette feature so every head part is in the table.
+FEAT_IDX = set(range(_FEAT_I0, len(HEAD_PARTS)))
 HD_X0 = {o.name: o.location.x for o, _ in HEAD_PARTS}
 for _b in BROWS:
     HD_X0[_b.name] = _b.location.x
@@ -217,6 +222,35 @@ sho = bpy.context.object
 sho.name = "contact_shadow"
 sho.scale = (0.78, 0.34, 0.016)
 sho.data.materials.append(shadow_m)
+
+# ---------- set depth: two wall planes + baseboard + one light patch ----------
+# A vertical gradient with no edges is a void, not a background: nothing in the frame
+# tells the eye how far away anything is (staging: foreground/midground/background,
+# overlapping elements, atmospheric perspective, background at LOW contrast --
+# learned 2026-11-30). One corner edge gives the shot a place and a leading line, and
+# it costs three boxes. Everything here sits BEHIND the character (y >= +0.54, rig at
+# y = 0) and above the caption band (row 715 = z -1.34), so nothing can cross the face
+# or the type. DEPTH=0 restores the bare gradient.
+if os.environ.get("DEPTH", "1") != "0":
+    _cl = lambda v: [min(1.0, max(0.0, c)) for c in v]
+    wall_a_m = emat("wall_a", _cl([c * 1.10 for c in BG2]))   # rear wall, from the corner right
+    wall_b_m = emat("wall_b", _cl([c * 0.68 for c in BG2]))   # near wall, left of the corner
+    base_m = emat("base", _cl([c * 0.50 for c in BG2]))       # floor shadow line
+    pane_m = emat("pane", _cl([c * 1.30 for c in BG2]))       # window, the motivated light
+    fram_m = emat("frame", _cl([c * 0.30 for c in BG2]))      # window frame / mullion
+    _CORNER = -0.98
+    box("wall_a", (0.32, 1.15, 0.78), (1.30, 0.02, 2.12), wall_a_m)
+    box("wall_b", (-1.30, 0.55, 0.78), (0.32, 0.02, 2.12), wall_b_m)
+    box("baseboard", (0.00, 0.54, -1.21), (1.62, 0.02, 0.13), base_m)
+    # A bare light rectangle reads as a floating panel (measured on the first probe);
+    # a pane WITH a frame and a mullion reads as architecture and motivates the light.
+    box("pane", (1.20, 1.14, 1.55), (0.32, 0.02, 0.60), pane_m)
+    box("fr_t", (1.20, 1.13, 2.20), (0.38, 0.02, 0.05), fram_m)
+    box("fr_b", (1.20, 1.13, 0.90), (0.38, 0.02, 0.05), fram_m)
+    box("fr_l", (0.86, 1.13, 1.55), (0.04, 0.02, 0.65), fram_m)
+    box("fr_r", (1.54, 1.13, 1.55), (0.04, 0.02, 0.65), fram_m)
+    box("mullion", (1.20, 1.13, 1.55), (0.025, 0.02, 0.60), fram_m)
+    print("DEPTH set: corner %.2f, wall_a x1.10 wall_b x0.68, framed pane x1.30" % _CORNER)
 
 # ---------- living hold ----------
 # Limited animation reads cheap as "lifeless mouth flaps" unless something in the
@@ -325,6 +359,15 @@ _FROM = int(os.environ.get("FRAME_FROM", "0") or 0)
 _TO = int(os.environ.get("FRAME_TO", "0") or 0) or N
 if _FROM:
     print("PARTIAL RENDER from frame %d of %d" % (_FROM, N))
+# ---------- overlap: the head is a chain, not a welded mass (Wong, 2026-11-30) ----------
+# "Overlap is a product of timing offsets between parts." Torso = base, skull = joint 1,
+# the silhouette hardware = joint 2. Offsets are 1-2 frames per link; most drag appears
+# where the base is FASTEST, and the trailing part peaks a few frames after the base
+# stops. The face pieces (skull, plate, eyes, pupils, brows, mouth) always share ONE
+# offset — a jaw that trails its own skull reads as a broken face, not as overlap.
+HEAD_LAG = int(os.environ.get("HEAD_LAG", "3"))    # frames the head counter-shift drags
+FEAT_LAG = int(os.environ.get("FEAT_LAG", "2"))    # frames the cap/ear/fin trails the skull
+HP = {}                                            # per-frame head offset, for the lag
 for i in range(_FROM, _TO):
     op = float(MOUTH[i]) if i < len(MOUTH) else 0.0
     op = max(0.0, min(1.0, op))
@@ -357,6 +400,8 @@ for i in range(_FROM, _TO):
             _tkeye = 0.12
             _tkrel = 0.60
     _hp = _bob + _tkv               # one head offset for every face part + the jaw
+    HP[i] = _hp
+    _hp_f = HP.get(i - FEAT_LAG, _hp)   # hardware trails the skull: drag, then a catch-up
     # keep the opening clearly WIDER than tall: 0.52 x <=0.22. A 0.36-tall
     # opening on a 0.38-wide mouth renders as a square block (reads as a nose).
     h = 0.016 + 0.20 * op
@@ -399,23 +444,26 @@ for i in range(_FROM, _TO):
         cam.ortho_scale = CAM_O - 0.08 * (i / max(1, N - 1))
     # ---- stance: body shifts and rolls, head counter-shifts ----
     _sv = float(SWV[i]) if i < len(SWV) else 0.0
-    _hx = -0.28 * SWAY_X * _sv
+    # The head is joint 1 of the chain: its counter-shift is read HEAD_LAG frames late,
+    # so the torso rolls first and the head drags into place and settles after the body
+    # has stopped (Wong: drag while the base is fast, follow-through once it decelerates).
+    _svh = float(SWV[i - HEAD_LAG]) if 0 <= i - HEAD_LAG < len(SWV) else _sv
+    _hx = -0.28 * SWAY_X * _svh
     for _o, _bl, _fx, _fr, _dxe in STANCE:
         _o.location.x = _bl.x + SWAY_X * _fx * _sv + _dxe * _sv
         _o.rotation_euler.y = math.radians(SWAY_ROLL * _fr * _sv)
-    if _sv:
-        for _o, _z0 in HEAD_PARTS:
-            if _o.name.startswith("pupil_"):
-                continue                    # pupils own their own x (gaze darts)
-            _o.location.x = HD_X0[_o.name] + _hx
-        for _b in BROWS:
-            _b.location.x = HD_X0[_b.name] + _hx
-        mouth.location.x = HD_X0[mouth.name] + _hx
-        for p in PUPS:
-            p.location.x += _hx
+    for _o, _z0 in HEAD_PARTS:
+        if _o.name.startswith("pupil_"):
+            continue                    # pupils own their own x (gaze darts)
+        _o.location.x = HD_X0[_o.name] + _hx
+    for _b in BROWS:
+        _b.location.x = HD_X0[_b.name] + _hx
+    mouth.location.x = HD_X0[mouth.name] + _hx
+    for p in PUPS:
+        p.location.x += _hx
     if LIVING:
-        for _o, _z0 in HEAD_PARTS:
-            _o.location.z = _z0 + _hp
+        for _k, (_o, _z0) in enumerate(HEAD_PARTS):
+            _o.location.z = _z0 + (_hp_f if _k in FEAT_IDX else _hp)
         # Brow: the ordinary accent leads each sentence; inside the pop window the
         # SAME lift runs at BROW_POP so the button's face change is bigger than every
         # other accent without inventing a second brow control. The take supersedes
