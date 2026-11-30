@@ -48,6 +48,9 @@ qs.pop("accents", None)
 # The stance is a POSE, not rig hardware: a shifted torso and a counter-shifted head
 # would score the pose in the anatomy gate, and the brow/pupil bands are absolute rows.
 qs.pop("sway", None)
+# The camera CUT is a framing change, not hardware: a 6-frame QC render at one framing
+# would mix two shots in one sheet and the absolute brow/pupil rows would be wrong.
+qs.pop("shot_cut", None)
 qpath = os.path.join(os.path.dirname(SJ), "session_qc.json")
 json.dump(qs, open(qpath, "w"))
 os.makedirs(OUTDIR, exist_ok=True)
