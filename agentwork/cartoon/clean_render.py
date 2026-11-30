@@ -97,6 +97,18 @@ for i in range(24):
 # band: head top 90px, feet 700px, band 715px.
 CAM_O = float(os.environ.get("CAM_ORTHO", "5.68"))
 CAM_Z = float(os.environ.get("CAM_Z", "0.05"))
+# ---------- second framing: a CUT to a close-up (2026-11-30) ----------
+# Anthony Wong (Animation Mentor, 2026): a pose whose spine and legs run parallel to
+# the frame edges "feels dead", and the fix is a second MAJOR pose — but on this rig it
+# cannot be a zoom: the full-body framing has the serif title at rows 14-78 and the
+# caption band from 715, so a 7% punch-in walks the head into the title and the feet
+# into the band (measured, not guessed). A CUT to a head-and-shoulders shot is the
+# second pose instead: the authored freeze plays wide, then the button (anticipation ->
+# pop -> settle) lands on the FACE. A cut is one frame, never a ramp.
+# Driver writes `shot_cut`; the gate measures each shot in its own box.
+SC = int(S.get("shot_cut") or 0)
+SHOT_ORTHO_B = float(os.environ.get("SHOT_ORTHO_B", "3.60"))
+SHOT_Z_B = float(os.environ.get("SHOT_Z_B", "0.86"))
 cam = bpy.data.cameras.new("cam")
 cam.type = "ORTHO"
 cam.ortho_scale = CAM_O
@@ -380,7 +392,11 @@ for i in range(_FROM, _TO):
             p.location.x = PUP_X0[p.name]
     # slow push-in across the clip: 1.4% of frame — enough to stop the shot
     # reading as a locked-off slab, too small to notice as a move
-    cam.ortho_scale = CAM_O - 0.08 * (i / max(1, N - 1))
+    if SC and i >= SC:
+        cam.ortho_scale = SHOT_ORTHO_B
+        co.location.z = SHOT_Z_B
+    else:
+        cam.ortho_scale = CAM_O - 0.08 * (i / max(1, N - 1))
     # ---- stance: body shifts and rolls, head counter-shifts ----
     _sv = float(SWV[i]) if i < len(SWV) else 0.0
     _hx = -0.28 * SWAY_X * _sv
