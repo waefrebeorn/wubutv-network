@@ -247,6 +247,7 @@ Mentor 2010, read in full; cross-read Shawn Kelly *Interior Monologue* and Carlo
   ~7% punch-in, but `qc_cartoon.py` / `verify_mouth.py` measure a FIXED crop (200x110 at 170,275):
   a reframe slides the mouth out of it and the gate scores different pixels than the rig drew. Logged
   as a residual, not claimed. Do it only together with a crop that tracks the framing.
+  **RESOLVED 2026-11-30** as a CUT to a close-up plus a per-shot gate box — see the Wong section above.
 - **Prove the dart on pixels, not on the session.** `brainrot/gaze_qc.py MP4 SESSION fA fB` measures
   the dark-pixel column centroid inside each eye plate on two encoded frames: both pupils must move
   the SAME direction by the same amount or it is a face fault, not an eye beat.
@@ -296,6 +297,37 @@ Animation Mentor 2017).
   and the mouth lip-colour centroid (<= 4 px, inside 196..344). A body that does not move
   means the stance never reached the render; a head that moves means the mouth gate is
   scoring pixels the rig did not draw.
+
+## Pose as a drawing: the second MAJOR pose is a CUT (Wong) — learned 2026-11-30
+
+Source note: `wizard_hut/studied/2026-11-30-pose-as-drawing-and-the-second-framing.md`
+(Anthony Wong, *Building Appealing Character Poses for Animation*, Animation Mentor 2026-04-07,
+read in full; cross-read storyboardart.org *Character Acting in Animation*).
+
+- **"When you animate, think energy; when you pose, think drawing."** Criteria: meaning,
+silhouette, line of action, contrapposto. The named failure is all the acting hidden inside the
+silhouette plus a symmetrical body — and the CG-specific one: **straight verticals and
+horizontals parallel to the frame edges look dead.**
+- **A zoom cannot be the second pose on this rig — it is geometrically blocked, not taste.**
+Title rows 14-78, caption band from 715: a 7-8 % punch-in from the wide framing walks the head
+top (y≈90) into the title and the feet (y≈700) into the band.
+- **The second pose is a CUT to a closer shot** (session `shot_cut`; `SHOT_ORTHO_B` / `SHOT_Z_B`
+in `clean_render.py`). Solve the framing from the ROWS THAT MATTER instead of guessing an ortho:
+ears top y=100, face-plate bottom y=560 → 1.72 world over 460 px → 267 px/world → ortho 3.60,
+cam_z 0.86. The first attempt (ortho 2.60 / z 1.18) cropped the skull at the frame edge with a
+dead band of chin under the mouth.
+- **Anchor the cut where the meaning flips:** `take[0]`, else the LAST word-gap accent (the button
+line's first word), else `still[1]`; require ≥35 % of the clip on the wide shot and ≥1.2 s on the
+close-up, or refuse the cut and print why.
+- **A loud music bed can leave NO authored pause at all.** Measured on a 35 s verse: all five
+inter-word gaps had band-envelope mouth means 0.56-0.77, so neither the still window nor the take
+fired. Say so in the report — the button is then carried by the cut plus the word-gap brow accent.
+- **A two-shot clip scored by one fixed mouth crop measures nothing.** `qc_cartoon.py` takes
+`CROP=w:h:x:y` (one box, 200x260 at 170:265, covers both framings because the mouth is the only
+lip-coloured geometry) and reports metrics **per shot**, gated on the weaker one.
+`closed-while-loud` must use each shot's OWN `min(hs)`; a global min from the wide shot means the
+close-up can never register as closed. `face_qc.py` pops `shot_cut` — a 6-frame hardware sheet
+must be one framing.
 
 ## Stress weighting + the music-bed beat (drawnfilms / Animperia) — learned 2026-11-28
 
