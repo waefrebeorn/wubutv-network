@@ -298,6 +298,48 @@ Animation Mentor 2017).
   means the stance never reached the render; a head that moves means the mouth gate is
   scoring pixels the rig did not draw.
 
+## Overlap is a timing offset, and the frame must be a place — learned 2026-11-30 (run 2)
+
+Source note: `wizard_hut/studied/2026-11-30-overlap-and-the-place.md`
+(Anthony Wong, *Overlap and Pendulum Motion in Animation*, Animation Mentor 2026-04-28, read
+in full; cross-read characterbazaar *Staging in Animation* + mimiccartoon *2.5D layers*).
+
+- **"Overlap is a product of timing offsets between parts."** Wong's chain is "four cars
+  leaving and arriving at slightly different times": base moves first, each joint offset 1-2
+  frames, most drag where the base is FASTEST, the trailing part peaks a few frames after the
+  base stops. It is not a new control, it is the same control read late.
+- Implemented on the head chain (torso = base, skull = joint 1, silhouette hardware = joint 2):
+  `HEAD_LAG=3` reads the `sway` array three frames late for the head counter-shift,
+  `FEAT_LAG=2` reads the head offset two frames late for the cap/antenna/ear/fin/crown. The
+  face parts (skull, plate, eyes, pupils, brows, mouth) always share ONE offset — a jaw that
+  trails its own skull reads as a broken face, not as overlap.
+- **Measured on encoded pixels against a control build** (`brainrot/feat_lag_qc.py DIR_A DIR_B
+  F0 F1`: plate top row vs cap top row, then each track's pop frame): control 0 frames, lagged
+  build **+2 frames** — the cap holds its pre-pop row for two frames while the plate jumps
+  18 px, then snaps after it. The same instrument verifies the stance lag on a synthetic `sway`
+  ramp at frame 300: the head settles at f302 with `HEAD_LAG=0` and f305 with `HEAD_LAG=3`,
+  both on the identical final column.
+- **Never measure an overlap claim across TWO framings.** The first QC pass ran frames 590-616
+  straight over the `shot_cut`, so a 40 px framing change swamped the 18 px head move and the
+  lag correlation reported +6 for BOTH builds. Measure inside one shot.
+- **A colour mask that excludes the object reports a perfect score on nothing.** The cap is
+  `body*0.86` = (109,157,206), brighter than the "dark blue" window the first mask used, so it
+  measured the skull and printed the same gap for both builds. Match the colour actually in the
+  frame and sanity-check the mask's pixel count.
+- **A gradient with no edges is a void, not a background.** The staging pages converge on
+  foreground/midground/background, overlapping elements, atmospheric perspective and LOW
+  background contrast. One corner edge (two wall tones 10 % apart) + a baseboard + one framed
+  window turns the shot into a place for 11 boxes, all at `y >= +0.54` (behind the rig) and
+  above the caption band, so nothing can cross the face or the type. `DEPTH=0` restores the
+  bare gradient.
+- **A bare light rectangle reads as a floating panel** (measured on the first probe). A pane
+  with a dark frame and a mullion reads as architecture and motivates the light. Keep the whole
+  frame inside the visible x range (±1.60 at ortho 5.68) or it reads accidental.
+- **The stance can still refuse to fire on a loud music bed** (this 33.5 s cut: candidate gaps
+  measured mouth mean 0.67-0.74 and the one quiet gap fell before the 22 % mark), so the
+  head-drag path is verified on a synthetic `sway` session, not on the shipped clip — say which
+  one the number came from.
+
 ## Pose as a drawing: the second MAJOR pose is a CUT (Wong) — learned 2026-11-30
 
 Source note: `wizard_hut/studied/2026-11-30-pose-as-drawing-and-the-second-framing.md`
