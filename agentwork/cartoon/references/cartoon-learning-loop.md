@@ -371,6 +371,48 @@ lip-coloured geometry) and reports metrics **per shot**, gated on the weaker one
 close-up can never register as closed. `face_qc.py` pops `shot_cut` — a 6-frame hardware sheet
 must be one framing.
 
+## Brows lead the face (lead and follow INSIDE the face) — learned 2026-12-01
+
+Source note: `wizard_hut/studied/2026-12-01-brows-lead-the-face.md` (Shawn Kelly,
+*How to Get Great Expressions and Animate Faces*, Animation Mentor 2014-12-09, read in
+full; cross-read Richard Williams *Animator's Survival Kit* Lesson One and animatingkids
+Recipe 12 Double Take).
+
+- **"The face is one cohesive unit."** Kelly's named failure is a rig with "a gajillion
+  different little parts moving independently"; the fix is lead and follow applied to the
+  face — never key every face shape on the same frame. **The eyebrows almost always lead
+  expressions**, by "a frame or two"; the brows push and pull the eyes around.
+- **Milt Kahl (via Williams): don't change the expression during a broad move.** Stage
+  the change before the move or at its end, where it can be seen.
+- Implemented as `FACE_LEAD=2` in `clean_render.py`: the take's brow weight is read TWO
+  FRAMES AHEAD of the eyes, so the brow pops while the lids are still shut and the eyes
+  open into a brow that is already up. Measured on encoded pixels with
+  `brainrot/face_lead_qc.py DIR_A DIR_B` (same session, two builds): control lead 0
+  frames (brow onset f304, eyes reopen f304), lead build **brow onset f302, lead 2**.
+- **A forward read of a dict filled inside the same loop returns 0.** Writing `TKR[i]` in
+  the render loop and reading `TKR[i+FACE_LEAD]` never finds the future key, so the brow
+  never popped at all (measured 15 px LOWER than the control). Precompute the whole track
+  before the loop.
+- **A QC mask can measure the wrong object and still print a number.** The first version
+  searched x 100..440 for white and reported a 613 px "eye plate" — that was the bright
+  window pane. Restrict the box to inside the head (x 190..350 at the close-up scale).
+- **Measure the pop's ONSET, not argmin of the brow row.** The absolute highest brow row
+  mixes the head's motion with the lift; the honest instrument is the first frame whose
+  brow row rises >= 6 px, against the frame the pupils reopen (the pupil scale is a hard
+  switch, so eye state is discrete). Residual stated: the lead build's peak row is 3 px
+  lower than the control's because by the accent frame it is one frame into the settle —
+  timing bought with amplitude, deliberately.
+- **`SHOT_CUT_AT=<seconds>`** (driver env) overrides the cut anchor with the same
+  35 %/1.2 s guard, for cuts where the meaning flips on an earlier line than the take.
+  On THE SOLUTION the flip is "and we don't have it", which opens a 4.16 s pause: cutting
+  there puts the pause AND the button in the close-up instead of 12.4 s of wide first.
+- **A close-up can see past the end of the set.** At ortho 3.60 the visible x range is
+  ±1.06 world and the framed pane starts at x 0.86, so the close-up shows a window post
+  plus a bright pane cropped by the frame edge (measured: post at x=490 of 540, pane
+  506-539, colour 203,143,207). It reads as a window just out of frame rather than junk.
+  Accepted, not fixed: moving the camera left enough to clear it (about -1.0 world) would
+  slide the mouth out of `qc_cartoon.py`'s fixed crop.
+
 ## Stress weighting + the music-bed beat (drawnfilms / Animperia) — learned 2026-11-28
 
 Source note: `wizard_hut/studied/2026-11-28-stressed-words-and-vocal-envelope.md`
