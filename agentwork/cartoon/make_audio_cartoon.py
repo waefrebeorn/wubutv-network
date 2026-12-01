@@ -280,14 +280,22 @@ _still = [0, 0]
 _drop = [0, 0]
 if words and N > 0:
     _lim = int(DUR * 0.66 * FPS)
+    # The beat is a pause BEFORE a line, never the tail after the last word. On a TTS
+    # track the trailing silence is usually the longest run in the clip, and choosing it
+    # puts the freeze and the take on dead air after the button instead of on the beat
+    # that leads into it (measured on THE ELEVEN DOLLAR SOAP: tail 2.41 s beat the real
+    # 2.04 s pre-button pause, so TAKE came out [0,0,0] and the button had no pop).
+    _lastw = int(round(max(w[2] for w in words) * FPS))
     _runs, _s = [], None
     for _i in range(_lim, N):
         if raw[_i] == 0.0:
             if _s is None:
                 _s = _i
         elif _s is not None:
-            _runs.append((_i - _s, _s, _i)); _s = None
-    if _s is not None:
+            if _s < _lastw:
+                _runs.append((_i - _s, _s, _i))
+            _s = None
+    if _s is not None and _s < _lastw:
         _runs.append((N - _s, _s, N))
     if _runs:
         _L, _a, _b = max(_runs)
@@ -488,6 +496,38 @@ if _sw_gap is not None:
 else:
     print("SWAY no quiet pause found: stance held at rest", flush=True)
 
+# ---------- phrase head accent (Goldberg phrasing, 2026-12-01) ----------
+# "Head and body sync is more important than actual lip-sync" (Goldberg, 40s Warners:
+# the articulation can be mushy, the head accents convince anyway; Marvin the Martian
+# has no mouth at all). And "be telegraphic with your posing: spend very little time
+# getting to the pose, spend more time once you arrive."
+#
+# One head HIT per spoken phrase: the first word that starts after a >= 0.38 s gap. Max
+# 3, >= 1.6 s apart, never inside the still, the take, or a gaze dart (one action at a
+# time -- the mouth owns the loud frames, the head owns the phrase boundary). The dip
+# before the hit is authored in the renderer, so the accent has an anticipation.
+nod = []
+_nprot = [f for f, v in enumerate(gaze) if abs(v) > 0.01]
+for _k, _q in enumerate(_ws):
+    _f = int(round(_q[1] * FPS))
+    if _f < 10 or _f >= N - 12:
+        continue
+    if _k and _q[1] - _ws[_k - 1][2] < 0.38:
+        continue
+    if _still[1] > _still[0] and _still[0] - 6 <= _f < _still[1] + 4:
+        continue
+    if TAKE[1] > TAKE[0] and _f >= TAKE[0] - 16:
+        continue                       # the take owns the button
+    if any(abs(_f - _p) < 8 for _p in _nprot):
+        continue                       # a dart and a nod both own the eyes
+    if any(abs(_f - _p) < int(1.6 * FPS) for _p in nod):
+        continue
+    nod.append(_f)
+    if len(nod) >= 3:
+        break
+print("NOD phrase hits %d at frames %s (%s s)" % (
+    len(nod), nod, [round(f / FPS, 2) for f in nod]), flush=True)
+
 def caption_at(t):
     gi = 0
     for k, g in enumerate(groups):
@@ -577,7 +617,7 @@ else:
 
 session = dict(w=W, h=H, fps=FPS, nframes=N, mouth=mouth, char=ch, bg=bg, bg2=bg2,
                still=_still, brow_pop=_drop, accents=_acc, take=TAKE, gaze=gaze,
-               sway=sway, shot_cut=_shot_cut)
+               sway=sway, nod=nod, shot_cut=_shot_cut)
 sd = os.path.join(ROOT, "cache", "session_%s.json" % BASE)
 os.makedirs(os.path.dirname(sd), exist_ok=True)
 json.dump(session, open(sd, "w"))
@@ -648,9 +688,12 @@ font_title = ImageFont.truetype(serif, 56)
 
 def title_font(text):
     f = 56
+    # Auto-fit to the PLATE, not to the frame: the centred draw uses the advance width,
+    # which runs a few px wider than getbbox()[2], so a 500 px budget produced a title
+    # touching both edges on 'THE ELEVEN DOLLAR SOAP' (measured x 14..526 of 540).
     while f > 32:
         ff = ImageFont.truetype(serif, f)
-        if ff.getbbox(text)[2] < W - 40:
+        if ff.getbbox(text)[2] < W - 92:
             return ff
         f -= 2
     return ImageFont.truetype(serif, f)
