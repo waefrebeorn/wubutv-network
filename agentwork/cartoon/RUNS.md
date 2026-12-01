@@ -32,6 +32,35 @@ session. Keep the known-flaw list first so the next pass starts where the last o
 |---|---|---|---|---|---|
 | 2026-11-30 | AN ENDLESS CYCLE | Suno master 62.90-96.40 s | 33.50 s / 804 fr | wide → cut at 24.83 s to head+shoulders | r 0.918 wide / 0.912 close, r_ex 0.950/0.949, 0 closed-while-loud, 0 frozen, still 17.3 % of speech, pause 2.12 s before button |
 | 2026-12-01 | THE SOLUTION | Suno master 96.40-114.20 s | 17.79 s / 427 fr | wide → cut at 7.08 s (the contradicting line) to head+shoulders | close r 0.950 / r_ex 0.956, wide r 0.877 / **r_ex 0.898 (under the 0.90 bar, see residual)**, 4 closed-while-loud total, 0 frozen, pause 4.16 s, encoded-vs-session r 0.999 per shot |
+| 2026-12-01 b | THE $11 SOAP | edge-tts monologue `eleven.wav` (21.84 s), `build_audio.py` splice | 21.83 s / 524 fr | wide → cut at 17.00 s (the take) to head+shoulders | wide r 0.934 / r_ex 0.948, close r 0.950 / r_ex 0.965, 0 closed-while-loud, 0 frozen, pause 2.04 s, **nod 3/3 PASS on encoded pixels** (plate +6/+6/+8 px, brow span d0) |
+
+THE $11 SOAP details: `brainrot/eleven_v1.mp4` (+ `eleven_send.mp4`), cast EARS
+(SPEAKER_ROT=2) on the teal set (BG_ROT=2), `ARTIC=2 STRESS=0.18 FACE_LEAD=2 FOOTER=`.
+Script (5 parts, written this run): "I bought the eleven dollar soap. / It smells like
+a hotel lobby. / Now I smell like a hotel lobby with feet. / Housekeeping has been very
+polite about it. / Gas station soap has never lied to me."
+**Why a new monologue instead of the Suno master:** the named wavs (`stinky_full.wav`,
+`life_full.wav`) are pruned, the recovered `stinky_master.wav` is fully covered by three
+shipped clips (soap_v3 0-86.4, AN ENDLESS CYCLE 62.9-96.4, THE SOLUTION 96.4-114.2),
+and the alternate performance recovered from `soul_v1.mp4` is the same song's other take
+whose whole 35 s already shipped as SOUL. FOOTER is empty because this audio is edge-tts,
+never Suno.
+
+Craft added this run (Goldberg, `wizard_hut/studied/2026-12-01-goldberg-phrasing-head-sync.md`):
+`nod` — a telegraphic head hit on each spoken phrase (2-frame dip up, 2-frame hit down,
+3-frame hold, 8-frame settle, 0.034 world = 5.7 px), max 3, kept out of the still, the
+take and every gaze dart. Verified `brainrot/nod_qc.py` 3/3 on the encoded MP4.
+
+Two instrument/rig fixes found on this build:
+- **The beat is the pause BEFORE a line, never the tail.** On a TTS track the trailing
+  silence was the longest run in the last third (2.41 s vs the real 2.04 s pre-button
+  pause), so the still landed on dead air after the last word and `TAKE` came out
+  `[0,0,0]` — the button had no pop at all. Runs starting after the last word are now
+  excluded from the beat search.
+- **Title auto-fit budget was the frame, not the plate.** `getbbox()[2] < W-40` allowed
+  a 32 px title that still drew 512 px wide, touching both edges. A 22-character title
+  cannot fit; the fix is a shorter title (`THE $11 SOAP`, 434 px at 52 px) plus a
+  92 px budget in `title_font`.
 
 AN ENDLESS CYCLE details: `brainrot/cycle2_v1.mp4`, cast cap (SPEAKER_ROT=1) on the warm-brown
 set (BG_ROT=3), `VOCAL_BAND=1 ARTIC=2 STRESS=0.18`. Cutter `cut_suno.py` from
