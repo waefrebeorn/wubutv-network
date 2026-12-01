@@ -1,0 +1,14 @@
+{
+  "voice": "en-GB-RyanNeural",
+  "rate": "-5%",
+  "pitch": "-2Hz",
+  "lead_in": 0.55,
+  "tail": 0.40,
+  "parts": [
+    {"text": "I bought the eleven dollar soap.", "after": 0.45},
+    {"text": "It smells like a hotel lobby.", "after": 0.50},
+    {"text": "Now I smell like a hotel lobby with feet.", "after": 1.60},
+    {"text": "Housekeeping has been very polite about it.", "after": 1.30},
+    {"text": "Gas station soap has never lied to me.", "after": 1.20}
+  ]
+}
