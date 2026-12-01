@@ -413,6 +413,47 @@ Recipe 12 Double Take).
   Accepted, not fixed: moving the camera left enough to clear it (about -1.0 world) would
   slide the mouth out of `qc_cartoon.py`'s fixed crop.
 
+## Head sync beats lip sync, and the phrase is the unit (Goldberg) — learned 2026-12-01 (run 2)
+
+Source note: `wizard_hut/studied/2026-12-01-goldberg-phrasing-head-sync.md`
+(Eric Goldberg, *Character Animation Crash Course!*, ch. "Lip-Sync" + "Animating to
+Music", pp. 151-179, read in full; cross-read Animator Island *Animating to Music*).
+
+- **"Head and body sync is more important than actual lip-sync."** Goldberg's proof is
+  the 40s Warners unit (mushy articulation, assured head accents) and Marvin the Martian,
+  who convinces with **no mouth at all**. The clean rig had the face carrying everything;
+  it now gets a second, coarser channel.
+- **Phrasing: accents AND dips.** "Listen to the track over and over to find and memorize
+  the proper accents and dips" — the dip is the anticipation before the hit. "Not every
+  word or thought should have a separate pose" (ants in his pants). "Be telegraphic:
+  spend very little time getting to the pose, spend more time once you arrive."
+- Implemented as session key `nod`: the driver marks the first word of every spoken
+  phrase (word starting after a >= 0.38 s gap), max 3, >= 1.6 s apart, never inside the
+  still, the take, or a gaze dart. `clean_render.py` plays it as 2 frames of DIP UP
+  (+0.30/+0.55), a 2-frame hit DOWN (0.55/1.00), a 3-frame hold (0.96/0.88), then an
+  8-frame settle; `NOD_AMP` 0.034 world = **5.7 px** at 540x960, vertical only.
+- **Prove it with the PLATE, not the mouth.** `brainrot/nod_qc.py MP4 SESSION` decodes
+  f0-3 and f0+1 from the encoded file and reads the cream face-plate top row (40+ px
+  wide inside x 190..350, y 100..430) plus the brow bar span. Measured 3/3 PASS: plate
+  +6 / +6 / +8 px, brow span 114/116/115 (d0 = no roll).
+- **Three masks lied before that one worked**, all with a confident number: the LIP mask
+  is legitimately empty on the dip frame (mouth closed) and reported 0 px on good nods;
+  an unbounded WHITE mask found the serif title and captions (a "plate" spanning rows
+  35-925); a bright-all-channels mask found the cream HANDS and the plate itself and
+  reported a 57 px jump on a 6 px nod. Window the probe in x AND y, and pick a colour
+  that is unique to the object (plate cream 255,253,228 vs hands: same — hence the
+  40-px width and the fixed box).
+- **The beat is the pause BEFORE a line, never the tail.** On a TTS track the trailing
+  silence is usually the longest run in the last third (measured 2.41 s after the last
+  word vs the real 2.04 s pre-button pause): the still landed on dead air and `take`
+  came out `[0,0,0]`, so the button had no pop. Exclude runs that start after the last
+  word's end before choosing the beat.
+- **A title auto-fit measured against the frame is not an auto-fit.** `getbbox()[2] <
+  W-40` still allowed a 32 px title drawing 512 px wide on "THE ELEVEN DOLLAR SOAP",
+  touching both edges; the centred draw uses the advance width, which is wider than the
+  bbox. Budget `W-92` and, when a title is 22+ characters, shorten it (`THE $11 SOAP`
+  = 434 px at 52 px).
+
 ## Stress weighting + the music-bed beat (drawnfilms / Animperia) — learned 2026-11-28
 
 Source note: `wizard_hut/studied/2026-11-28-stressed-words-and-vocal-envelope.md`
