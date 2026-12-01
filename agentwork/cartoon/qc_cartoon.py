@@ -143,13 +143,20 @@ if len(sys.argv) > 4 and os.path.exists(sys.argv[4]):
 
 # written pause before the button: the button is its own spliced segment, so the
 # silence usually sits before its FIRST word, not between the last two words.
-third = words[-max(3, len(words) // 3):]
-gaps = sorted((((third[i + 1][1] - third[i][2]), third[i][0], third[i + 1][0])
-               for i in range(len(third) - 1)), reverse=True)
+# Window by TIME, not by word COUNT: a song can put the button line's six words in
+# the last 3 s while the authored 4 s beat sits just before that LINE -- a
+# len(words)//3 window then sees only 0.00 s gaps and fails a clip with a 4.16 s
+# pause in it (measured on THE SOLUTION, 2026-12-01). The bar is unchanged (0.4 s).
+_win0 = os.environ.get("PAUSE_WIN")
+_win0 = float(_win0) if _win0 else 0.6 * vdur         # last 40 % of the clip
+gaps = sorted((((w[1] - p[2]), p[0], w[0]) for p, w in zip(words[:-1], words[1:])
+               if w[1] >= _win0), reverse=True)
 if gaps and gaps[0][0] >= 0.4:
-    print("written pause before the button: %.2fs (%s -> %s)" % gaps[0])
+    print("written pause before the button: %.2fs (%s -> %s)  [window %.2fs+]"
+          % (gaps[0][0], gaps[0][1], gaps[0][2], _win0))
 else:
-    fails.append("no written pause before the button (largest late gap %.2fs)" % (gaps[0][0] if gaps else 0))
+    fails.append("no written pause before the button (largest late gap %.2fs)"
+                 % (gaps[0][0] if gaps else 0))
 
 print("RESULT", "PASS" if not fails else "FAIL: " + "; ".join(fails))
 sys.exit(0 if not fails else 1)
