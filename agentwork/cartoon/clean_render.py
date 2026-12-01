@@ -367,7 +367,33 @@ if _FROM:
 # offset — a jaw that trails its own skull reads as a broken face, not as overlap.
 HEAD_LAG = int(os.environ.get("HEAD_LAG", "3"))    # frames the head counter-shift drags
 FEAT_LAG = int(os.environ.get("FEAT_LAG", "2"))    # frames the cap/ear/fin trails the skull
+# --- lead and follow INSIDE the face (Shawn Kelly, Animation Mentor 2014-12-09) ---
+# "The eyebrows almost always lead expressions... yank his eyebrows up before widening
+# his eyes at all! Sure, it's probably only offset by a frame or two." A face whose brow
+# and eyes change on the SAME frame reads as one rigid mask moving; the brow has to
+# arrive first and the eyes follow. FACE_LEAD reads the take's brow track this many
+# frames AHEAD, so the pop lands on the brow while the eyes are still shut, and the
+# eyes open into a brow that is already up.
+FACE_LEAD = int(os.environ.get("FACE_LEAD", "2"))
 HP = {}                                            # per-frame head offset, for the lag
+
+
+def _take_rel(j):
+    """Take's brow weight at any frame. Precomputed for the whole clip because the
+    brow reads it AHEAD of the eyes: a dict filled inside the render loop only holds
+    past frames, so a forward read silently returns 0 and the brow never pops at all
+    (measured on the first build: identical to FACE_LEAD=0 AND the pop missing --
+    15 px lower than the control at the accent frame)."""
+    if TAKE1 <= TAKE0 or j < TAKE0 or j < TAKE1:
+        return 0.0
+    if j <= TAKE2:
+        _v = (j - TAKE1) / float(max(1, TAKE2 - TAKE1))
+        _q = _v ** 0.55
+        return 1.0 * (1 - _q) + 0.60 * _q
+    return 0.60
+
+
+TKR = {j: _take_rel(j) for j in range(N)}           # per-frame take brow weight, for the lead
 for i in range(_FROM, _TO):
     op = float(MOUTH[i]) if i < len(MOUTH) else 0.0
     op = max(0.0, min(1.0, op))
@@ -470,8 +496,9 @@ for i in range(_FROM, _TO):
         # both while it is running (its settle is a smaller accent, not a floor).
         _in_drop = DROP1 > DROP0 and DROP0 <= i < DROP1
         _lift = 0.0 if _in_still else BROW_LIFT * brow_lift[i]
-        if _tkrel is not None:
-            _lift = BROW_LIFT * BROW_POP * _tkrel
+        _lfi = min(N - 1, i + FACE_LEAD)          # the brow reads the take AHEAD of the eyes
+        if TAKE1 > TAKE0 and _lfi >= TAKE0:
+            _lift = BROW_LIFT * BROW_POP * TKR.get(_lfi, 0.0)
         elif _in_drop:
             _lift *= BROW_POP
             _lift = max(_lift, BROW_LIFT * BROW_POP * 0.85)
