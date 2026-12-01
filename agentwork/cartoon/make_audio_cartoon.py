@@ -556,6 +556,15 @@ elif _acc:
     _shot_cut = int(_acc[-1])
 elif _still[1] > _still[0]:
     _shot_cut = int(_still[1])
+# Director override: anchor the cut where the MEANING flips, not only on the take.
+# On THE SOLUTION the flip is the contradicting line ("and we don't have it") which
+# starts a 4.16 s pause; cutting there puts the whole pause and the button in the
+# close-up instead of 12.4 s of full-body wide before anything happens. Same guard.
+_sca = os.environ.get("SHOT_CUT_AT")
+if _sca:
+    _shot_cut = int(round(float(_sca) * FPS))
+    print("SHOT cut override SHOT_CUT_AT=%.2fs -> frame %d" % (float(_sca), _shot_cut),
+          flush=True)
 if _shot_cut < int(0.35 * N) or _shot_cut > N - int(1.2 * FPS):
     if _shot_cut:
         print("SHOT cut refused (%d frames): each shot needs >=35%% / 1.2 s" % _shot_cut,
@@ -660,6 +669,14 @@ def wrap_words(g, draw, font, maxw):
             lines.append([w[0]])
         else:
             lines[-1].append(w[0])
+    # Widow fix: greedy fill leaves a one-word last line ("... when I have" / "it"),
+    # which reads as bad wrapping at phone size. Pull one word back from the previous
+    # line when the result still fits maxw -- this only rebalances, it never grows the
+    # block or adds a line, so the 3-line band budget is untouched.
+    if len(lines) > 1 and len(lines[-1]) == 1 and len(lines[-2]) > 2:
+        moved = [[l for l in lines[-2][:-1]], [lines[-2][-1]] + lines[-1]]
+        if text_width(draw, " ".join(moved[1]), font) <= maxw:
+            lines[-2], lines[-1] = moved
     return lines
 
 for i in range(N):
