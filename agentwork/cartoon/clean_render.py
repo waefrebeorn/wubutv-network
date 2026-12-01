@@ -394,6 +394,26 @@ def _take_rel(j):
 
 
 TKR = {j: _take_rel(j) for j in range(N)}           # per-frame take brow weight, for the lead
+# ---------- phrase head accent (Goldberg, 2026-12-01) ----------
+# "Head and body sync is more important than actual lip-sync": the head hit carries the
+# phrase and the jaw only supplies the syllables. "Be telegraphic with your posing --
+# spend very little time getting to the pose, spend more time once you arrive": two
+# frames of DIP (a lift, the anticipation Goldberg asks for), a two-frame hit DOWN, a
+# three-frame hold, then an eight-frame settle. Vertical only; the head never rolls.
+NODF = [int(f) for f in (S.get("nod") or [])]
+NOD_AMP = float(os.environ.get("NOD_AMP", "0.034"))   # 0.034 world = 5.7 px @540x960
+NODV = [0.0] * N
+_NOD_CURVE = ((-2, 0.30), (-1, 0.55), (0, -0.55), (1, -1.00), (2, -0.96), (3, -0.88),
+              (4, -0.70), (5, -0.52), (6, -0.36), (7, -0.23), (8, -0.13), (9, -0.06),
+              (10, -0.02))
+for _f0 in NODF:
+    for _k, _v in _NOD_CURVE:
+        _j = _f0 + _k
+        if 0 <= _j < N and not (STILL1 > STILL0 and STILL0 <= _j < STILL1):
+            NODV[_j] = NOD_AMP * _v
+if NODF:
+    print("NOD hits %d at %s, peak %.1f px down, dip %.1f px up" % (
+        len(NODF), NODF, round(NOD_AMP * 169, 1), round(0.55 * NOD_AMP * 169, 1)))
 for i in range(_FROM, _TO):
     op = float(MOUTH[i]) if i < len(MOUTH) else 0.0
     op = max(0.0, min(1.0, op))
@@ -425,7 +445,8 @@ for i in range(_FROM, _TO):
             _tkv = TK_SET
             _tkeye = 0.12
             _tkrel = 0.60
-    _hp = _bob + _tkv               # one head offset for every face part + the jaw
+    _hp = _bob + _tkv + (NODV[i] if TAKE1 <= TAKE0 or i < TAKE0 else 0.0)
+    # one head offset for every face part + the jaw; the take owns its frames
     HP[i] = _hp
     _hp_f = HP.get(i - FEAT_LAG, _hp)   # hardware trails the skull: drag, then a catch-up
     # keep the opening clearly WIDER than tall: 0.52 x <=0.22. A 0.36-tall
