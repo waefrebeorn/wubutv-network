@@ -57,6 +57,7 @@ qs.pop("shot_cut", None)
 qs.pop("blinks", None)
 qs.pop("dilate", None)
 qs.pop("nod", None)
+qs.pop("brow_asym", None)  # a voluntary one-brow pose is acting, not anatomy
 qpath = os.path.join(os.path.dirname(SJ), "session_qc.json")
 json.dump(qs, open(qpath, "w"))
 os.makedirs(OUTDIR, exist_ok=True)
