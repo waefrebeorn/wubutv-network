@@ -1,0 +1,17 @@
+{
+  "voice": "en-GB-RyanNeural",
+  "rate": "-6%",
+  "pitch": "-3Hz",
+  "lead_in": 0.50,
+  "tail": 0.40,
+  "parts": [
+    {"text": "I don't own an alarm clock.", "after": 0.40},
+    {"text": "I have a dog next door.", "after": 0.45},
+    {"text": "He starts at three fifty.", "after": 0.50},
+    {"text": "Not barking.", "after": 0.85},
+    {"text": "Just considering it.", "after": 1.15},
+    {"text": "By four he's fully committed.", "after": 1.05},
+    {"text": "And it costs nothing. Best clock I ever had.", "after": 1.65},
+    {"text": "I have never once hit snooze on a dog.", "after": 0.90}
+  ]
+}
