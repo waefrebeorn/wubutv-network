@@ -205,33 +205,46 @@ for _wav, _after in segs:
     _pw.append((_t, _t + _dw))
     _t += _dw + _after
 _toks_by_part = [len(p["text"].split()) for p in SPEC["parts"]]
-if sum(_toks_by_part) == len(words):
-    _i = 0
-    _moved = 0
-    for _pi, _n in enumerate(_toks_by_part):
-        _grp = words[_i:_i + _n]
-        _i += _n
-        _a0, _b0 = _pw[_pi]
-        _ls = _first_loud(_a0, _b0)
-        _le = _last_loud(_a0, _b0)
-        if not _grp or _ls is None or _le is None or _le - _ls < 0.2:
-            continue
-        _s0, _e0 = _grp[0][1], _grp[-1][2]
-        if _e0 - _s0 < 0.15:
-            # ASR collapsed the phrase: lay it evenly across the part's real speech
-            _span = (_le - _ls) / float(_n)
-            for _k, _w in enumerate(_grp):
-                _w[1] = round(_ls + _k * _span, 3)
-                _w[2] = round(_ls + (_k + 1) * _span, 3)
-            _moved += _n
-            continue
-        _sc = (_le - _ls) / (_e0 - _s0)
-        if abs(_sc - 1.0) > 0.02:
-            for _w in _grp:
-                _w[1] = round(_ls + (_w[1] - _s0) * _sc, 3)
-                _w[2] = round(_ls + (_w[2] - _s0) * _sc, 3)
-            _moved += _n
-    print("PART ANCHORS rescale %d words across %d parts" % (_moved, len(_pw)))
+# Group by PART WINDOW, never by token count. The old version ran only when
+# sum(script tokens) == len(ASR words) and otherwise skipped ALL anchoring SILENTLY --
+# measured on THE COZY LOFT: Whisper heard "$900." for "nine hundred dollars" (54 vs 56),
+# so no part was rescaled and "used to it." stayed stamped 15.40-16.00 while its part's
+# loud span ends at 15.35. Result: 46 % of active-word frames highlighted over silence.
+# Each part's window is exact (we spliced it), so nearest-window grouping cannot drift.
+_groups = [[] for _ in _pw]
+for _w in words:
+    _bi, _bd = 0, 1e9
+    for _pi, (_a0, _b0) in enumerate(_pw):
+        _d = 0.0 if _a0 <= _w[1] <= _b0 else min(abs(_w[1] - _a0), abs(_w[1] - _b0))
+        if _d < _bd:
+            _bd, _bi = _d, _pi
+    _groups[_bi].append(_w)
+print("PART ANCHORS words/part %s (script tokens %s)"
+      % ([len(g) for g in _groups], _toks_by_part))
+_moved = 0
+for _pi, _grp in enumerate(_groups):
+    _n = len(_grp)
+    _a0, _b0 = _pw[_pi]
+    _ls = _first_loud(_a0, _b0)
+    _le = _last_loud(_a0, _b0)
+    if not _grp or _ls is None or _le is None or _le - _ls < 0.2:
+        continue
+    _s0, _e0 = _grp[0][1], _grp[-1][2]
+    if _e0 - _s0 < 0.15:
+        # ASR collapsed the phrase: lay it evenly across the part's real speech
+        _span = (_le - _ls) / float(_n)
+        for _k, _w in enumerate(_grp):
+            _w[1] = round(_ls + _k * _span, 3)
+            _w[2] = round(_ls + (_k + 1) * _span, 3)
+        _moved += _n
+        continue
+    _sc = (_le - _ls) / (_e0 - _s0)
+    if abs(_sc - 1.0) > 0.02:
+        for _w in _grp:
+            _w[1] = round(_ls + (_w[1] - _s0) * _sc, 3)
+            _w[2] = round(_ls + (_w[2] - _s0) * _sc, 3)
+        _moved += _n
+print("PART ANCHORS rescale %d words across %d parts" % (_moved, len(_pw)))
 
 # Per-word polish: no word may keep a tail that sits after the voice has stopped.
 _cl = 0
