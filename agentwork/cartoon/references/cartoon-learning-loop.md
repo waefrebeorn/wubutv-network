@@ -413,6 +413,63 @@ Recipe 12 Double Take).
   Accepted, not fixed: moving the camera left enough to clear it (about -1.0 world) would
   slide the mouth out of `qc_cartoon.py`'s fixed crop.
 
+## Blink for a reason, and the pupil is a channel (Kelly / Krinsky) — learned 2026-12-02
+
+Source note: `wizard_hut/studied/2026-12-02-blink-for-a-reason-and-pupils.md` (Shawn Kelly,
+*Blink for a Reason*, Animation Mentor 2019, read through; Animation Mentor / Natasha
+Krinsky, *How to Animate Blinks and Eye Movements for Subtlety*, 2025).
+
+- **"Blink every 2 seconds" is the robot tell.** Kelly, on the rule everyone is taught:
+  *"But it's wrong"* — animate to it and the audience wonders whether your character is an
+  android (his example is Ex Machina's Ava). The clean rig blinked on
+  `(i - 48) % 106` = a 4.42 s timer in every clip: the exact failure. `blinks` replaced it
+  (driver) / `BLINKV` (renderer): authored on **shifts of thought**, i.e. words that open a
+  new phrase (word starting after a >= 0.35 s gap), lid fully OPEN on the new word — close 3,
+  hold 2, open 3 (Krinsky: 3-5 down, brief hold, 2-4 up). Max 3, >= 2.2 s apart, kept out of
+  the still, the take, the nods and the darts. `BLINK_SCALE=0` restores the timer.
+- **Kelly's order inside a change is realisation -> BLINK -> new state.** The blink is the
+  cut (Murch: we blink to cut the film of our own lives) and the audience reads the new state
+  AFTER it. So never measure the state change on the blink frame.
+- **Comedy gets the DOUBLE blink**: *"a long pause, with two wide-eyed blinks would be funny
+  and played for comedy"*. Implemented 6 and 16 frames after the take's pop, and an authored
+  blink is allowed to OVERRIDE the take's held-open eyes (`_tkeye`) or the double never fires.
+- **The pupil was the last undriven channel.** Krinsky: pupil changes belong WITH a blink or
+  a dart — layered brow/lid/pupil is what reads as flesh. `dilate` is a 0..1 array on the word
+  the joke turns on (`DILATE_WORD`, else the loudest word in the middle 30-85 %), 2 frames up,
+  hold ~1.1 s, 8 down, pupil `scale = 1 + 0.42*d` in X and Z. At full dilation the 17.6 px
+  pupil becomes 25 px and still leaves 13 px of white in the 50 px plate. Nudge the dilation
+  off any blink (+5 frames) so the change lands on an open eye.
+- **Prove both on encoded pixels**: `brainrot/blink_qc.py MP4 SESSION` (white plate height
+  collapses to a lid line, width invariant) and `brainrot/dilate_qc.py MP4 SESSION` (pupil
+  dark-box width at a rest frame vs the peak, both eyes, symmetric within 2 px). Measured on
+  THE FREE ALARM: blinks 5/5 (plate 34-58 px -> 1-2 px), dilation 17/18 -> 25/24 px.
+- **Mask traps that fired twice in one build**: (1) a min/max row span picks up a single
+  x264 near-white row 30-70 px above the plate and reports a 2-row lid line as a 35-row
+  plate; (2) a `b >= 246` white mask also catches JPEG ringing around the DARK BROW, so the
+  "plate top" lands on the brow and the pupil probe measures a 45 px "pupil" that fills its
+  whole window and never dilates. Ask for `r,g >= 245, b >= 248` (eye white is ~250,250,252;
+  cream face plate is 255,253,228) and take the LARGEST CONTIGUOUS BAND. A width invariant is
+  meaningless on a 1-2 row lid line — waive it explicitly rather than "fixing" it.
+
+## Caption timing is a measurement too (2026-12-02)
+
+- **Whisper stretches a word into the silence that follows it**, and the caption track — not
+  the mouth — is what goes wrong. Measured on THE FREE ALARM: "considering" 13.38-13.86 and
+  "it." 13.86-14.18 stamped over DIGITAL silence from 13.50, so the gold active word played
+  over no voice with the jaw shut (the envelope-driven mouth was right; the words were wrong).
+- **Anchor words to the part windows you spliced.** `build_audio.py` knows each part's exact
+  start (lead + sum of previous parts + `after`), so it now rescales each part's words onto
+  that part's own measured loud span, then clamps any remaining tail to the last loud 20 ms
+  frame. Caption-over-silence went 43 % -> 10 % on the same track; it prints BEFORE/AFTER, so
+  the number is in the build log rather than assumed. Also drop zero-length ASR tokens and any
+  word that BEGINS inside the constructed tail silence (Whisper invents "it's main"/"feel"
+  there), or the button search anchors on nothing.
+- **A gate box that cannot see the shot is a measurement fault.** `qc_cartoon.py`'s default
+  `CROP=200:110:170:275` stops at row 385, one row above where the close-up mouth starts; it
+  scored THE FREE ALARM's close-up at r 0.65 / 27 closed-while-loud / FAIL while the same
+  frames measure r 0.929 in `200:260:170:265`. The default is now the two-shot box. Widen the
+  box, never the mouth.
+
 ## Head sync beats lip sync, and the phrase is the unit (Goldberg) — learned 2026-12-01 (run 2)
 
 Source note: `wizard_hut/studied/2026-12-01-goldberg-phrasing-head-sync.md`
