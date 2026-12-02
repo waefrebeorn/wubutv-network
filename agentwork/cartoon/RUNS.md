@@ -178,3 +178,13 @@ starts 16 frames later — full lift holds only 8 frames; the nod accents again 
 the first 8 s (frames 17/109/175); the close-up shows the set's window post at the left frame
 edge, accepted as "a window just out of frame" (moving the camera would slide the mouth out
 of the gate crop).
+
+| 2026-12-02 d | THE SEASONED PLUM (fruit) | 5 edge-tts lines spliced, one voice per fruit (`fruit/script_plum.json`) | 15.52 s / 373 fr | one shot per line + 1.62 s plum answer shot | mouth r 0.999, 0 closed-while-loud, 0 frozen, answer-shot brow rise 10 px with mouth 0, FACE_GATE PASS (0 px change outside the face box) |
+
+THE SEASONED PLUM details: `fruit/plum_v1.mp4` (+ `plum_send.mp4`, 207 KB). Cast plum
+(round + stem, purple, Eric) and a red pear-bodied tomato (leafcap, Ryan) on the dark shelf.
+The first cast used the LEMON shape as the partner and the full-frame read killed it: the
+cone ends plus arms on the widest row read as wings, exactly the wide-body trap in
+`fruit-drama-engine` — re-cast as a pear body in one render rather than shipping it.
+Script: "The label says prune. / You are a dried plum. / I am a plum that has been through
+something. / You are wrinkly, Gary. / I prefer seasoned."
