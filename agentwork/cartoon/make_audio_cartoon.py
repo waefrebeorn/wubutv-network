@@ -528,6 +528,90 @@ for _k, _q in enumerate(_ws):
 print("NOD phrase hits %d at frames %s (%s s)" % (
     len(nod), nod, [round(f / FPS, 2) for f in nod]), flush=True)
 
+# ---------- blinks: for a reason, never on a metronome (Shawn Kelly, 2026-12-02) ----------
+# clean_render.py blinked on `(i - 48) % 106` — a 4.42 s metronome in every clip. Kelly
+# (ILM, Animation Mentor): the "blink every 2 seconds" rule is "wrong", and a character
+# built on it reads as a robot (his example is literally Ex Machina's android). The
+# useful blinks land on a SHIFT OF THOUGHT — Walter Murch's "we blink to cut the film of
+# our own lives" — so the rig now blinks on words that OPEN a new phrase (word starting
+# after a >= 0.35 s word gap, the same evidence the word-gap accents use), placed so the
+# lid is fully OPEN on that word: close 3, hold 2, open 3. Kelly's order is
+# realization -> blink -> new state, so the blink is the cut and the change is read after.
+# The button gets the comedy version: "a long pause, with two wide-eyed blinks would be
+# funny" — a DOUBLE blink after the take's pop. BLINK_SCALE=0 restores the metronome.
+blinks = []
+_bl_prot = [f for f, v in enumerate(gaze) if abs(v) > 0.01] + list(nod)
+if float(os.environ.get("BLINK_SCALE", "1") or 1) >= 1:
+    _cand = []
+    for _k, _q in enumerate(_ws):
+        _f = int(round(_q[1] * FPS))
+        if _f < 36 or _f >= N - 24:
+            continue
+        if _k == 0 or _q[1] - _ws[_k - 1][2] < 0.35:
+            continue
+        if _still[1] > _still[0] and _still[0] - 12 <= _f < _still[1] + 6:
+            continue                              # the freeze owns its frames
+        if TAKE[1] > TAKE[0] and _f >= TAKE[0] - 20:
+            continue                              # the take owns the button
+        if any(abs(_f - _p) < 12 for _p in _bl_prot):
+            continue                              # a nod / dart owns those eyes
+        _cand.append(_f)
+    for _f in _cand:                              # >= 2.2 s apart, 3 maximum
+        if any(abs(_f - _p) < int(2.2 * FPS) for _p in blinks):
+            continue
+        blinks.append(_f)
+        if len(blinks) >= 3:
+            break
+if TAKE[1] > TAKE[0]:                             # double blink on the button (comedy)
+    _b0 = TAKE[1] + 6
+    for _d in (0, 10):
+        _f = _b0 + _d
+        if _f < N - 14 and not any(abs(_f - _p) < 8 for _p in blinks):
+            blinks.append(_f)
+blinks.sort()
+print("BLINK for a reason %d at frames %s (%s s)" % (
+    len(blinks), blinks, [round(f / FPS, 2) for f in blinks]), flush=True)
+
+# ---------- pupil dilation on the word the joke turns on (Krinsky, 2026-12-02) ----------
+# Nothing had ever dilated a pupil: pupil size only moved as a by-product of a blink, so
+# the one piece of eye hardware that carries "interest / realisation" was dead. Krinsky
+# (Animation Mentor): pupil changes belong WITH a blink or a dart — layering brow, lid and
+# pupil is what reads as flesh instead of a mask sliding. Kelly: the state change is read
+# AFTER the blink, so a dilation that collides with a blink is nudged to the open frames.
+# The word is the loudest one in the middle of the clip unless DILATE_WORD names it; a
+# per-frame array, so the renderer applies it as a scale and nothing else.
+dilate = [0.0] * N
+_dw = os.environ.get("DILATE_WORD", "").strip().lower().strip(".,!?")
+_pick = None
+if _dw:
+    for _q in _ws:
+        if _q[0].lower().strip(".,!?") == _dw:
+            _pick = _q
+            break
+if _pick is None:
+    _best = -1.0
+    for _q in _ws:
+        if not (0.30 * DUR <= _q[1] <= 0.85 * DUR):
+            continue
+        _a, _b = int(round(_q[1] * FPS)), int(round(_q[2] * FPS))
+        _pk = max(mouth[_a:_b + 1] or [0.0])
+        if _pk > _best:
+            _best, _pick = _pk, _q
+if _pick is not None and float(os.environ.get("DILATE", "1") or 1) > 0:
+    _f0 = int(round(_pick[1] * FPS))
+    for _p in blinks:                             # never under a closed lid
+        if abs(_f0 - _p) <= 6:
+            _f0 = _p + 5
+    _f1 = _f0 + int(round(1.10 * FPS))
+    for _j in range(N):
+        if _f0 <= _j < _f1:
+            dilate[_j] = min(1.0, (_j - _f0 + 1) / 2.0)      # 2 frames up, then held
+        elif _f1 <= _j < _f1 + 8:
+            dilate[_j] = max(0.0, 1.0 - (_j - _f1 + 1) / 8.0)  # 8 frames back down
+    print("DILATE %r at %.2fs -> frames %d..%d (pupils x%.2f)"
+          % (_pick[0], _pick[1], _f0, _f1 + 8,
+             1 + float(os.environ.get("DIL_AMT", "0.42"))), flush=True)
+
 def caption_at(t):
     gi = 0
     for k, g in enumerate(groups):
@@ -617,7 +701,7 @@ else:
 
 session = dict(w=W, h=H, fps=FPS, nframes=N, mouth=mouth, char=ch, bg=bg, bg2=bg2,
                still=_still, brow_pop=_drop, accents=_acc, take=TAKE, gaze=gaze,
-               sway=sway, nod=nod, shot_cut=_shot_cut)
+               sway=sway, nod=nod, blinks=blinks, dilate=dilate, shot_cut=_shot_cut)
 sd = os.path.join(ROOT, "cache", "session_%s.json" % BASE)
 os.makedirs(os.path.dirname(sd), exist_ok=True)
 json.dump(session, open(sd, "w"))
