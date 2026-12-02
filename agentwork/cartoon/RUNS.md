@@ -134,3 +134,47 @@ purple, Aria) on a dark market shelf. Conflict on line 1, the pear's non-denial 
 reveal, and the grape — who has said nothing for 16 s — delivers the button: "It is the
 pear. It is always the pear. He has been ripe since Tuesday." The answer shot rises the brow
 10 px with the mouth at 0 px so the silence is visible; that is the beat the line depends on.
+
+| 2026-12-02 c | THE COZY LOFT | edge-tts monologue `cozy2.wav` (32.61 s), `build_audio.py` splice, 9 parts | 32.61 s / 783 fr | wide -> cut at 21.00 s to head+shoulders | wide r 0.950 / r_ex 0.960, close r 0.952 / r_ex 0.957, 0 closed-while-loud, 0 frozen, pause 2.70 s, **brow asym PASS (L +8 / R -1, diff +9 px, outward 3 px)**, blink 5/5, dilate 28/28 -> 40/40 px, nod 3/3, sway body +8.7 / head -0.2 px, gaze L +8.0 / R +7.5 px |
+
+THE COZY LOFT details: `brainrot/cozy_v1.mp4` (+ `cozy_send.mp4`, 398 KB), cast CAP
+(SPEAKER_ROT=1, blue) on the warm set (BG_ROT=3), `ARTIC=2 STRESS=0.16 FACE_LEAD=2
+ASYM_WORD=used DILATE_WORD=view SHOT_CUT_AT=21.0 SHOT_Z_B=0.92 FOOTER=`. Script (9 parts,
+written this run): "My landlord calls this apartment cozy. / There is one window. / It looks
+at a brick wall. / I asked about the light. / He said, you get used to it. / I have lived
+here two years. / I am not used to it. / The rent is nine hundred dollars. / So I have a
+view. It is just very close."
+
+Craft added this run (AnimSchool / Justin Weg eyebrows + Lango AWN, note
+`wizard_hut/studied/2026-12-02-one-brow-is-not-a-diagonal-brow.md`):
+- **`brow_asym`**: symmetry is honest only for INVOLUNTARY expressions. Doubt, contempt
+  and suspicion raise one brow more than the other, so a face with only a symmetric
+  accent is a face that can only be surprised. One bar translates up 0.050 world (8.5 px)
+  and 0.012 outward for 2-up/hold/6-down; the other holds. No rotation, so the
+  diagonal-brow rejection is untouched. `brow_asym_qc.py` gates the DIFFERENTIAL rise
+  (raised minus level >= 6 px) because a word accent lifts both bars legitimately.
+
+Three instrument defects found and fixed (all measurement, all with a confident number):
+- **`build_audio.py` skipped ALL part anchoring when one token merged.** The guard was
+  `sum(script tokens) == len(asr words)`; Whisper heard "$900." for "nine hundred dollars"
+  (54 vs 56), so no part was rescaled and "used to it." stayed stamped 15.40-16.00 over a
+  loud span ending 15.35 — 46 % of active-word frames highlighted over silence. Grouping
+  is now by PART WINDOW (nearest exact spliced window), never by count: over-silence
+  36 % -> 9 %. The "$900." token was then split back into nine/hundred/dollars on its own
+  span so the caption matches the voice.
+- **`dilate_qc.py` excluded every frame after the take** (`i >= TK[0]`), so on a clip whose
+  dilation lands after the button it printed "no clean rest frame" and then FAILed on a
+  28 px "plate" (it was still searching the wide-shot box in the close-up). Rest windows are
+  now the take + its settle, and the eye pair is located generically (widest white band that
+  splits into two clusters) — 28/28 -> 40/40 px, plate width unchanged.
+- **`sway_qc.py`'s lip mask matched the warm background.** BG_ROT=3's BG2 (117,71,36)
+  satisfies `r-b>40 & g<80`, so the "mouth" centroid sat at x 447 and moved +22.7 px on a
+  correct stance. Bound it dark (`max<110`) inside the face window; and a stance authored
+  into silence legitimately has no lip pixels at both samples, so the tool now says "n/a"
+  instead of quietly passing or failing.
+
+Residuals, stated: the one-brow window is clamped to 12 frames (0.5 s) because a gaze dart
+starts 16 frames later — full lift holds only 8 frames; the nod accents again all land in
+the first 8 s (frames 17/109/175); the close-up shows the set's window post at the left frame
+edge, accepted as "a window just out of frame" (moving the camera would slide the mouth out
+of the gate crop).
