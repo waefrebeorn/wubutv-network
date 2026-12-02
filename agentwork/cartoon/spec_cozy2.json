@@ -1,0 +1,18 @@
+{
+  "voice": "en-US-GuyNeural",
+  "rate": "-5%",
+  "pitch": "-2Hz",
+  "lead_in": 0.50,
+  "tail": 0.40,
+  "parts": [
+    {"text": "My landlord calls this apartment cozy.", "after": 0.45},
+    {"text": "There is one window.", "after": 0.45},
+    {"text": "It looks at a brick wall.", "after": 0.80},
+    {"text": "I asked about the light.", "after": 0.55},
+    {"text": "He said, you get used to it.", "after": 1.35},
+    {"text": "I have lived here two years.", "after": 0.50},
+    {"text": "I am not used to it.", "after": 1.55},
+    {"text": "The rent is nine hundred dollars.", "after": 0.95},
+    {"text": "So I have a view. It is just very close.", "after": 0.90}
+  ]
+}
