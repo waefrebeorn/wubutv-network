@@ -451,6 +451,54 @@ Krinsky, *How to Animate Blinks and Eye Movements for Subtlety*, 2025).
   cream face plate is 255,253,228) and take the LARGEST CONTIGUOUS BAND. A width invariant is
   meaningless on a 1-2 row lid line — waive it explicitly rather than "fixing" it.
 
+## One brow is not a diagonal brow (asymmetry) — learned 2026-12-02 (run 2)
+
+Source note: `wizard_hut/studied/2026-12-02-one-brow-is-not-a-diagonal-brow.md`
+(Justin Weg, AnimSchool *Animating Eyebrows*; Keith Lango, *'Inspired 3D' Lip-Sync and
+Facial Animation Part 2*, AWN; cross-read AnimSchool *Animating the Head*).
+
+- **Symmetry is only honest when the emotion is involuntary.** "Involuntary reactions,
+  like surprise or fear, tend to make the brows more symmetrical. Voluntary emotions such
+  as curiosity, suspicion, or contempt tend to create asymmetry." A rig with one symmetric
+  brow accent can only be surprised — which is why the clean face read as a mask even after
+  blinks, darts and dilation landed.
+- **Asymmetry is a translation, not a tilt.** The rejection is a ROTATED brow bar; one
+  horizontal bar rising is a different control. `brow_asym: [[f0, f1, side]]` (driver
+  `ASYM_WORD`, `ASYM_SIDE`, `ASYM=0`), renderer `ASYM_LIFT` 0.050 world (8.5 px) +
+  `ASYM_OUT` 0.012 outward, 2 frames up / hold / 6 down. The outward travel is the honest
+  approximation of Weg's "the inner brow pulls out" on a single rigid bar (arcs cannot be
+  keyed) — log it as an approximation.
+- **Clamp the hold, do not cancel the dart.** A gaze dart 16 frames later forces the window
+  down to 12 frames; the 8-frame full-lift hold still reads. Check `gaze[]` before choosing
+  f1 or the two beats overlap (measured on the first session build: the dart's snap-back
+  landed on the brow's ramp).
+- **Gate the DIFFERENTIAL rise, not the absolute row.** An ordinary word accent lifts BOTH
+  bars, so an absolute check scores that as the feature. `brainrot/brow_asym_qc.py` requires
+  raised-minus-level >= 6 px, level <= 4 px, outward >= 1 px and level bar <= 1 px. Measured
+  on THE COZY LOFT: L +8, R -1, differential +9, outward 3 px.
+- **A short window moves the peak.** On a clamped 12-frame window the old `f0+9` sample
+  landed on the settle ramp and read a third of the lift; the default now samples the middle
+  of the hold.
+
+## The mouth is impressionist, and the caption track is its own measurement
+
+- **Lango: "animating speech is not animating letters."** Opens and closes are "more than
+  75%" of lip sync; a literal viseme per letter pops (open->closed->open in three frames).
+  The median-of-3 hold and the 2-frame contacts are the right floor.
+- **"Hit the sound shape at least two frames before the sound is heard"** — sight is
+  processed faster than sound, so a same-frame envelope lip-sync reads late. Not yet keyed
+  on this rig (the envelope is same-frame by construction); the best lag is measured and
+  reported rather than assumed.
+- **Part anchoring must not depend on the token count.** `build_audio.py` used to run its
+  per-part rescale only when `sum(script tokens) == len(ASR words)`; one merged token
+  ("$900." for "nine hundred dollars") silently skipped anchoring for EVERY part, leaving
+  three words stamped over silence (46 % of active-word frames). Group by PART WINDOW
+  instead — the splice times are exact — and print a words-per-part table so a mismatch is
+  visible. Caption-over-silence 36 % -> 9 %.
+- **A caption that contradicts the voice is still a defect.** The ASR token "$900." was
+  split back into nine/hundred/dollars across its own span (each word getting a share of the
+  highlight time) so the band reads what the voice says.
+
 ## Caption timing is a measurement too (2026-12-02)
 
 - **Whisper stretches a word into the silence that follows it**, and the caption track — not
