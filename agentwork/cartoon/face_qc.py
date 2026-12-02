@@ -51,6 +51,12 @@ qs.pop("sway", None)
 # The camera CUT is a framing change, not hardware: a 6-frame QC render at one framing
 # would mix two shots in one sheet and the absolute brow/pupil rows would be wrong.
 qs.pop("shot_cut", None)
+# Blinks and pupil dilation are ACTING tracks, frame-indexed like the take: a 6-frame QC
+# render renumbers the clip, so a blink could land on a hardware pick and score "no
+# pupils" (or a dilated pupil could score a wider eye than the rig has at rest).
+qs.pop("blinks", None)
+qs.pop("dilate", None)
+qs.pop("nod", None)
 qpath = os.path.join(os.path.dirname(SJ), "session_qc.json")
 json.dump(qs, open(qpath, "w"))
 os.makedirs(OUTDIR, exist_ok=True)
