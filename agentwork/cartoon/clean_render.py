@@ -414,6 +414,36 @@ for _f0 in NODF:
 if NODF:
     print("NOD hits %d at %s, peak %.1f px down, dip %.1f px up" % (
         len(NODF), NODF, round(NOD_AMP * 169, 1), round(0.55 * NOD_AMP * 169, 1)))
+# ---------- blink for a reason (Shawn Kelly / Natasha Krinsky, 2026-12-02) ----------
+# The old schedule was `(i - 48) % 106`: a 4.42 s metronome in every clip, which is the
+# exact rule Kelly calls wrong — a character that blinks on a timer reads as a robot
+# (his example is Ex Machina's android). The driver now authors blinks on SHIFTS OF
+# THOUGHT (words that open a new phrase) plus a double blink on the button. Curve: 3
+# frames closing, 2 held, 3 opening (Krinsky: most blinks are 3-5 down, a brief hold,
+# 2-4 up). With no `blinks` key the metronome stays for old sessions.
+BLINKF = [int(f) for f in (S.get("blinks") or [])]
+BLINKV = [0.0] * N          # 1.0 = lid fully closed
+_BL_CURVE = ((-3, 0.10), (-2, 0.45), (-1, 0.80), (0, 1.0), (1, 1.0),
+             (2, 0.72), (3, 0.40), (4, 0.14), (5, 0.0))
+for _f0 in BLINKF:
+    for _k, _v in _BL_CURVE:
+        _j = _f0 + _k
+        if 0 <= _j < N and not (STILL1 > STILL0 and STILL0 <= _j < STILL1):
+            BLINKV[_j] = max(BLINKV[_j], _v)
+if BLINKF:
+    print("BLINKS authored %d at %s (%.2fs metronome OFF)" % (
+        len(BLINKF), BLINKF, 106 / float(FPS)))
+# ---------- pupil dilation (Krinsky, 2026-12-02) ----------
+# A pure scale on the pupil: it cannot rotate a brow, cross the face, or push the head
+# out of the gate crop. 0.42 = 17.6 px -> 25 px pupil; the white plate is 50 px wide and
+# leaves 13 px of white on the far side at full dilation, so the eye never turns into a
+# hole. DIL_AMT=0 disables it for an A/B control.
+DIL = [float(v) for v in (S.get("dilate") or [])]
+DIL_AMT = float(os.environ.get("DIL_AMT", "0.42"))
+if any(v > 0.01 for v in DIL):
+    _dk = [i for i, v in enumerate(DIL) if v > 0.99]
+    _dk0, _dk1 = (_dk[0], _dk[-1]) if _dk else (0, 0)
+    print("DILATE peak frames %d-%d, pupils x%.2f" % (_dk0, _dk1, 1 + DIL_AMT))
 for i in range(_FROM, _TO):
     op = float(MOUTH[i]) if i < len(MOUTH) else 0.0
     op = max(0.0, min(1.0, op))
@@ -462,19 +492,31 @@ for i in range(_FROM, _TO):
     # never END on a blink: the last frame is the one the viewer holds, and a squashed
     # eye plate there reads as a broken face rather than a blink.
     _no_blink = _in_still or i >= N - 8
-    if (not _no_blink) and 48 <= i and bf in (0, 5):
+    _bv = 0.0 if (i >= N - 8) else BLINKV[i]
+    if _bv > 0.0:                   # authored blink: the lid closes over 3, holds 2, opens 3
+        ez = 0.12 * (1.0 - _bv) + 0.006 * _bv
+        pz = 0.060 * (1.0 - _bv) + 0.0008 * _bv
+    elif BLINKF:
+        ez, pz = 0.12, 0.060        # authored schedule: OPEN is the default, not a timer
+    elif (not _no_blink) and 48 <= i and bf in (0, 5):
         ez, pz = 0.055, 0.012
     elif (not _no_blink) and 48 <= i and bf in (1, 2, 3, 4):
         ez, pz = 0.006, 0.0008
     else:
         ez, pz = 0.12, 0.060
-    if _tkeye is not None:          # the take owns the eyes: closed on the dip, open on the pop
+    # the take owns the eyes (closed on the dip, open on the pop), EXCEPT on an authored
+    # blink: Kelly's double blink is played AFTER the pop, so a scheduled blink overrides
+    # the take's held-open eyes instead of being cancelled by them.
+    if _tkeye is not None and _bv <= 0.0:
         ez = _tkeye
         pz = 0.0008 if ez <= 0.02 else 0.060
+    _dl = DIL[i] if i < len(DIL) else 0.0
+    _dsc = 1.0 + DIL_AMT * _dl
     for e in EYES:
         e.scale.z = ez
     for p in PUPS:
-        p.scale.z = pz
+        p.scale.z = pz * _dsc
+        p.scale.x = 0.052 * _dsc
     _gv = GZ[i] if i < len(GZ) else 0.0
     if _gv:
         for p in PUPS:
