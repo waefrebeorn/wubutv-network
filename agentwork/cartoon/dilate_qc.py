@@ -45,8 +45,8 @@ for i in range(start - 1, max(0, start - 40), -1):
         continue
     if ST[1] > ST[0] and ST[0] <= i < ST[1]:
         continue
-    if TK[1] > TK[0] and i >= TK[0]:
-        continue
+    if TK[1] > TK[0] and TK[0] <= i <= TK[2] + 12:
+        continue          # the take window + settle, not "everything after the take"
     rest = i
     break
 if rest is None:
@@ -63,43 +63,62 @@ def frames(idxs):
 
 
 def eye(img):
-    """(plate_w, left pupil width, right pupil width, min white margin right of pupil)."""
-    y0, y1, x0, x1 = 200, 310, 190, 350
-    sub = img[y0:y1, x0:x1]
-    # Eye white renders at ~(250,250,252). A looser mask (b >= 246) also caught JPEG
-    # ringing around the DARK BROW BAR, and a min/max row span then started the "plate" on
-    # row 216 (the brow) -- so the pupil probe ran THROUGH the brow and measured a 45 px
-    # "pupil" that filled its whole 45 px window, reporting zero dilation on a clip that
-    # dilates 17 -> 25 px. Take the LARGEST CONTIGUOUS BAND of rows, never min/max.
-    m = (sub[:, :, 0] >= 245) & (sub[:, :, 1] >= 245) & (sub[:, :, 2] >= 248)
-    rows = [int(r) for r in np.where(m.sum(axis=1) >= 10)[0]]
+    """(plate_w, left pupil width, right pupil width, margin) at ANY framing.
+
+    The first version hard-coded the wide-shot box (rows 200-310, x 190-350). The
+    dilation on THE COZY LOFT sits at 29.7 s, i.e. INSIDE the close-up shot, where the
+    plates are 1.5x bigger and lower: the box found a 28 px "plate" and two 0 px
+    "pupils", and the gate printed FAIL on an eye beat it could not see. Locate the eye
+    pair generically instead: the widest white band in the head area that splits into TWO
+    column clusters is the eye pair, and each cluster gives its own pupil window.
+    """
+    m = (img[:, :, 0] >= 245) & (img[:, :, 1] >= 245) & (img[:, :, 2] >= 248)
+    m[:150] = False                      # the serif title is white
+    m[560:] = False                      # the caption band is white text
+    m[:, :120] = False
+    m[:, 420:] = False
+    rows = [r for r in range(m.shape[0]) if m[r].sum() >= 10]
     if not rows:
         return (0, 0, 0, 0)
     bands, cur = [], [rows[0]]
     for r in rows[1:]:
-        if r - cur[-1] <= 2:
+        if r - cur[-1] <= 3:
             cur.append(r)
         else:
             bands.append(cur); cur = [r]
     bands.append(cur)
-    best = max(bands, key=len)
-    ptop, pbot = best[0] + y0, best[-1] + y0
-    band = m[best[0]:best[-1] + 1]
-    cols = np.where(band.any(axis=0))[0]
-    pwid = int(cols.max() - cols.min() + 1) if len(cols) else 0
-    dark = img.max(axis=2) < 80
-    widths, margins = [], []
-    for (cx0, cx1) in ((205, 250), (290, 335)):
-        d = dark[ptop + 6:pbot - 2, cx0:cx1]
-        cc = np.where(d.sum(axis=0) >= 4)[0]
-        if not len(cc):
-            widths.append(0)
-            margins.append(0)
+    best = None
+    for b in bands:
+        if not (10 <= len(b) <= 90):
             continue
-        widths.append(int(cc.max() - cc.min() + 1))
-        # white margin: distance from the pupil's outer edge to the plate's outer edge
-        margins.append(0)
-    return (pwid, widths[0], widths[1], 0)
+        band = m[b[0]:b[-1] + 1]
+        cols = [c for c in range(band.shape[1]) if band[:, c].sum() >= 3]
+        if not cols:
+            continue
+        cl, cur = [], [cols[0]]
+        for c in cols[1:]:
+            if c - cur[-1] <= 4:         # mullion-free: a gap > 4 px splits the plates
+                cur.append(c)
+            else:
+                cl.append(cur); cur = [c]
+        cl.append(cur)
+        if len(cl) < 2:
+            continue
+        w = (cl[0][-1] - cl[0][0]) + (cl[1][-1] - cl[1][0])
+        if best is None or w > best[0]:
+            best = (w, b, cl[:2])
+    if best is None:
+        return (0, 0, 0, 0)
+    _, b, cl = best
+    ptop, pbot = b[0], b[-1]
+    pwid = int((cl[1][-1] - cl[0][0]) + 1)
+    dark = img.max(axis=2) < 80
+    widths = []
+    for c in cl:
+        d = dark[ptop + 4:pbot - 1, c[0]:c[-1] + 1]
+        cc = np.where(d.sum(axis=0) >= 4)[0]
+        widths.append(int(cc.max() - cc.min() + 1) if len(cc) else 0)
+    return (pwid, widths[0], widths[1], ptop)
 
 
 A, B = frames([rest, peak])
