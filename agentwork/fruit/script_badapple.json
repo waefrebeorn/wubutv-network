@@ -1,0 +1,36 @@
+{
+  "title": "THE BAD APPLE",
+  "bg": [0.10, 0.09, 0.14],
+  "bg2": [0.30, 0.22, 0.26],
+  "shelf": [0.18, 0.12, 0.09],
+  "cast": {
+    "apple": {
+      "voice": "en-US-GuyNeural", "rate": "-4%", "pitch": "-2Hz",
+      "body": [0.80, 0.16, 0.18], "shade": [0.44, 0.06, 0.08],
+      "accent": [0.30, 0.50, 0.22], "leaf": [0.24, 0.48, 0.20],
+      "lip": [0.18, 0.04, 0.05], "shape": "round", "hook": "stem",
+      "gaze": 1.0
+    },
+    "pear": {
+      "voice": "en-GB-SoniaNeural", "rate": "-2%", "pitch": "+0Hz",
+      "body": [0.86, 0.80, 0.40], "shade": [0.54, 0.48, 0.16],
+      "accent": [0.32, 0.50, 0.22], "leaf": [0.26, 0.52, 0.24],
+      "lip": [0.26, 0.06, 0.05], "shape": "pear", "hook": "leafcap",
+      "gaze": -1.0
+    },
+    "grape": {
+      "voice": "en-US-AriaNeural", "rate": "+3%", "pitch": "+2Hz",
+      "body": [0.46, 0.26, 0.60], "shade": [0.24, 0.11, 0.34],
+      "accent": [0.34, 0.46, 0.20], "leaf": [0.24, 0.46, 0.20],
+      "lip": [0.30, 0.06, 0.14], "shape": "round", "hook": "nubs",
+      "gaze": 0.0
+    }
+  },
+  "lines": [
+    {"name": "apple", "text": "There is a bad apple in this crate, and it is not me. I have been here nine years."},
+    {"name": "pear", "text": "Nobody said it was you, Gary."},
+    {"name": "apple", "text": "You did. With your face."},
+    {"name": "pear", "text": "That is just what a pear looks like.", "gap_after": 1.15},
+    {"name": "grape", "text": "It is the pear. It is always the pear. He has been ripe since Tuesday."}
+  ]
+}
