@@ -78,6 +78,11 @@ def collect():
                 ext = os.path.splitext(fn)[1].lower()
                 if ext not in EXTS or fn in SKIP_NAMES:
                     continue
+                # build_audio.py writes per-part edge-tts segments beside the splice
+                # (OUT.wav.p0.wav, OUT.wav.p1.mp3 ...). They are intermediates, not media:
+                # a 2026-12-01 run uploaded ten of them.
+                if re.search(r"\.p\d+\.(wav|mp3)$", fn):
+                    continue
                 if re.fullmatch(r"f_\d{3,5}\.(png|jpg)", fn):
                     continue  # frame dump, not an asset
                 try:
@@ -145,6 +150,22 @@ def main():
                     path_in_repo="MANIFEST.json", repo_id=REPO, repo_type="dataset")
     json.dump(man, open(MANIFEST, "w"), indent=1)
     remote = api.list_repo_files(repo_id=REPO, repo_type="dataset")
+    # The manifest is the proof, so it must not name files that are not there: deleting
+    # intermediates remotely (build_audio per-part wavs, 2026-12-01) left five entries
+    # pointing at nothing, and a re-run with no local changes never noticed.
+    rset = set(remote)
+    missing = [k for k in man if k not in rset]
+    if missing:
+        for k in missing:
+            man.pop(k, None)
+        doc["files"] = man
+        doc["file_count"] = len(man)
+        doc["total_bytes"] = sum(v.get("bytes", 0) for v in man.values())
+        api.upload_file(path_or_fileobj=json.dumps(doc, indent=1).encode(),
+                        path_in_repo="MANIFEST.json", repo_id=REPO, repo_type="dataset")
+        json.dump(man, open(MANIFEST, "w"), indent=1)
+        remote = api.list_repo_files(repo_id=REPO, repo_type="dataset")
+        print(f"pruned {len(missing)} manifest entries with no remote file")
     print(f"remote files: {len(remote)} | manifest entries: {len(man)}")
 
 
