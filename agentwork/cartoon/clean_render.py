@@ -318,6 +318,34 @@ if STILL1 > STILL0:
     print("STILL window %d-%d (%.2fs)" % (STILL0, STILL1, (STILL1 - STILL0) / FPS))
 if DROP1 > DROP0:
     print("BROW POP %d-%d x%.1f" % (DROP0, DROP1, BROW_POP))
+
+# ---------- asymmetric brow: voluntary doubt breaks symmetry (AnimSchool, 2026-12-02) ----------
+# Involuntary reactions (surprise, fear) are symmetrical; VOLUNTARY ones -- curiosity,
+# suspicion, contempt -- are not, and "raise one brow more than the other" is the cheapest
+# way to read doubt on a face. On this rig the brow is one rigid bar, so the asymmetry is a
+# TRANSLATION: one bar rises and travels slightly OUTWARD (Weg: the inner brow is the active
+# one; when the brow goes up it pulls out), the other stays put. Rotation stays banned --
+# that is the diagonal-brow rejection, not this.
+ASYM = S.get("brow_asym") or []          # [[f0, f1, side]]  side -1 = screen-left brow
+ASYM_LIFT = float(os.environ.get("ASYM_LIFT", "0.050"))   # 0.050 world = 8.5 px @540x960
+ASYM_OUT = float(os.environ.get("ASYM_OUT", "0.012"))     # 2 px of outward travel
+ASYM_L, ASYM_R = [0.0] * N, [0.0] * N
+for _a in ASYM:
+    _f0, _f1, _sd = int(_a[0]), int(_a[1]), int(_a[2])
+    for _j in range(max(0, _f0), min(N, _f1)):
+        if _j < _f0 + 2:
+            _v = (_j - _f0 + 1) / 2.0                    # 2 frames up
+        elif _j >= _f1 - 6:
+            _v = max(0.0, (_f1 - 1 - _j) / 6.0)          # 6 frames back down
+        else:
+            _v = 1.0                                     # hold
+        if _sd < 0:
+            ASYM_L[_j] = max(ASYM_L[_j], _v)
+        else:
+            ASYM_R[_j] = max(ASYM_R[_j], _v)
+if ASYM:
+    print("BROW ASYM %d window(s), side(s) %s, peak %.1f px"
+          % (len(ASYM), [a[2] for a in ASYM], round(ASYM_LIFT * 169)))
 brow_lift = [0.0] * N
 if LIVING:
     _onsets = []
@@ -566,7 +594,11 @@ for i in range(_FROM, _TO):
             _lift *= BROW_POP
             _lift = max(_lift, BROW_LIFT * BROW_POP * 0.85)
         for _b in BROWS:
-            _b.location.z = BROW_Z + _lift + _hp
+            # Which bar is this? BROWS is built for side in (-1, 1); the name carries it.
+            _sl = -1 if _b.name.endswith("_-1") else 1
+            _av = (ASYM_L[i] if _sl < 0 else ASYM_R[i]) if ASYM else 0.0
+            _b.location.z = BROW_Z + _lift + _hp + ASYM_LIFT * _av
+            _b.location.x = HD_X0[_b.name] + _hx + ASYM_OUT * _av * _sl
     bpy.context.view_layer.update()
     scene.frame_set(i)
     scene.render.filepath = os.path.join(OUT, "frame_%05d.jpg" % i)
