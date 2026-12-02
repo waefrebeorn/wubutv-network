@@ -612,6 +612,49 @@ if _pick is not None and float(os.environ.get("DILATE", "1") or 1) > 0:
           % (_pick[0], _pick[1], _f0, _f1 + 8,
              1 + float(os.environ.get("DIL_AMT", "0.42"))), flush=True)
 
+# ---------- asymmetric brow: voluntary doubt (AnimSchool / Justin Weg, 2026-12-02) ----------
+# "A character questioning something will raise both brows evenly, while a character
+# expressing doubt or confusion might raise one brow more than the other." Involuntary
+# reactions stay symmetrical; voluntary ones break symmetry. One bar rises 8.5 px and pulls
+# outward 2 px for ~1.2 s, the other holds -- a translation, never a rotation (the
+# diagonal-brow rejection stands). ASYM_WORD names the word the doubt lands on.
+brow_asym = []
+_aw = os.environ.get("ASYM_WORD", "").strip().lower().strip(".,!?'\"")
+_pick_a = None
+if _aw:
+    for _q in _ws:
+        if _q[0].lower().strip(".,!?'\"") == _aw:
+            _pick_a = _q
+            break
+if _pick_a is None:
+    # Fallback: the word that opens the longest mid-clip pause -- the beat where a character
+    # takes a line in and has not answered it yet (Paez's pause, reused as a doubt beat).
+    _bestg = 0.0
+    for _k in range(1, len(_ws)):
+        _gap = _ws[_k][1] - _ws[_k - 1][2]
+        if not (0.22 * DUR <= _ws[_k][1] <= 0.70 * DUR):
+            continue
+        if _gap > _bestg + 0.02:
+            _bestg, _pick_a = _gap, _ws[_k]
+if _pick_a is not None and float(os.environ.get("ASYM", "1") or 1) > 0:
+    _fa = int(round(_pick_a[1] * FPS))
+    if _still[1] > _still[0] and _still[0] - 10 <= _fa < _still[1] + 4:
+        _fa = _still[1] + 4                    # the freeze owns its frames
+    _fb = min(N - 4, _fa + 2 + int(round(1.15 * FPS)) + 6)
+    # One action at a time: the authors' gaze dart owns the pupils, so a brow that rose
+    # through it would be two competing face actions (and, measured on the first session
+    # build, the dart's snap-back landed on the brow's ramp). Clamp the hold to stop one
+    # frame before the next dart rather than cancelling either beat.
+    _gz = [j for j in range(_fa, _fb) if abs(gaze[j]) > 0.01]
+    if _gz:
+        _fb = max(_fa + 10, min(_fb, _gz[0] - 1))
+        print("BROW ASYM clamped to frame %d by the gaze dart at %d" % (_fb, _gz[0]),
+              flush=True)
+    _aside = int(os.environ.get("ASYM_SIDE", "-1"))   # -1 = screen-left brow, +1 right
+    brow_asym = [[_fa, _fb, _aside]]
+    print("BROW ASYM %r at %.2fs -> frames %d..%d side %+d"
+          % (_pick_a[0], _pick_a[1], _fa, _fb, _aside), flush=True)
+
 def caption_at(t):
     gi = 0
     for k, g in enumerate(groups):
@@ -701,7 +744,8 @@ else:
 
 session = dict(w=W, h=H, fps=FPS, nframes=N, mouth=mouth, char=ch, bg=bg, bg2=bg2,
                still=_still, brow_pop=_drop, accents=_acc, take=TAKE, gaze=gaze,
-               sway=sway, nod=nod, blinks=blinks, dilate=dilate, shot_cut=_shot_cut)
+               sway=sway, nod=nod, blinks=blinks, dilate=dilate, shot_cut=_shot_cut,
+               brow_asym=brow_asym)
 sd = os.path.join(ROOT, "cache", "session_%s.json" % BASE)
 os.makedirs(os.path.dirname(sd), exist_ok=True)
 json.dump(session, open(sd, "w"))
