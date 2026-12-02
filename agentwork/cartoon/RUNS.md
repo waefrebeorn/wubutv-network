@@ -81,3 +81,56 @@ f302 vs control f304, eyes reopen f304 in both = 2 frames of lead. Session gate 
 r_ex 0.960, 0 closed-while-loud, 0 open-in-silence, hold median 3, redraw 34 %. Caption
 pass re-run once with CAPTIONS_ONLY after the widow fix ("I don't like it when I have /
 it" -> "when I / have it").
+
+| 2026-12-02 | THE FREE ALARM | edge-tts monologue `free.wav` (28.47 s), `build_audio.py` splice | 28.47 s / 683 fr | wide -> cut at 25.62 s (the take) to head+shoulders | wide r 0.946 / r_ex 0.947, close r 0.928 / r_ex 0.929, 0 closed-while-loud, 0 frozen, pause 2.84 s, **blink 5/5 on encoded pixels**, **dilate PASS 17/18 -> 25/24 px** |
+
+THE FREE ALARM details: `brainrot/free_v1.mp4` (+ `free_send.mp4`, 334 KB), cast CROWN
+(SPEAKER_ROT=4, lavender/gold) on the blue set (BG_ROT=0), `ARTIC=2 STRESS=0.18 FACE_LEAD=2
+SHOT_Z_B=0.92 DILATE_WORD=considering FOOTER=`. Script (8 parts, written this run):
+"I don't own an alarm clock. / I have a dog next door. / He starts at three fifty. / Not
+barking. / Just considering it. / By four he's fully committed. / And it costs nothing.
+Best clock I ever had. / I have never once hit snooze on a dog." The laugh is last; FOOTER
+is empty because the audio is edge-tts, never Suno.
+
+Craft added this run (Kelly / Krinsky, `wizard_hut/studied/2026-12-02-blink-for-a-reason-and-pupils.md`):
+- **`blinks`**: the 4.42 s metronome (`(i-48)%106`) is gone — Kelly's article is literally
+  "blink every 2 s is wrong, you get a robot". Blinks are authored on words that OPEN a new
+  phrase, lid fully open on the new word (close 3 / hold 2 / open 3), max 3, >= 2.2 s apart,
+  kept out of the still, the take, the nods and the darts; plus Kelly's comedy **double
+  blink** 6 and 16 frames after the take's pop. 5 blinks fired. `BLINK_SCALE=0` restores the timer.
+- **`dilate`**: pupils had never been driven (size only moved as a blink by-product). Now a
+  0..1 array on the word the joke turns on (`DILATE_WORD`, else the loudest word mid-clip),
+  2 frames up / hold 1.1 s / 8 down, pupil scale `1 + 0.42*d`. It is nudged off any blink so
+  the change lands while the eye is OPEN (Kelly's order: realisation -> blink -> new state).
+
+Three defects found and fixed on the way (all instruments, none cosmetic):
+- **The mouth gate's default CROP could not see the close-up.** `qc_cartoon.py` defaulted to
+  a 110-row box ending at row 385; the close-up mouth starts at ~389, so shot B scored
+  mouth 0-6 px / r 0.65 / FAIL on a clip that measures r 0.929 in a 260-row box. Default is
+  now 200:260:170:265 (the two-shot box). Widen the box, never the mouth.
+- **Whisper stamped captions into silence.** "considering" 13.38-13.86 and "it." 13.86-14.18
+  while the waveform is digital silence from 13.50: the gold highlight played over no voice
+  with the jaw shut. `build_audio.py` now drops zero-length and tail-silence artifacts, then
+  **anchors each part's words to that part's own spliced window** and rescales them onto its
+  measured loud span (caption-over-silence 43 % -> 10 %), with a per-word tail clamp after.
+- **A mask min/max span is not an object.** x264 leaves a single near-white row above the eye
+  plate; `blink_qc` read a 2-row lid line as a 35 px plate (FAIL on a good blink) and
+  `dilate_qc` started its "plate" on the brow and measured a 45 px pupil that never changed.
+  Both now take the LARGEST CONTIGUOUS BAND, and a width invariant is waived on a <= 2-row
+  lid line (a 1-px line has no measurable width).
+
+Residuals, stated: the close-up crown clears the title card by 13 px (was 3 px before
+SHOT_Z_B 0.86 -> 0.92) — visible, but it is the tightest hook in the set, so a taller
+feature would need a lower close-up framing. Nod accents all land in the first 7 s (3 max,
+earliest-first); the back half is carried by the take and the word-gap brow accents. The
+active-word highlight can trail the voice by one word at a boundary (measured on
+"Just considering": the gold sat on "Just" for ~1 frame of "considering").
+
+| 2026-12-02 b | THE BAD APPLE (fruit) | 5 edge-tts lines spliced, one voice per fruit (`fruit/script_badapple.json`) | 24.71 s / 593 fr | one shot per line, long-take; grape answer shot at 16.4 s | mouth r 0.999, 0 closed-while-loud, 0 frozen, answer-shot brow rise 10 px with mouth 0, FACE_GATE PASS (static arms: 0 px change outside the face box) |
+
+THE BAD APPLE details: `fruit/badapple_v1.mp4` (+ `badapple_send.mp4`, 341 KB). Cast apple
+(round + stem, red, Guy), pear (pear shape + leafcap, yellow, Sonia) and grape (round + nubs,
+purple, Aria) on a dark market shelf. Conflict on line 1, the pear's non-denial is the
+reveal, and the grape — who has said nothing for 16 s — delivers the button: "It is the
+pear. It is always the pear. He has been ripe since Tuesday." The answer shot rises the brow
+10 px with the mouth at 0 px so the silence is visible; that is the beat the line depends on.
