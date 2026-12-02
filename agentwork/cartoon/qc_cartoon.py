@@ -47,7 +47,12 @@ if len(sys.argv) > 4 and os.path.exists(sys.argv[4]):
     # The mouth box is env-overridable: a clip with a camera CUT has two framings, and
     # a fixed 200x110 box can only ever see one of them. WIDEN it (CROP=w:h:x:y) so the
     # lip-colour mask — the only lip-coloured geometry in the scene — is found in both.
-    _cw, _ch, _cx, _cy = [int(v) for v in os.environ.get("CROP", "200:110:170:275").split(":")]
+    # DEFAULT IS NOW THE TWO-SHOT BOX (200x260 at 170:265): the old wide-only default
+    # (200x110 at 170:275) stopped at row 385, one pixel above where the close-up mouth
+    # starts, and scored THE FREE ALARM's close-up at mouth 0-6 px / r 0.65 / FAIL on a
+    # clip that measures r 0.929 in the correct box. A gate box that cannot see the shot
+    # is a measurement fault, not a clip fault — widen the box, never the mouth.
+    _cw, _ch, _cx, _cy = [int(v) for v in os.environ.get("CROP", "200:260:170:265").split(":")]
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", MP4, "-vf",
                                    "crop=%d:%d:%d:%d,format=rgb24" % (_cw, _ch, _cx, _cy),
                                    "-f", "rawvideo", "-"])
