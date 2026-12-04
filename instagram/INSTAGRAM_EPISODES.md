@@ -202,3 +202,4 @@
 | ST-010 | The Returned Hearing / The Sealed Question | 2026-11-27 07:30 EDT | 17969110116216549 | STATION — ep010 (ST-010) · WuBuTV canon · ~ WuBu ~ #WuBuTV #stationcanon | posted |
 | E2-SHOW-1-THE-MACHINE | THE MACHINE E2 — The Mouth That Moved First | 2026-11-27 09:49 EDT | 18121102942789721 | THE MACHINE — "The Mouth That Moved First" · E2 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
 | MORPH-ONE-SHORT-E1 | ONE SHORT E1 — Thirty-One Umbrellas | 2026-11-27 12:19 EDT | 18652748953014716 | ONE SHORT — "Thirty-One Umbrellas" · E1 · [ARC-3 · THE COUNT · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
+| NO-TALKING-AT-THE-TABLE-E1 | NO TALKING AT THE TABLE E1 — Who Loses His Chair First? | 2026-11-28 00:19 EDT | 18003943497042495 | NO TALKING AT THE TABLE — "Who Loses His Chair First?" · E1 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
