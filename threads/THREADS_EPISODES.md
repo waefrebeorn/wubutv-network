@@ -205,3 +205,4 @@
 | THE-BIG-JAR-E1 | THE BIG JAR E1 — Who Touches the Line First? | 2026-12-04 05:36 EST | 18136136249482934 | THE BIG JAR — "Who Touches the Line First?" · E1 · [ARC-3 · THE COUNT · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
 | ST-021 | The Hand Nobody Recognized / The Look That Followed | 2026-12-04 07:45 EST | 18583317844075958 | STATION — ep021 (ST-021) · WuBuTV canon · ~ WuBu ~ #WuBuTV #stationcanon | posted |
 | ST-022 | The Door That Kept Her Place / The Step The Dispatcher Took | 2026-12-04 16:31 EST | 18085511285546398 | STATION — ep022 (ST-022) · WuBuTV canon · ~ WuBu ~ #WuBuTV #stationcanon | posted |
+| E2-SHOW-5-THE-LAST-SEAT | THE LAST SEAT E2 — Ask the Seat | 2026-12-04 17:49 EST | 18095421746295504 | THE LAST SEAT — "Ask the Seat" · E2 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
