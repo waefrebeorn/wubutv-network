@@ -206,3 +206,4 @@
 | SHE-TOOK-MY-FACE-E1 | SHE TOOK MY FACE E1 — Whose Smile Is She Wearing? | 2026-12-04 05:19 EDT | 18417582049094350 | SHE TOOK MY FACE — "Whose Smile Is She Wearing?" · E1 · [ARC-2 · THE ROSTER THAT KEEPS EVERYONE · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
 | ST-011 | The Return Nobody Sent For / The Coat Worn Inside Out | 2026-12-04 07:30 EDT | 17882309355562044 | STATION — ep011 (ST-011) · WuBuTV canon · ~ WuBu ~ #WuBuTV #stationcanon | posted |
 | E2-SHOW-2-THE-TENTH-SECOND | THE TENTH SECOND E2 — The Chalk Wall | 2026-12-04 09:49 EDT | 18113945363339600 | THE TENTH SECOND — "The Chalk Wall" · E2 · [ARC-3 · THE COUNT · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
+| E2-SHOW-5-THE-LAST-SEAT | THE LAST SEAT E2 — Ask the Seat | 2026-12-04 12:19 EDT | 18661369741026228 | THE LAST SEAT — "Ask the Seat" · E2 · [ARC-1 · The One Viewer · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
