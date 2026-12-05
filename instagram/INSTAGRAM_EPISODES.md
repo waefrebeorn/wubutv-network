@@ -209,3 +209,4 @@
 | E2-SHOW-5-THE-LAST-SEAT | THE LAST SEAT E2 — Ask the Seat | 2026-12-04 12:19 EDT | 18661369741026228 | THE LAST SEAT — "Ask the Seat" · E2 · [ARC-1 · The One Viewer · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
 | MORPH-HOLD-ON-E3 | HOLD ON E3 — Write That the Holder Stole | 2026-12-05 00:18 EDT | 17919282114518042 | HOLD ON — "Write That the Holder Stole" · E3 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
 | ST-012 | The Slip The Pocket Kept / The Third Mark That Returned Its Maker | 2026-12-05 02:29 EDT | 18017443019762863 | STATION — ep012 (ST-012) · WuBuTV canon · ~ WuBu ~ #WuBuTV #stationcanon | posted |
+| MORPH-HOLD-ON-E3-PART2 | HOLD ON E3 Part 2 — Write That I Paid | 2026-12-05 04:48 EDT | 18066040859568063 | HOLD ON — "Write That I Paid" · E3 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
