@@ -7433,6 +7433,20 @@
    "kind": "station-episode",
    "tier": "current",
    "caption": "STATION — ep024 (ST-024) · WuBuTV canon · ~ WuBu ~\n#WuBuTV #stationcanon"
+  },
+  {
+   "item": "MORPH-LAST-SEAT-E1",
+   "platform": "threads",
+   "posted": true,
+   "source": "release-lane",
+   "post_ids": [
+    "18120825098027576"
+   ],
+   "ledger_rows": 1,
+   "posted_utc": "2026-12-05T11:00:36Z",
+   "kind": "show-episode",
+   "tier": "current",
+   "caption": "THE LAST SEAT — \"Night One: The Woman with the White Stub\" · E1 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~\n#WuBuTV #aishow #aimusicvideo"
   }
  ]
 }
