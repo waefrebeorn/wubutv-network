@@ -22,7 +22,11 @@
 #define sleep_s(s) Sleep((DWORD)(s) * 1000)
 #endif
 
-#define API_HOST "loremotion-production.up.railway.app"
+/* The app posts to its own origin, which proxies to the backend. Posting straight at
+ * the railway host returns 403 captcha_failed forever; posting to /api/jobs on the
+ * site origin returns 201/429 normally. Measured 2026-12-05 by capturing the page's
+ * own POST over CDP. */
+#define API_HOST "loremotion.com"
 /* The exact UA the account is fingerprinted with. A Chrome/142 string with the
  * same token and the same body returns 403 captcha_failed; this Edge/158 string
  * returns 201 (measured 2026-12-05). The gate reads the UA, not just its presence. */

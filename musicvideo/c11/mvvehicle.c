@@ -109,20 +109,25 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         return;
     }
 
-    /* Camera variety per take. One drift repeated forty times is why the takes felt
-     * interchangeable; the repository's rule is one camera behaviour per shot, named. */
-    static const char *CAM[] = {
-        "The camera pushes in slowly from the waist to the face over the whole shot.",
-        "The camera tracks sideways, his body turning to follow it, background sliding past.",
-        "The camera sits low and tilts up to him, the room rising behind.",
-        "The camera pulls back from his face out to the room, revealing where he stands.",
-        "Handheld camera close to him, breathing and swaying slightly with him.",
-        "The camera arcs around him to the left, the wall swinging behind.",
+    /* Camera variety per take, and the documented MiniMax control syntax: for i2v the model
+     * accepts bracketed commands — [Truck left] [Pan right] [Push in] [Pull out] [Pedestal up]
+     * [Pedestal down] [Tilt up] [Tilt down] [Zoom in] [Zoom out] [Shake] [Tracking shot]
+     * [Static shot] — combinable inside one [] (max 3) and sequential ("...[Push in], then...").
+     * Free prose also works; the command form is documented as more accurate. */
+    static const struct { const char *tag, *prose; } CAM[] = {
+        {"[Push in]", "The camera pushes in slowly from the waist to the face over the shot."},
+        {"[Truck right]", "The camera trucks sideways, his body turning to follow, background sliding past."},
+        {"[Tilt up]", "The camera sits low and tilts up to him, the room rising behind."},
+        {"[Pull out]", "The camera pulls back from his face out to the room, revealing where he stands."},
+        {"[Tracking shot]", "The camera follows him close, breathing and swaying with his movement."},
+        {"[Push in,Truck left]", "The camera arcs around him to the left while pushing closer."},
     };
     unsigned h = 0;
     for (const char *p = name; *p; p++) h = h * 131u + (unsigned char)*p;
-    const char *cam = CAM[h % (sizeof CAM / sizeof CAM[0])];
+    const char *cam_tag = CAM[h % (sizeof CAM / sizeof CAM[0])].tag;
+    const char *cam = CAM[h % (sizeof CAM / sizeof CAM[0])].prose;
 
+    fprintf(out, "%s ", cam_tag);   /* documented command form: most accurate placement */
     fprintf(out,
         /* waist-up, hands in frame: the old "head and chest only, no legs, no shoes" kept the
          * face large and the body frozen, which is what produced forty ventriloquist dummies */
