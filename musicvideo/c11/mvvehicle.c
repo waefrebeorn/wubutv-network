@@ -83,6 +83,15 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         fprintf(stderr, "WARN %s: %d words in a %ds slot (budget ~%d) — split the line\n",
                 name, words, seconds, budget);
 
+    /* A short line inside a 5 s clip invites the model to finish and stop: measured as
+     * "sings the head, then closes". Repeating the line keeps the mouth working for the
+     * whole window, and the editor uses the pass whose word times line up. */
+    char repeat[256] = "";
+    if (words <= 6)
+        snprintf(repeat, sizeof repeat,
+                 "He sings the line once, takes a small breath, and sings it again, so the "
+                 "mouth keeps working for the whole shot. ");
+
     if (!strcmp(mode, "t2v") || !strcmp(mode, "plate")) fprintf(out, "%s ", IDENT);
     if (!strcmp(mode, "t2v") && setting && *setting) fprintf(out, "%s ", setting);
 
@@ -108,9 +117,9 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         "%s His lips settle closed after the last word. %s "
         "Over the shot his expression shifts from set and level to open and easy on the long "
         "note. The same bald man with the thick black mustache throughout; his head, face and "
-        "white shirt do not change. "
+        "white shirt do not change. %s"
         "Exactly %d seconds, 16:9 landscape. %s\n",
-        seconds, line, MOUTH, line, MOTION, LOOK, seconds, FOOT);
+        seconds, line, MOUTH, line, MOTION, LOOK, repeat, seconds, FOOT);
 }
 
 /* JSON string escaper for --emit-json */

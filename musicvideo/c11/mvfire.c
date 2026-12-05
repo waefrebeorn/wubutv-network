@@ -105,14 +105,29 @@ static char *poster(const char *takes_dir, const char *method, const char *url,
 
 static const char *headers_file(const char *takes_dir, char *out, size_t cap) {
     snprintf(out, cap, "%s/.mvfire.h.json", takes_dir);
+    /* Session cookies are what the submission gate actually wants: a bare request is
+     * refused, the same request carrying the page's cookie jar returns 201. */
+    char cookie[8192] = "";
+    {
+        const char *ck = getenv("WUBU_COOKIE_FILE");
+        if (ck && *ck) {
+            size_t n = 0;
+            char *c = mv_read_file(ck, &n);
+            if (c) {
+                snprintf(cookie, sizeof cookie, "%s", c);
+                free(c);
+            }
+        }
+    }
     FILE *f = fopen(out, "wb");
     if (!f) return NULL;
     fprintf(f,
         "{\"Authorization\":\"Bearer %s\",\"X-Anon-Id\":\"%s\",\"User-Agent\":\"%s\","
         "\"Accept\":\"application/json, text/plain, */*\",\"Accept-Language\":\"en-US,en;q=0.9\","
         "\"Origin\":\"https://loremotion.com\",\"Referer\":\"https://loremotion.com/\","
-        "\"Content-Type\":\"application/json\"}",
-        g_token, g_anon, UA);
+        "\"Content-Type\":\"application/json\"%s%s%s}",
+        g_token, g_anon, UA,
+        cookie[0] ? ",\"Cookie\":\"" : "", cookie, cookie[0] ? "\"" : "");
     fclose(f);
     return out;
 }
@@ -287,5 +302,16 @@ int main(int argc, char **argv) {
         sleep_s(gap);
     }
     if (led) fclose(led);
+    /* temp files carry the bearer token in a headers file — never leave them on disk */
+    {
+        const char *junk[] = {".mvfire.h.json", ".mvfire.body.json", ".mvfire.page.json",
+                              ".mvfire.req.txt", ".mvfire.upload.json", ".mvfire.upload.req.txt",
+                              NULL};
+        char p[1024];
+        for (int i = 0; junk[i]; i++) {
+            snprintf(p, sizeof p, "%s/%s", takes, junk[i]);
+            remove(p);
+        }
+    }
     return 0;
 }
