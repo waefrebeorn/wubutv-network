@@ -207,3 +207,4 @@
 | ST-011 | The Return Nobody Sent For / The Coat Worn Inside Out | 2026-12-04 07:30 EDT | 17882309355562044 | STATION — ep011 (ST-011) · WuBuTV canon · ~ WuBu ~ #WuBuTV #stationcanon | posted |
 | E2-SHOW-2-THE-TENTH-SECOND | THE TENTH SECOND E2 — The Chalk Wall | 2026-12-04 09:49 EDT | 18113945363339600 | THE TENTH SECOND — "The Chalk Wall" · E2 · [ARC-3 · THE COUNT · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
 | E2-SHOW-5-THE-LAST-SEAT | THE LAST SEAT E2 — Ask the Seat | 2026-12-04 12:19 EDT | 18661369741026228 | THE LAST SEAT — "Ask the Seat" · E2 · [ARC-1 · The One Viewer · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
+| MORPH-HOLD-ON-E3 | HOLD ON E3 — Write That the Holder Stole | 2026-12-05 00:18 EDT | 17919282114518042 | HOLD ON — "Write That the Holder Stole" · E3 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
