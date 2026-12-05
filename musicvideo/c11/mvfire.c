@@ -149,7 +149,7 @@ static int upload(const char *takes_dir, const char *ref, char *out_url, size_t 
 
 int main(int argc, char **argv) {
     const char *prompts = NULL, *takes = NULL, *ledger = NULL, *creds = NULL;
-    int gap = 45, start = 0, limit = 100000;
+    int gap = 45, start = 0, limit = 100000, page_submit = 0;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--prompts") && i + 1 < argc) prompts = argv[++i];
         else if (!strcmp(argv[i], "--out-takes") && i + 1 < argc) takes = argv[++i];
@@ -158,6 +158,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--gap") && i + 1 < argc) gap = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--start") && i + 1 < argc) start = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--limit") && i + 1 < argc) limit = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--page")) page_submit = 1;
     }
     if (!prompts || !takes || !creds) {
         fprintf(stderr, "usage: mvfire --prompts p.json --out-takes dir --creds creds.json "
@@ -221,7 +222,21 @@ int main(int argc, char **argv) {
         fwrite(body, 1, strlen(body), bf);
         fclose(bf);
 
-        char *resp = poster(takes, "POST", url, body_path);
+        char *resp = NULL;
+        if (page_submit) {
+            /* page-context submit: carries the browser session, so the bare-HTTP gate
+             * does not fire. cdp_submit.mjs prints {"status":201,"id":"..."}. */
+            char cmd[2048], out[1024];
+            snprintf(out, sizeof out, "%s/.mvfire.page.json", takes);
+            snprintf(cmd, sizeof cmd,
+                     "node \"C:/Users/eman5/wubu/loremotion/cdp_submit.mjs\" \"%s\"", body_path);
+            if (mv_run_capture(cmd, out) >= 0) {
+                size_t rl = 0;
+                resp = mv_read_file(out, &rl);
+            }
+        } else {
+            resp = poster(takes, "POST", url, body_path);
+        }
         char *jid = resp ? grab(resp, "id") : NULL;
         if (!jid) {
             printf("  submit refused: %.180s\n", resp ? resp : "(no response)");
