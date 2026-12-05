@@ -1,6 +1,6 @@
 {
  "version": 1,
- "computed_utc": "2026-12-05T06:59:52Z",
+ "computed_utc": "2026-12-05T07:30:02Z",
  "rotation_next": "ARC-1",
  "entries": [
   {
@@ -18454,20 +18454,6 @@
    "rank": 1316
   },
   {
-   "item": "ST-012",
-   "platform": "instagram",
-   "title": "Station episode ST-012",
-   "path": "/home/hatch/workspace/wubutv-network/station/episodes/station_ep012_1m_16x9.mp4",
-   "md5": "3a5da880cc7df937232c7c9449fe46c5",
-   "tier": "current",
-   "arc": null,
-   "state": "queued",
-   "score": 1000,
-   "reasons": [],
-   "caption": "STATION \u2014 WuBuTV\nOne minute at the station: The Slip The Pocket Kept.\nWhat is the station waiting for?\n#WuBuTV #aishow #oneminute\n~ WuBu ~",
-   "rank": 1317
-  },
-  {
    "item": "ST-013",
    "platform": "instagram",
    "title": "Station episode ST-013",
@@ -18479,7 +18465,7 @@
    "score": 1000,
    "reasons": [],
    "caption": "STATION \u2014 WuBuTV\nOne minute at the station: The Fifth Mark That Kept Its Secret.\nStill watching the station?\n#WuBuTV #aishow #oneminute\n~ WuBu ~",
-   "rank": 1318
+   "rank": 1317
   },
   {
    "item": "ST-014",
@@ -18493,7 +18479,7 @@
    "score": 1000,
    "reasons": [],
    "caption": "STATION \u2014 WuBuTV\nOne minute at the station: The Ninth Wave That Framed Its Field.\nOne minute in \u2014 what did you notice?\n#WuBuTV #aishow #oneminute\n~ WuBu ~",
-   "rank": 1319
+   "rank": 1318
   },
   {
    "item": "ST-015",
@@ -18507,7 +18493,7 @@
    "score": 1000,
    "reasons": [],
    "caption": "STATION \u2014 WuBuTV\nOne minute at the station: The Thirteenth Letter That Kept Its Family.\nWhat is the station waiting for?\n#WuBuTV #aishow #oneminute\n~ WuBu ~",
-   "rank": 1320
+   "rank": 1319
   },
   {
    "item": "ST-016",
@@ -18521,7 +18507,7 @@
    "score": 1000,
    "reasons": [],
    "caption": "STATION \u2014 WuBuTV\nOne minute at the station: The Shift That Kept Its Keeper.\nWhat is the station waiting for?\n#WuBuTV #aishow #oneminute\n~ WuBu ~",
-   "rank": 1321
+   "rank": 1320
   },
   {
    "item": "ST-017",
@@ -18535,7 +18521,7 @@
    "score": 1000,
    "reasons": [],
    "caption": "STATION \u2014 WuBuTV\nOne minute at the station: The Keeper Who Returned Twice.\nOne minute in \u2014 what did you notice?\n#WuBuTV #aishow #oneminute\n~ WuBu ~",
-   "rank": 1322
+   "rank": 1321
   },
   {
    "item": "ST-078",
@@ -18549,7 +18535,7 @@
    "score": 1000,
    "reasons": [],
    "caption": "STATION \u2014 WuBuTV\nOne minute at the station: The Flag the Front Lawn Flew Too Big.\nOne minute in \u2014 what did you notice?\n#WuBuTV #aishow #oneminute\n~ WuBu ~",
-   "rank": 1323
+   "rank": 1322
   },
   {
    "item": "ST-079",
@@ -18563,7 +18549,7 @@
    "score": 1000,
    "reasons": [],
    "caption": "STATION \u2014 WuBuTV\nOne minute at the station: The Tongs the Greenhouse Keeps for Its Gardener.\nWhat is the station waiting for?\n#WuBuTV #aishow #oneminute\n~ WuBu ~",
-   "rank": 1324
+   "rank": 1323
   },
   {
    "item": "THE-BIG-JAR-E1",
@@ -18579,7 +18565,7 @@
     "arc:ARC-3"
    ],
    "caption": "The Big Jar \u2014 Who Touches the Line First?\nThis time: Who Touches the Line First?. Part of The Count.\nWhat do you think The Count is counting?\n#WuBuTV #aishow #TheCount\n~ WuBu ~",
-   "rank": 1325
+   "rank": 1324
   },
   {
    "item": "MV-16-ALT-wrongtake",
@@ -18598,7 +18584,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Suno Take\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nSing the next line \u2014 do you know it?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1326
+   "rank": 1325
   },
   {
    "item": "MV-5-ALT-lyrics",
@@ -18617,7 +18603,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take \u2014 Lyrics Version\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nPlay it again, or pass it on?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1327
+   "rank": 1326
   },
   {
    "item": "MV-5-ALT-v1",
@@ -18636,7 +18622,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nPlay it again, or pass it on?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1328
+   "rank": 1327
   },
   {
    "item": "MV-5-ALT-v2",
@@ -18655,7 +18641,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nPlay it again, or pass it on?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1329
+   "rank": 1328
   },
   {
    "item": "MV-5-ALT-v3",
@@ -18674,7 +18660,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nSing the next line \u2014 do you know it?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1330
+   "rank": 1329
   },
   {
    "item": "MV-5-ALT-v4",
@@ -18693,7 +18679,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nSing the next line \u2014 do you know it?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1331
+   "rank": 1330
   },
   {
    "item": "MV-5-ALT-v5",
@@ -18712,7 +18698,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nSing the next line \u2014 do you know it?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1332
+   "rank": 1331
   },
   {
    "item": "MV-7-ALT-otaku",
@@ -18731,7 +18717,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take \u2014 Otaku Cut\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nWhat does this one remind you of?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1333
+   "rank": 1332
   },
   {
    "item": "MV-7-ALT-v1",
@@ -18750,7 +18736,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nWhat does this one remind you of?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1334
+   "rank": 1333
   },
   {
    "item": "MV-8-ALT-v2",
@@ -18769,7 +18755,7 @@
     "tier:alternate-ceiling-999"
    ],
    "caption": "Alternate Take\nWuBuTV Music Video\nThe whole song, every word on screen, cut to the beat.\nWhich line sticks with you?\n#WuBuTV #aimusicvideo #aisong\n~ WuBu ~",
-   "rank": 1335
+   "rank": 1334
   },
   {
    "item": "MORPH-HOLD-ON-E3-OUTTAKES",
@@ -18787,7 +18773,7 @@
     "arc:ARC-1"
    ],
    "caption": "HOLD ON E3 \u2014 Peach Outtakes (Alternate Takes)\nHold On \u2014 Peach Outtakes (Alternate Takes)\nThis time: Peach Outtakes (Alternate Takes). Part of The One Viewer.\nWhat are you still holding on to?\n#WuBuTV #aishow #HoldOn #TheOneViewer\n~ WuBu ~",
-   "rank": 1336
+   "rank": 1335
   },
   {
    "item": "MORPH-HOLD-ON-E1",
@@ -18804,7 +18790,7 @@
     "arc:ARC-1"
    ],
    "caption": "Hold On \u2014 Write That He Owes Me\nThis time: Write That He Owes Me. Part of The One Viewer.\nWho would you call first?\n#WuBuTV #aishow #HoldOn #TheOneViewer\n~ WuBu ~",
-   "rank": 1337
+   "rank": 1336
   },
   {
    "item": "MORPH-HOLD-ON-E2",
