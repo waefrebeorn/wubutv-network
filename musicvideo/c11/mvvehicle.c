@@ -109,17 +109,40 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         return;
     }
 
+    /* Camera variety per take. One drift repeated forty times is why the takes felt
+     * interchangeable; the repository's rule is one camera behaviour per shot, named. */
+    static const char *CAM[] = {
+        "The camera pushes in slowly from the waist to the face over the whole shot.",
+        "The camera tracks sideways, his body turning to follow it, background sliding past.",
+        "The camera sits low and tilts up to him, the room rising behind.",
+        "The camera pulls back from his face out to the room, revealing where he stands.",
+        "Handheld camera close to him, breathing and swaying slightly with him.",
+        "The camera arcs around him to the left, the wall swinging behind.",
+    };
+    unsigned h = 0;
+    for (const char *p = name; *p; p++) h = h * 131u + (unsigned char)*p;
+    const char *cam = CAM[h % (sizeof CAM / sizeof CAM[0])];
+
     fprintf(out,
-        "Head and chest only, waist out of frame, no legs, no shoes, face forward, mouth clear. "
-        "He is already singing on the first frame. For the whole %d seconds he sings straight to "
-        "camera, mouth opening and closing on the words '%s'. %s "
-        "He sings the words '%s'. Nobody else sings. "
-        "%s His lips settle closed after the last word. %s "
-        "Over the shot his expression shifts from set and level to open and easy on the long "
-        "note. The same bald man with the thick black mustache throughout; his head, face and "
-        "white shirt do not change. %s"
+        /* waist-up, hands in frame: the old "head and chest only, no legs, no shoes" kept the
+         * face large and the body frozen, which is what produced forty ventriloquist dummies */
+        "Waist-up framing, his hands visible in the shot. He is already mid-performance on the "
+        "first frame, mouth open on the first word. For the whole %d seconds he sings the words "
+        "'%s' into a stage microphone gripped in his right hand, fingers wrapped around the "
+        "barrel, head tipped slightly back. %s "
+        /* layer 1 — mouth */
+        "Mouth shapes every syllable of '%s', jaw dropping, teeth showing, no still mouth. "
+        /* layer 2 — body on the beat */
+        "Body on the beat: shoulders sway with the line, weight shifts from foot to foot, his "
+        "free hand opens and closes on the accent, chest rises on each breath, knees flex. "
+        /* layer 3 — face alive between the lines */
+        "Between phrases his face is alive: brows lift, a slow blink, a half smile, then back "
+        "into the next word. Eyes close on the held note, jaw tightens on the last word. "
+        "%s "
+        "%s The same bald man with the thick black mustache throughout; his head, face and "
+        "white shirt do not change. %s "
         "Exactly %d seconds, 16:9 landscape. %s\n",
-        seconds, line, MOUTH, line, MOTION, LOOK, repeat, seconds, FOOT);
+        seconds, line, MOUTH, line, cam, LOOK, repeat, seconds, FOOT);
 }
 
 /* JSON string escaper for --emit-json */
