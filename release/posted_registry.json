@@ -7461,6 +7461,43 @@
    "kind": "show-episode",
    "tier": "current",
    "caption": "HOLD ON — \"Write His Name\" · E3 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~\n#WuBuTV #aishow #aimusicvideo"
+  },
+  {
+   "item": "MORPH-LAST-SEAT-E2",
+   "platform": "threads",
+   "posted": true,
+   "source": "release-lane",
+   "post_ids": [
+    "17950066548364504"
+   ],
+   "ledger_rows": 1,
+   "posted_utc": "2026-12-05T21:07:10Z",
+   "kind": "show-episode",
+   "tier": "current",
+   "caption": "THE LAST SEAT — \"Night Two: The Landlord's Test\" · E2 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~\n#WuBuTV #aishow #aimusicvideo",
+   "double_post": true,
+   "do_not_touch": true,
+   "live_copies": 2,
+   "note": "Live double-post verified 2026-12-05 by truth-auditor: two live Threads posts for MORPH-LAST-SEAT-E2 (17950066548364504 at 16:06:38 EST, public, ledgered; and 18013037651808608 at 16:06:46 EST, private visibility, unledgered second copy found in profile-media scan and confirmed by direct lookup). Removal of one copy is the user's in-app action only."
+  },
+  {
+   "item": "MORPH-LAST-SEAT-E2",
+   "platform": "threads",
+   "posted": true,
+   "source": "truth-auditor",
+   "unledgered": true,
+   "post_ids": [
+    "18013037651808608"
+   ],
+   "ledger_rows": 0,
+   "posted_utc": "2026-12-05T21:06:46Z",
+   "kind": "show-episode",
+   "tier": "current",
+   "caption": "THE LAST SEAT — \"Night Two: The Landlord's Test\" · E2 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~\n#WuBuTV #aishow #aimusicvideo",
+   "double_post": true,
+   "do_not_touch": true,
+   "live_copies": 2,
+   "note": "Unledgered second live copy of MORPH-LAST-SEAT-E2 found by release-platform-truth-auditor 2026-12-05 17:01 EST in the profile-media newest-posts scan and confirmed LIVE by direct Threads lookup (post 18013037651808608, created 2026-12-05 16:06:46 EST, private visibility, identical caption to the ledgered copy 17950066548364504 created 8 seconds earlier). No ledger row and no registry record existed for this copy. Item must NOT be re-posted. Removal of one copy is the user's in-app action only."
   }
  ]
 }
