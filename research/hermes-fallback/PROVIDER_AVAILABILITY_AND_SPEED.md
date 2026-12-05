@@ -203,3 +203,14 @@ Model pages/AA sources: Kimi https://artificialanalysis.ai/models/ (v5.0.1/v5.0.
 - OpenRouter free model pages (live 2026-12-05): https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free · https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free · https://openrouter.ai/nvidia/nemotron-3.5-lightning:free · https://openrouter.ai/baidu/ernie-5.5-flash-preview:free · https://openrouter.ai/google/gemma-4-31b-it:free · https://openrouter.ai/particle-ai/particle-1:free · roster https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/ (2026-12-04)
 - Artificial Analysis (all v5.0.1/v5.0.2 unless noted): https://artificialanalysis.ai/models/glm-5-3-flash · https://artificialanalysis.ai/models/minimax-m3-1-flash · https://artificialanalysis.ai/models/nemotron-3-ultra-550b-a55b · https://artificialanalysis.ai/models/nemotron-3-5-super-vl · https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017 · https://artificialanalysis.ai/models/ernie-5-5-flash · v5 methodology/shifts https://capitalandcompute.net/blog/artificial-analysis-index-v5-which-models-dropped/ · leaderboard snapshot https://gpuwerk.com/blog/open-weight-model-leaderboard/ (2026-11-07) · MiniMax AA figures via https://www.benchleader.com/compare/minimax-m3-1-flash-vs-minimax-m4 (data as of 2026-12-04)
 - Hermes providers/aux: https://hermes-agent.nousresearch.com/docs/integrations/providers
+
+---
+
+## ERRATA (2026-12-05, operator correction + per-key verification)
+
+The report above assumed the operator's keys sat on one account per provider and flagged that assumption as unverified. The operator corrected it: **each key is a separate account**, on both providers. Verified per key on 2026-12-05:
+
+- NVIDIA: 3 keys = 3 separate accounts, each with its own ~40 RPM ceiling. Key rotation genuinely adds rate-limit headroom. The report's per-model global queue finding is unaffected (fleet capacity, not an account limit).
+- OpenRouter: 6 keys = 6 separate accounts. Key 1's account is on the 1,000 free requests/day tier (is_free_tier=false, $15.10 lifetime usage). Keys 2–6 are separate free-tier accounts at ~$0 lifetime usage = 50 free requests/day each. Total ≈ 1,250 free requests/day across separate buckets.
+
+Conclusions that change: "multiple keys do not multiply throughput" is wrong for this setup with respect to per-account rate limits and daily quotas. Conclusions that stand: the NIM per-model queue, the model success-rate ordering, the OpenRouter single-upstream finding, and the recommended chain.
