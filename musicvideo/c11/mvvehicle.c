@@ -106,6 +106,8 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         "camera, mouth opening and closing on the words '%s'. %s "
         "He sings the words '%s'. Nobody else sings. "
         "%s His lips settle closed after the last word. %s "
+        "Over the shot his expression shifts from set and level to open and easy on the long "
+        "note. "
         "Exactly %d seconds, 16:9 landscape. %s\n",
         seconds, line, MOUTH, line, MOTION, LOOK, seconds, FOOT);
 }
