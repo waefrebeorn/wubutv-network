@@ -2,6 +2,8 @@
 
 Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One entry per recurring set or location type: what the space looks like, how the camera uses it, and what stories it hosts. Where a detail comes from only one study, the entry says so.
 
+Extended 2026-12-05 with material from SOURCES #477–#654: new sets are appended at the end of the file, and dated addendum lines were added inside the sets the new material extends.
+
 ---
 
 ## The fruit-people kitchen and dining room
@@ -28,7 +30,7 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One entry
 - **Colours / palette:** show lighting and big printed money — the $1,000,000 prize sits on an in-world billboard (#383, #389), so the premise works muted.
 - **Key furniture and props:** the billboard, the freezer doors, the host's microphone, the tools that fail before the hero's body succeeds — chainsaw and jackhammer against the ice block (#414).
 - **How the camera uses the space:** progress is carried by the host naming eliminated rivals one by one (#389) — no score graphic needed. The freezer film ends on the doors locking, before the contest starts (#383); the sleep film cuts on the hero's scream before the result is announced (#389). The stage is where the result gets withheld.
-- **What stories it hosts:** a flaw entered as a skill — the boy whose body runs cold (#383), the boy who cannot wake up (#389), the boy whose breath melts ice (#414).
+- **What stories it hosts:** a flaw entered as a skill — the boy whose body runs cold (#383), the boy who cannot wake up (#389), the boy whose breath melts ice (#414). Added 2026-12-05: the hair-styling contest in #492 runs the same shape in a salon: a $1,000,000 prize, and the attempts fail physically — the veterans' brush and flat iron stay stuck fast in the diva's cactus hair as the evidence.
 - **Sources:** #383, #389, #414.
 
 ## The market stall and the small shop
@@ -37,7 +39,7 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One entry
 - **Colours / palette:** gold and goods against plain stall wood. In #377 the stall sign reads "$100 EACH," matching the spoken price, and a board in the same film reads "OLD → TOUCH → YOUNG" — the signage carries facts the dialogue also states.
 - **Key furniture and props:** the piles are the main prop. Wealth is carried by growing piles — one gold coil, a conveyor of jewellery, a stall, cash in hand (#377) — and by money changing form: pile, bucket on a scale, cash brick, sack (#380). In #420 the sugar stall carries a paper contract — the pressure has a document, not just a villain.
 - **How the camera uses the space:** the stall is where prices get said out loud and collapse in public — the pastry dress goes 5,000, then 3,000, then 1,000 at the point of sale (#415), and the dresses auction at a spoken ladder of 1,000 to 10,000 (#418).
-- **What stories it hosts:** selling the thing the body makes — gold (#377), dresses sewn from a mother's own flakes (#418), family-recipe sugar (#420) — plus the lemonade stand (#248) and the dress shop of the gold-tears story (#206) from the earlier intake.
+- **What stories it hosts:** selling the thing the body makes — gold (#377), dresses sewn from a mother's own flakes (#418), family-recipe sugar (#420) — plus the lemonade stand (#248) and the dress shop of the gold-tears story (#206) from the earlier intake. Added 2026-12-05: in #555 the stall sells coats sewn from the seller's mother's own peel, and the price rises in spoken steps at the point of sale — 50, then double, then triple — while her forearms go visibly pale as the peel runs out.
 - **Sources:** #206, #248, #377, #380, #415, #418, #420.
 
 ## The schoolyard and the school
@@ -55,7 +57,7 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One entry
 - **Colours / palette:** in #458 the hospital is rendered in a smoother cartoon style than the photoreal park scenes before it — the style shift itself is flagged in the study as a sign of a compilation.
 - **Key furniture and props:** the bed, and whatever the patient's body carries — the topping in #391 is the hero's body, the thing the villain attacks and the family later tastes to decide the heir.
 - **How the camera uses the space:** the bed holds the victim still so everyone else has to come to him; verdicts and apologies happen at the bedside, with the talk concentrated there (#391).
-- **What stories it hosts:** attacks and verdicts (#391), the squishy hospital (#150), and endings that land a family in a ward (#458).
+- **What stories it hosts:** attacks and verdicts (#391), the squishy hospital (#150), and endings that land a family in a ward (#458). Added 2026-12-05: in #484 the hospital is where the family confrontation lands and the doctor delivers the verdict in the world's own terms ("the food inside was badly damaged"); in #485 the vase man lies bandaged with his head cracked — a cracked head is a cracked vessel.
 - **Sources:** #150, #391, #458.
 
 ## The house inside a creature
@@ -192,3 +194,79 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One entry
 - **How the camera uses the space:** parallel cutting is the space; the extra cuts exist to keep the two lives side by side until the winner's prize turns out to be a job from the man he pitied.
 - **What stories it hosts:** the two-brothers fable shape (compare the two sons and the million dollars, #378) played as two strangers at one fork.
 - **Sources:** #405 (and #378 for the paired-lives shape).
+
+---
+
+## Added 2026-12-05 — from SOURCES #477–#654
+
+## The marble mansion of the vessel-headed people
+
+- **Layout:** a marble mansion — bathroom, an office with a monitor, floors to scrub — and a hospital at the end of the story (#485).
+- **Colours / palette:** marble whites and shine against porcelain, glass, and clay heads: silver cup, clay pot, dragon vase, teacup, teapot.
+- **Key furniture and props:** the office monitor, which holds the villain's hit-and-run video; the glowing green drink the teapot pours in the closing shot.
+- **How the camera uses the space:** the film is near-wordless, so the rooms carry rank — who scrubs, who is embraced, who lies cracked with shards on the floor. A cracked head is a cracked vessel, so damage needs no dialogue.
+- **What stories it hosts:** a servant girl's accusation against the teapot villain, ending on a split-screen "To be continue… / What will happen next?" card.
+- **Sources:** #485.
+
+## The farm courtyard
+
+- **Layout:** a farm courtyard with a pond at its edge — harvest ground, a wok cooking station, jars for preserves, and a serving spot where neighbour dogs collect the finished food (#499).
+- **Colours / palette:** farm colours and food colours; the cook's pink top is the fixed point across every block of the compilation.
+- **Key furniture and props:** the wok, the jars, the basket of potatoes that ends up tipped over the helper.
+- **How the camera uses the space:** every block runs the same shape in the same space — harvest, cook, serve, eat — at about 5-second shots, so the courtyard becomes a stage the audience learns once and reads instantly in every later block. The cook works deadpan; the helper's clowning (tasting, leaping a fire pot, dancing in flour) happens around her.
+- **What stories it hosts:** dish after dish with no single plot — crabs and zongzi, wok-fried preserves, watermelon juice, baking, grilled corn, cabbage and dough, bubble tea, potatoes.
+- **Sources:** #499.
+
+## The beauty spa
+
+- **Layout:** a failing beauty spa with a treatment room, a hand-written sign, and the yard out back given as shelter (#514). An industrial grinder is the room the shop never shows its customers.
+- **Colours / palette:** the same square format and CapCut-caption look as the maker's bread serial (#443–#446).
+- **Key furniture and props:** the hand-written "no results, no charge" free-facial sign — it fills the shop, so the sign is the plot's turning point. The jars of gel are the other prop: every jar is a person, and only the viewer and Coco know.
+- **How the camera uses the space:** a bright shop story and a night hunt story alternate — the spa by day (proof shown on a body: the first customer's smoothed face is the advertisement), the bar and the grinder by night.
+- **What stories it hosts:** a shelter-for-supply bargain stated out loud twice — the owner gives the yard and a 50-50 partnership; the supply is ground-up fruit people, accepted as a "family secret."
+- **Sources:** #514.
+
+## The memory shop
+
+- **Layout:** a city where memory shops sit on every corner — dome machines that pull memories out of your skull, a counter, and a brass scale (#524).
+- **Colours / palette:** stick-figure cartoon in a steady blue-amber palette; one stretch of the film shipped mirror-flipped (the shop sign behind the counter reads fully reversed), flagged in the study.
+- **Key furniture and props:** the scale, labelled HAPPINESS with a dollar readout — "the happier the memory, the more it pays"; the customer's savings book of years, each stamped SOLD; and the keepsake that outlives the memory — a frog photo pinned to Jerry's jacket throughout.
+- **How the camera uses the space:** both sides of the trade are shown — a rich buyer whose machine counter reads 300 Bahamas trips; an old couple on a bench holding photos of themselves smiling, not knowing why.
+- **What stories it hosts:** a feeling priced on a dial — rent, then medicine, then a brother's surgery, each sale one step up the same counter.
+- **Sources:** #524.
+
+## The plant-animal town
+
+- **Layout:** a town of garden plots where animals are planted, not bought — plant names grow literally: dandelion becomes a lion, catnip a cat, snapdragon a dragon (#556). One plot holds the golden seed.
+- **Colours / palette:** blocky Roblox-style streets and gardens; word-by-word yellow captions carry the narration.
+- **Key furniture and props:** the seed packets and the watering can. The set's planted oddity is the rain: it rains every morning at exactly seven, and nobody ever asked why — until the last 20 seconds, when rain comes with no cloud and the watering can is as big as the sky.
+- **How the camera uses the space:** one shot per narration sentence; progress is a countable ladder of days and coins, and the day-100 harvest takes the whole town as a tug-of-war chain.
+- **What stories it hosts:** a patience story — the impatient kid, the mocked one-coin-a-day lizard, the 100-day seed — that ends with the town's own rule turned back on the town: "Somebody planted us."
+- **Sources:** #556.
+
+## The rainbow town
+
+- **Layout:** an ordinary town — streets, school, a dance — where everything is rainbow: the road, the traffic lights, the trees (#517).
+- **Colours / palette:** rainbow everything, against one flat face. The hero's unsmiling face against a whole town of grins marks the outsider in any still.
+- **Key furniture and props:** the rainbow traffic lights nobody can read — the set carries the joke. At home, a broom he practises slow dancing with (the broom leaves him for a mop).
+- **How the camera uses the space:** a catalogue opening tours the set and the cast in about 15 seconds — mom, dad, baker, mailman, mayor, and the dog — one shot per narration sentence, with word-by-word captions doing the joke timing.
+- **What stories it hosts:** the flipped majority — the only straight kid in a town where everyone is gay, who gets the "it's just a phase" line, until a girl moves in and the whole street freezes.
+- **Sources:** #517.
+
+## The villa and the fire pit
+
+- **Layout:** a dating-show villa — a confessional spot where a character talks straight to camera, living areas, and a fire pit where the recoupling happens (#618). The same borrowed-format family as the paternity court in #565, whose engine is one withheld fact resolved by an authority reading a result on camera.
+- **Colours / palette:** villa holiday colours; the new arrival keeps her suitcase — "it says new arrival with no extra line."
+- **Key furniture and props:** the suitcase, and the fire pit itself. Camera address has to be prompted per scene: the confessional prompt adds "looks straight into the camera" and "Only her mouth moves."
+- **How the camera uses the space:** at the recoupling, one Islander stands against seated ones "so the eye goes to the speaker." The last scene spends its dialogue on a vote question to the audience ("Who should Kiwiano pick? Vote in the comments.") instead of a "To be continued..." card.
+- **What stories it hosts:** the confessional declares the couple safe ("Kiwiano is my type on paper. Nothing can break us."), a new Islander walks in and names her target, and the recoupling at the fire pit breaks the couple — the confessional sets up what the recoupling breaks.
+- **Sources:** #565, #618.
+
+## The field of cut diamonds and the locked hatch
+
+- **Layout:** a fenced field strewn with cut diamonds, and a rusty hatch buried in it (#491).
+- **Colours / palette:** suited vegetable-headed men against the field and the stones; the film was served at low resolution (360x640), so small text may have been missed, as the study flags.
+- **Key furniture and props:** the hatch, stamped with the vanished father's initials, "L.A.," locked without its key. The artichoke-headed expert shows the stones are cut, not mined — they spilled from the vault.
+- **How the camera uses the space:** the film ends on a push-in on the still-closed hatch as the men react with shock. The buried object carries the whole plot and never opens — the film is the argument around it.
+- **What stories it hosts:** a son explaining that his father was blamed for a vanished government fortune 20 years ago and disappeared swearing he buried the proof here. (The dialogue is Portuguese and was only partly recoverable from the ASR pass, so the story rests on the frames and gist, as the study flags.)
+- **Sources:** #491.

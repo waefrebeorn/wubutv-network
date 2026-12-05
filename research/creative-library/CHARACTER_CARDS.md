@@ -2,6 +2,8 @@
 
 Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One card per recurring character or strong character type. Every card is tied to the studies it came from. Where the studies disagree or a detail is unsettled, the card says so instead of smoothing it over.
 
+Extended 2026-12-05 with material from SOURCES #477–#654: new cards are appended at the end of the file, and dated addendum lines were added inside the cards the new material extends.
+
 ---
 
 ## Tung Tung (Tung Tung Sahur), the wooden log man
@@ -19,6 +21,7 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One card 
 - **What he wants:** food and money, in that order — a roast chicken (#423, #454), a rhino's horn he can sell (#452), scrap metal he can turn into gold jewellery (#457).
 - **How he talks:** the films are nearly wordless. The one clear shouted line in the corpus is a call for help: "Tiger bro, tiger bro!" (#455). In #452 the plot runs on short burned-in subtitles, one per beat, such as "The gorilla took your rhinoceros horn."
 - **What he does in his stories:** he schemes instead of fighting. He saws the horn off a sleeping rhino, welds it onto a gorilla, takes the payment, then points the rhino at the gorilla and lets the lie do the damage (#452). When he does fight, he loses: the hedgehogs beat him and his tiger with the same rolled-ball attack his bullying set up (#423, #454). His endings are written on his body — spines, swollen lips, bandages, crutches (#423, #426), or turned into a gold statue as punishment (#457).
+- **Addendum, 2026-12-05 (SOURCES #498):** another Orange Cat Philosophy episode, reposted by xAIworlds — the cat, in chocolate-print shorts, trains a bald-patched tiger (treadmill, a stone ball on the bald spot), nurses it, scouts the villains riding a giant mosquito, and serves the demon king's men a wok of tomato-and-egg that explodes in a mushroom cloud; the tiger ends with a full spiky mane. The maker credit in frame is the series itself plus an @CAT_PUDDING01 end card, so the poster is a distributor.
 
 ## The white cat (the cook)
 
@@ -99,6 +102,7 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One card 
 - **What they want:** to get home, get through the day, or get out of the rule they woke up inside.
 - **How they talk:** nonstop first-person narration, past tense, one event per sentence. In #476 the kid spends the whole film trading with a bus driver whose sleep counter he can see, and the last line turns the device on him: "Then why is your number still going up?"
 - **What they do in their stories:** they explain the rule by living through it. The rule is stated early, tested on small cases, and the ending re-reads it — the narrator usually ends up inside the same problem he started by describing.
+- **Addendum, 2026-12-05 (SOURCES #479–#483):** four more films extend the type — the reincarnated boy who finds his whole family in the pound by their habits (#479), Noah, who refuses the town's yearly name change and is hunted by a debt collector who has searched 100 years (#481), and the boy who slaps a 10-million-power player, climbs to 10,000,001, and is re-ranked by an eight-year-old with 2 billion (#482). Three further queued posts from the same account (#477, #478, #483) were deleted by the author before they could be studied — #478 and #483 confirmed by X's own tombstone — so nothing about their content is claimed.
 
 ## Kai of the dumplings
 
@@ -131,6 +135,7 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One card 
 - **What he wants:** money. In #377 he finds a black egg and gets rich selling gold at $100 apiece — his business line is "I need more gold poops." In #380 he is the dealer, then the host, then the pursuer, the only clear bridge between that film's two bolted-together stories.
 - **How he talks:** sparse dialogue, each line doing one job — name the mystery, state the business, state the price. #377 runs about 62 words a minute with long silent stretches.
 - **What he does in his stories:** he sells. Wealth in his films is carried by growing piles — one gold coil, a conveyor of jewellery, a stall, cash in hand — and the cost of the gold is drawn on other bodies: the berry women go from plump to gaunt under a "Push! Push!" squeeze.
+- **Addendum, 2026-12-05 (SOURCES #515):** in a later clipcraft7 film he is skin-and-bones and runs the body economy in reverse — he ties Peachina to a gear platform in his factory and drains her juice with an extractor gun to build his own muscles, and when the supply runs out his muscles visibly deflate during his own monologue, which is what sends him after a second victim (a glamorous apple woman). The rescue thread is left open; the film closes on a talking-Bible end card making the follow pitch.
 
 ## The carrot father who kept the gold
 
@@ -307,6 +312,7 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One card 
 - **What they want:** the throne, and to be believed. The younger sister's only move is offering a test anyone can run.
 - **How they talk:** a narrator intro, then dialogue. The king checks the dress himself and ends it: "We crowned the wrong person."
 - **What they do in their stories:** standing is worn as a body state — gold dress against unbroken concrete — readable in any frame. The reveal is a matched pair: one shown as triumph, one withheld; Part 1's cliffhanger is a sound, not a picture (her concrete cracking, off-screen). In Part 2 the queen pours mud over the diamond dress so the proof cannot be seen and has her sister jailed as a liar — the villain's weapon is hiding evidence rather than force, and the ending pays off the test instead of a fight. The loser forgives on screen while the winner is cruel, which loads sympathy for the next part.
+- **Addendum, 2026-12-05 (SOURCES #495):** the same device in another factory's hands (Wapiliwatatu, silent — the served file has no audio stream at all) — two princesses in golden coffins wearing cracked stone shells over their heads; the blonde one's stone is broken and she sits crowned, while the green-skinned one keeps her stone through the gates, the town steps, and a countryside log, until finally, in a torn dress in night ruins, she lifts it off with her own hands and long crystal hair pours out by a moonlit stream. The state of each woman is worn on her head for the whole film: stone on, stone off, crown on. No character is named, and that the two are sisters is never stated.
 
 ## The lemon and the pomegranate
 
@@ -443,3 +449,167 @@ Version 1, built 2026-12-04 from the study corpus (SOURCES #1–#476). One card 
 - **What it wants:** the pancake, for about five seconds.
 - **How it talks:** unknown. Repeated attempts to transcribe the audio were killed by memory limits on the study machine; the track is very quiet, with low-level sound in the middle seconds, and whether any of it is speech is left open in the study rather than guessed.
 - **What it does in its stories:** the whole arc — want, taste, bite, asleep — is carried on the body in nine seconds with no cut and no words: it licks the pancake, takes one bite, then falls asleep with its face against the napkin.
+- **Addendum, 2026-12-05 (SOURCES #516):** a second jonmudx creature, same account formula — an orange potato-shaped being whose body is almost entirely a human face (big dark eyes, long nose, small closed mouth), with four thin jointed legs and a red-striped tea towel draped over its back as the entire costume. It walks out of a doorway, across the coffee table and through the owner's shell collection, onto the couch, and straight at the camera until its face fills the frame, in one unbroken 15-second take — furniture as the obstacle course, and the final close-up as both punchline and thumbnail.
+
+---
+
+## Added 2026-12-05 — from SOURCES #477–#654
+
+## Tung, the polished log man, and Kiwi
+
+- **Series / source:** creativestorytv's "Tung world" series (SOURCES #512). The poster appears to be the maker [INFERRED in the study]. A different series from the shared Tung Tung films above — same wooden-log body, different rules — so the cards are kept separate.
+- **Appearance:** a polished wooden-log man. Glossy means winning and matte means paying; worth is worn on the body and readable in any still.
+- **What he wants:** to keep his shine. He promises Kiwi he will come ugly to her birthday because she says he steals every eye in the room.
+- **How he talks:** acted dialogue, about 140 words a minute; every line does plot work, including the teasing that produces the push into the pool.
+- **What he does in his stories:** he builds a removable disguise on camera (grey makeup, drawn-on unibrow and mustache, beanie, glasses, scarf), the guests deliver the verdict "Even ugly, he outshines the queen," and the pool washes the disguise off in front of everyone. Kiwi raises the price — sand the shine off permanently — and that night he looks at the framed childhood photo of the two of them, planted on his vanity in the first scene, sands exactly one pale stripe down his face, and stops: "When I was rough, you held my hand anyway. Keep the block. I'm keeping my shine."
+
+## Mr. Gable, the man whose flowers grow inward
+
+- **Series / source:** Stellan628605 (SOURCES #480).
+- **Appearance:** the most flower-covered man in town. In his world, hurting someone grows a flower on your skin that only a forgiven apology removes — the rule is worn on the body, readable in any frame.
+- **What he wants:** nothing the town can see. He never grows a flower when he is hurt because he feels nothing: his flowers grow inward — he took all his dying wife's flowers onto himself so she could pass away in peace.
+- **How he talks:** the film is narrated by a delivery kid who finds him; the kid's spoken "I forgive you" drops one black rose to dust.
+- **What he does in his stories:** he is the world's rule read in the other direction — the same device as everyone else's skin, turned inward (see the Motifs file, "The twist that re-reads the rule instead of breaking it").
+
+## The bowl-headed family (the mystery pot girl)
+
+- **Series / source:** thatchaosgirl9, "The hidden food part 3" (SOURCES #484). The ending depends on parts 1–2, which were not studied.
+- **Appearance:** a family whose heads are porcelain bowls of food — the little sister's head is a sealed "mystery pot," her older sister is the ribs-headed heir, the mother is mac-and-cheese-headed, the father meat-headed. Two similar meat-bowled men in the film are distinguished by costume only.
+- **What they want:** the family ranking kept. The plot is the accusation that the ribs heir poured dish soap into her little sister's food — dish soap is the kitchen-world poison.
+- **How they talk:** dialogue that is moves only, with the central charge repeated to three different people.
+- **What they do in their stories:** a steak-headed boy chainsaws the lid off the girl's pot head in the school courtyard; the bowl is empty; she collapses with dish-soap foam around her head. The hospital half is the family confrontation — the fried-chicken-headed doctor delivers the verdict in the world's own terms ("the food inside was badly damaged") — and the film ends on the father's human face under his lifted bowl: "No, that can't." The faces under the bowls are held for the last seconds.
+
+## The vessel-headed people of the marble mansion
+
+- **Series / source:** thecontentlab01 (SOURCES #485).
+- **Appearance:** people with vessels for heads in a marble mansion — a tarnished silver-cup girl, a clay-pot man, a porcelain dragon-vase man, a rich teacup woman, a brown teapot-headed villain. Whether the clay-pot man and the vase man are two men or one man in two states is left open in the study: they share outfit, build, and crutch, and a pour of tan liquid over the porcelain face early on never settles it.
+- **What they want:** the silver-cup girl — first in a ruined wedding dress, then in servant's clothes — scrubs floors under the teacup woman and accuses the teapot villain who is embracing her; the vase man ends up bandaged in hospital with his head cracked and shards on the floor.
+- **How they talk:** almost not at all — 9 words in the whole film ("Alama!" and an apology burst). The story is carried by pictures and music, and the damage is readable on the body, because a cracked head is a cracked vessel.
+- **What they do in their stories:** the villain keeps a hit-and-run video on his office monitor; the film closes with the teapot pouring a glowing green drink and a split-screen "To be continue… / What will happen next?" card. "Fiction only / Do not attempt" is burned into several frames.
+
+## Pinaccio, the fry-carton boy, and the cupcake girl
+
+- **Series / source:** thecontentlab01, "Pinaccio" (SOURCES #486).
+- **Appearance:** a boy whose head is a fry carton, and a girl whose head is a cupcake with pistachio-kataifi topping. Heads are food containers, and the dip is a countable unit of theft.
+- **What he wants:** her topping. He pulls fries from his own head and dips them in her topping while she sleeps — "Just one little dip." / "Okay, maybe two dips."
+- **How they talk:** one short plot-moving line per beat — 43 words in the whole film — mirrored by word-at-a-time yellow captions.
+- **What they do in their stories:** she wakes to a ruined topping, gets a refill at a gelato shop ("One pinachio refill, please." / "A big one." — the refill shop states the world's rule in one scene), then builds the trap: green jalapeño sauce whisked into cream until it matches pistachio's colour exactly, worn under a sign reading "PISTACHIO — DO NOT DIP." He dips, turns red and steaming, and buries his head in the fridge; she closes it with "Gotcha." and he answers, frosted, "Never dipping again."
+
+## Carrot and Peach
+
+- **Series / source:** thecontentlab01 (SOURCES #489). Maker versus poster unsettled — no watermark anywhere.
+- **Appearance:** Carrot is a carrot-headed man, skeleton-thin; his wife Peach is peach-headed; her boyfriend is a giant cucumber strongman.
+- **What they want:** Carrot stuffs red chilies into Peach's underwear; she retaliates by shaving his green top off while he sleeps and feeding and smearing him something from a jar that bloats him into a round orange ball — "Who are you?" — "I am your husband." — "My husband was handsome, but you are very ugly."
+- **How they talk:** every spoken line is a plot move — threat, demand, booking, promise, vow — at about 164 words a minute.
+- **What happens in the story:** a clinic doctor promises to make him slim with hair "just like my hair" and instead turns him into a boil-covered rooster creature (that the rooster creature is the same man is inferred in the study from matching shorts, set, and doctor; Carrot's return to skeleton form is never shown or explained, and the jar's contents are implied, never stated). He hides in Peach's house for revenge, and the cucumber man throws him flat on the pavement in the final frame.
+
+## Coco, the girl whose head is a glass jar
+
+- **Series / source:** Wapiliwatatu (SOURCES #490). Maker versus poster unsettled. A different Coco from the apple-headed girl at the beauty spa below (#514) — same name, different series.
+- **Appearance:** a schoolgirl whose head is a glass jar of coconut hair mask. The blonde thief who raids it is never named.
+- **What she wants:** her mask back, and the dance invitation the thief won with it. The thief's cover line: "That smell? That's my coconut mask. Everybody uses coconut."
+- **How she talks:** fully voiced dialogue, no narrator, about 189 words a minute; speaker attribution is inferred throughout in the study, and one line read as Coco sleep-talking is unsettled.
+- **What she does in her stories:** the blonde climbs in at night and scoops mask from Coco's sleeping head, brings friends for a second raid, and leaves a star earring behind. Grandma names the thieves from it, and together they refill the jar with hair-removal cream — "They want pretty hair tonight. They're getting a surprise. And tomorrow's the class photo." The final shot is Coco's face in the refilled jar; the revenge never lands on screen.
+
+## The cactus diva and the street braider
+
+- **Series / source:** Wapiliwatatu (SOURCES #492). Maker = poster inferred only.
+- **Appearance:** a cactus-headed diva with a tower of prickly-pear pads for hair, a young street braider, and a beet-headed host.
+- **What they want:** the diva offers $1,000,000 to anyone who can style her hair — the "Reto del Cabello" contest. The braider enters through the front door she was told not to use.
+- **How they talk:** the dialogue is Spanish; the study's transcript was reconstructed from an ASR pass that mis-locked onto English, so the quoted lines — including the last one — are reconstructions, not verified wording, and the prize's currency is mixed as shown (billboard "$1,000,000," dialogue "un millón de pesos"). Both flags are kept from the study.
+- **What they do in their stories:** the price of every attempt is spoken as an exact number, and the failures are physical — the host's 100,000-peso brush and then a veteran stylist's 20,000-peso flat iron, the tool of her 35 years, both stick fast in the cactus hair. The film ends on the braider's declaration, as reconstructed: "I don't need any flat iron or brush." Her attempt and its outcome are not in this film.
+
+## The boy who never said no
+
+- **Series / source:** zombieonearth_ (SOURCES #497). Maker versus poster unsettled.
+- **Appearance:** a Roblox-style boy narrator in a town where every "no" stretches your neck — necks taller than buildings, one husband's neck long "because he keeps saying no to his wife." His own neck is normal because he has never said no.
+- **What he wants:** at first, nothing — a montage of demands (homework, lunch, cleaning a whole house, washing a car) shows everyone taking advantage. An old man in a limousine asks "do you want to own my company?", gets his usual "Yes!", and hands over the keys to an abandoned, bankrupt factory holding one broken neck-shrinking machine. The old man is never named or explained.
+- **How he talks:** first-person narration, about 203 words a minute; other characters speak only as lines quoted inside his telling.
+- **What he does in his stories:** he spots the single loose cable, reconnects it, and advertises "Get your normal neck back. Only $1,000" — the town queues, the mayor's neck tops City Hall, and within a month he is the richest person in the world. Then the kid who used to steal his lunch shows up asking for a million dollars, and he smiles and finally says "No." His neck shoots through the mansion roof: "And for the first time in my life, I couldn't be happier."
+
+## The chihuahua cook and her white helper
+
+- **Series / source:** yuisansuk456 (SOURCES #499) — an 8-minute compilation of cooking vignettes. The poster reads as a distributor [INFERRED]; the maker/series is unnamed in the video, and whether all blocks come from one series is unsettled (costume and set continuity point to one).
+- **Appearance:** a plump tan chihuahua in a pink top, and a white dog helper, in a farm courtyard.
+- **What they want:** the next dish. The compilation is a chain of farm-to-table blocks with one fixed cast: crabs and zongzi at a pond, wok-fried preserves jarred and handed to neighbour dogs (a poodle, a grey bully, a Pomeranian), watermelon juice, baking, grilled corn, cabbage and dough, bubble tea, potatoes.
+- **How they talk:** they do not — there is no dialogue or narration. The few ASR "words" are the model mis-hearing the music bed, and the study says so.
+- **What they do in their stories:** every block runs the same shape — harvest, cook, serve, eat. The cook works deadpan while the helper tastes, leaps a fire pot, dances in flour, and gets a basket of potatoes tipped over him. The cook/helper relationship is inferred, never stated.
+
+## Coco, the apple-headed girl at the beauty spa
+
+- **Series / source:** realharderonke, Part 2 of a serial — not the pastry-prison one (SOURCES #514). The poster presents as the maker [INFERRED]. A different Coco from the jar-headed schoolgirl in #490.
+- **Appearance:** a small apple-headed girl in a torn hooded robe, hiding from someone unnamed. The study records plainly that the heroine presents as a child and kills on screen; the card records the character as studied.
+- **What she wants:** shelter. She bargains her way into a failing beauty spa — a hand-written "no results, no charge" free-facial sign fills the shop — and the cucumber-woman owner makes her a partner at 50-50 and gives her the yard out back as shelter.
+- **How she talks:** dubbed dialogue, about 141 words a minute, under CapCut captions — the same maker method as the bread serial (#443–#446): square format, part number plus teaser post text.
+- **What she does in her stories:** she supplies the spa's miracle facial gel, and the gel is ground-up fruit people: she stalks a drunk pineapple man from a bar and feeds him into an industrial grinder. The owner asks how the gel is made, accepts "family secret," and keeps selling. It ends on a cliffhanger — a spiky-headed stranger walking in and asking for the owner.
+
+## Jerry, the boy who sold his memories
+
+- **Series / source:** gracepeter89128, "Every Memory Has a Price" (SOURCES #524). Maker against reposter unsettled — no watermark, end card, or credit anywhere; the study reads it as an uncredited repost of a finished series-style cartoon [INFERRED].
+- **Appearance:** a stick-figure boy in a city where memories are currency — pulled out of your skull by dome machines in shops on every corner and priced by a brass scale labelled HAPPINESS: "the happier the memory, the more it pays."
+- **What he wants:** rent, then a week of medicine, then surgery for his little brother. He sells his memories in steps, each step a bill, working through a savings book of years stamped SOLD — YEAR 2016–2025 at $400–$850 each, with one starred year, 2018, left until last.
+- **How he talks:** narration with word-by-word captions, about 243 words a minute, so the story is followable muted. The keeper warns him before the last sale: "Kid, you sell this, there's nothing happy left in there."
+- **What he does in his stories:** he sells the last good year anyway — one memory planted early and spent late (the frog summer, shown warm at a lake dock, then sold). A week later the cured brother asks for the frog story, and Jerry has no idea who the kid is: "He sold every happy year he ever had, and his brother was in every single one." A frog photo stays pinned to his jacket throughout — at the end he holds the object with none of the meaning.
+
+## Eli and Quondale Dingle, the one-coin lizard
+
+- **Series / source:** Rebel_Roblox, "Twisted town, We can Farm animal" (SOURCES #556). The poster appears to be the maker [INFERRED]. Same account and formula as #517.
+- **Appearance:** Eli is a blocky Roblox-style boy narrator, the town's most impatient kid, in a town where you do not buy animals, you plant them — plant names grow literally (dandelion becomes a lion, catnip a cat, snapdragon a dragon). Quondale Dingle is the tiny lizard Eli gets from pulling his snapdragon after one day: one coin a day, and everyone laughs.
+- **What he wants:** the golden seed, which needs 100 days of watering. He trains patience on a ladder of numbers (10 seconds, one hour, day 300 watching paint dry twice) and saves every coin.
+- **How he talks:** first-person narration, about 209 words a minute, with word-by-word yellow captions; one shot per narration sentence.
+- **What he does in his stories:** on day 99 he grabs early and the lizard bites his finger and stops him — the mocked one-coin-a-day lizard makes the save. On day 100 the whole town pulls in a chain and a pure-gold bird of paradise erupts; its feathers turn to coins and Eli is richest in town. That night the planted oddity pays off at cosmic scale: rain that is not at seven and has no cloud — a watering can as big as the sky. "Somebody planted us."
+
+## Luca and Nora
+
+- **Series / source:** AI Episodes, a Facebook serial (SOURCES #614). Known only from the platform's rendered page summary of a promotional reel — no raw caption or full transcript exists on that route, so this card rests on the summary, flagged as in the distill.
+- **Appearance:** recurring synthetic leads, seen in the reel in black formal wear in a luxury car with a starlight headliner.
+- **What they want:** in the reel, to thank the viewers — in character: "hey everyone you made it to episode 62."
+- **How they talk:** in character, to camera, at a milestone. The reel then cuts to a static poster cross-selling another serial, "The Mafia Don Hired Me as His Wife," reusing the male lead's face.
+- **What they do in their stories:** the useful fact is the audience: commenters demand the next part, and loyal fans openly track the drift (missing tattoos, hair colour, accent changes) without quitting — the regulars keep their own continuity notes. Whether the mafia story is a separate series or a storyline in the same show is not stated.
+
+## Ivory, the strawberry with hidden golden hair
+
+- **Series / source:** Things That Talk Back, "The Strawberry with Hidden Golden Hair" Part 3 (SOURCES #622). The video itself was not watched — all story detail comes from the platform's own content summary and the post caption, and the summary names the heroine both "Ivory" (matching the caption) and "Lucy Solari" without reconciling them, so "Lucy Solari" is recorded as unverified.
+- **Appearance:** a strawberry girl whose golden hair is covered with black dye. The caption states the secret outright, part number first: "Ivory's mother covered her Golden hair with black dye to cover a family secret."
+- **What she wants:** the secret is the premise — her hidden golden hair heals, a grape family (the Vions) is hunting her bloodline, and a father believed dead is alive.
+- **How she talks:** not recorded — the reel's dialogue was not retrieved.
+- **What she does in her stories:** one prop carries the plot turn and aims at the next episode — a compass that pointed at her for 16 years and now points at her father. One revelation per part, ending on a decision plus approaching danger. The secret is worn on the body: hair colour is the whole premise in one image.
+
+## Imani Cross
+
+- **Series / source:** MANSA's "They Left Us to Die," a 30-episode AI-generated zombie microdrama, known from a news report (SOURCES #589) — the studio's framing as reported, not a production breakdown; no tools, prompts, or budgets appear in the source.
+- **Appearance:** an ER nurse in a collapsing world. Her blood is the only cure for a manufactured plague.
+- **What she wants:** the choice is stated as a price question — "whether the cure belongs to everyone or only to those who can pay." She is hunted by a collapsing government, the biotech firm that built the plague, and a walled wealthy enclave; her 16-year-old brother becomes infected, and a former soldier defies orders to help her.
+- **How she talks:** not recorded in the report.
+- **What happens to her:** a late reveal re-reads her — she was the sole survivor of a drug trial run on children in her community 14 years earlier. The series itself was built openly as a paid-for pilot for a live-action version (see the Motifs file, "The AI series as a paid-for pilot").
+
+## Comet and Boing
+
+- **Series / source:** the cast of a 20-shot animated short made in Flow, documented in the maker's production post-mortem (SOURCES #637).
+- **Appearance:** two stylised animated characters whose relative size is the consistency problem the post-mortem solves. The scale line pasted into every prompt reads: "Comet is noticeably taller than Boing — he is about a head shorter..." (quoted in full in the distill).
+- **What they want:** not the subject of the source — the post-mortem is about holding their look across 3:20 of finished film.
+- **How they talk:** a voice block pasted verbatim into every prompt. The post-mortem notes Veo has no voice-lock at any tier, so the repeated verbatim voice description is the only lever.
+- **Consistency rules (the reason this card exists):** generate the whole cast in ONE joint line-up sheet first, then crop solos out of it — relative height is baked in and a single pass can't diverge in style; never attach solos plus the line-up together (they dilute each other); the joint image also frees an ingredient slot. Every shot carries the full character description inline plus a specific negative naming the seen failure ("No helmets, no space suits, no antennae, no goggles, no masks") — naming the seen failure beats a generic "no costume changes." Style block, scale line, and voice block never vary; only the scene block changes. (The Seedance guide at #638 prescribes the opposite reference method — separate solo references — and neither source tests the other's method; the tension is flagged in both distills.)
+
+## Avery Avocado
+
+- **Series / source:** the worked example in ToonlyAI's fruit-drama guide, the 30-second episode "Table for Two" (SOURCES #635) — a vendor guide's example cast, not a posted series; the guide's costs are in its own "stars" currency, a vendor claim.
+- **Appearance:** the guide's look string, pasted unchanged into every clip prompt: "a small avocado character with glossy dark-green skin, a pale-green face, big brown eyes, a black bow tie and a bouquet of red roses." A full-body portrait on a plain background is generated first to lock the design before any video spend.
+- **What he wants:** whatever the cast sheet says — the guide's discipline is 2–3 characters max for 30 seconds, each with a name, a fixed look string, a fixed voice string, and a want, with voice descriptions repeated word-for-word across episodes.
+- **How he talks:** one spoken line per clip, written as speaker name + "says in a [voice] voice:" + words, with no quotation marks — the guide, citing Google's Veo guidance, warns quotes can produce on-screen text. Speech runs about 2.5 words a second, so 8–15 words per line in an 8-second clip, leaving reaction time.
+
+## Claudia
+
+- **Series / source:** anabology's open character (SOURCES #643) — singer of ten AI music videos (Sept–Nov 2026, ESCAPE VELOCITY through FABLE), with the full kit published at the linked claudia.gallery: "everything needed to make her yourself. An open character: use her."
+- **Appearance:** the never-change list — black blunt bob, exactly one clay-orange streak (#D97757, "never two"), one star clip, freckled face. The head never changes; clothes change with every world. The exact identity string is published and quoted in the distill.
+- **What she wants:** she is a singer carried across worlds and songs; the reusable part of this card is the consistency method, recorded below.
+- **How she talks:** sung — every sung word on screen, cuts on the song's beat grid. The pipeline is Suno songs, Midjourney images, Seedance 2.5 (Wan 3.0 on some films).
+- **Consistency rules:** a short never-change list plus one verbatim identity block, and a named drift fix written into the canon: "Midjourney drifts her toward a teenage face; prompt her age and never the word 'young'." The creator's published production numbers show steep selection ratios (THE CAKE IS NOT A LIE: 74 of 249 Seedance takes used; 1,064 Midjourney images from 266 prompts — the creator's own published figures).
+
+## The Mean Orange Cat
+
+- **Series / source:** MeanOrangeCat's recurring-character series, The Mean Orange Cat Show (SOURCES #646). The source is profile-level — no individual posts were retrieved — so episode-level craft is not claimed.
+- **Appearance:** an orange cat, held constant across a YouTube channel, TikTok, Instagram, a free Netlify game ("Making Waves"), and physical merchandise — an Etsy shop selling Mean Orange Cat action figures, which is the bio's call to action ("Support the show: figures available in link!").
+- **What he wants:** per his YouTube channel description, he is "a cat who's very good at action and very bad at staying out of trouble" — one character with a one-line premise (competent at action, unable to avoid trouble) held constant across episodes, a game, and merchandise, all cross-pointing from one Linktree.
+- **How he talks:** not recorded at profile level.
+- **What he does in his stories:** the transferable pattern is the holding, not any single episode — the same character and the same one-line premise everywhere, so every new platform starts with the audience already knowing him. The bio's "award winning" claim is its own wording; no award is named in anything retrievable. One featured episode title is recorded: "Full Throttle Freight — A MeanOrangeCat Short Adventure."

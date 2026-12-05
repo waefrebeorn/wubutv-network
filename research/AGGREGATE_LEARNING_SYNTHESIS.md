@@ -1,6 +1,6 @@
 # AGGREGATE LEARNING SYNTHESIS — what the best factories actually do
 
-_Living document. WuBu's research role (user decree 2026-12-03, clarified 2026-12-04): every link the user sends is broken down for its WRITING and STYLE, and the findings accumulate here as one aggregate learning process — the raw material for creating better media. Per-post evidence lives in the SOURCES ledger (`musicvideo/visual-forms/SOURCES.md`, #1–#278) and the study folders under `research/lilypads/`. This file is the distillation: only patterns that appear in the evidence, each with its source posts. Updated as every study wave lands._
+_Living document. WuBu's research role (user decree 2026-12-03, clarified 2026-12-04): every link the user sends is broken down for its WRITING and STYLE, and the findings accumulate here as one aggregate learning process — the raw material for creating better media. Per-post evidence lives in the SOURCES ledger (`musicvideo/visual-forms/SOURCES.md`, #1–#654) and the study folders under `research/lilypads/`. This file is the distillation: only patterns that appear in the evidence, each with its source posts. Updated as every study wave lands._
 
 _The user's framing (2026-12-04): "everyone keeps making the bland and we need to make the best." The bland is a diagnosable failure mode (§9); everything above it in this file is the measured opposite._
 
@@ -300,9 +300,551 @@ earns its length by being worth saving for later, and a short one earns its spee
 by letting one object and a few words carry the whole plot — in both cases the
 ending should hand the hero a new problem, not just close the old one.**
 
+## 46. The ending can repeat the opening with the roles swapped (new in the redo, #395–#499)
+
+The citizen who suffered from the giant's steps becomes a giant with a city on his
+own head, and repeats the opening complaint as his last line (#395). Other opening
+shapes in this stretch: the ending shown first — the film opens on the guillotine,
+cuts to a card reading "THE DAY BEFORE THE EXECUTION," and puts the suspense in the
+route, not the result (#397); the worst image first with no dialogue — a son feeding
+his father through a cane press — and the rest of the film explaining backwards how
+the family got there (#420); and the hero as the only person who does not know the
+premise, misreading every defence the world raises against his own breath as a virus
+or allergies (#414). The next mystery can also be planted in the middle of this
+episode rather than bolted onto the end: an unsolved disappearance sits inside a
+prison-bullying episode that otherwise ends with a fight (#419). **Rule: an ending
+that re-runs the opening with the parts swapped needs no new material, and a sequel
+hook lands harder as a fact someone spots on a body — the betraying mother now has
+the tattoo, and is worth $1,000,000 to whoever reports her (#399) — than as a
+"Part 2" card.**
+
+## 47. The last line can re-read the whole film, not just the number (new in the redo, #395–#499)
+
+Section 37 covered endings that re-read the score. These go further: the last line
+changes what the whole plot was. A barber shaves the wrong name into a boy's head
+and the boy is mocked and rejected for it; the final line — "It was your name I
+carved into that boy's head" — reveals the barber did it for his own boyfriend, and
+the whole film was his confession (#474). The hero grinds to 10,000,001 power and
+the last beat reveals a child with 2 billion was letting him use a borrowed account
+all along: "Nice rice. You're my farm now" (#482). After the saved driver is
+rescued, the closing line turns the film's own device on the narrator: "Then why is
+your number still going up?" (#476). **Rule: if the final line reassigns who the
+story was about, the audience re-watches the middle in their head for free.**
+
+## 48. Rules tighten on screen, and some prices only appear after someone pays them (new in the redo, #395–#499)
+
+The tattoo ban arrives as a bulletin; within 35 seconds a second bulletin closes
+the loophole the first one opened, ordering inspections of the baggy clothes people
+hid under (#399). A copied trick costs the copycat more than the original: Ruby
+forces out Lily's face-peeling secret, peels her own face, and rots — "The sadder I
+feel, the more it grows" — a price Lily's copy never charged her (#402). A cure can
+be defined by the one thing that can never happen again: of the gold shell, "once
+it seals, nobody rips this one off you" (#413); another shell lifts "on its own"
+when its owner stays calm through a closed door — the cure is the opposite feeling
+from the cause, shown in a scene where nothing visibly happens (#403). The villain
+cheats the measurement rather than the contest — a champion admits calling 4.1 on
+the watch on purpose — so the hero wins in a public, electronically timed final
+instead of a rematch (#421). Pressure can arrive as a document rather than a speech:
+a chain owner's order for "a thousand pieces this week" is shown as a contract on
+paper (#420), and a relationship can be settled with a countable debt — "Fine. But
+you owe me one" (#446). **Rule: let the audience watch the rule change, and let at
+least one price stay hidden until somebody has already paid it.**
+
+## 49. A refusal is worth more after a film full of yeses (new in the redo, #395–#499)
+
+Section 36 said a win can be a refusal. This stretch prices one: in a town where
+every "no" stretches your neck, the boy who has never said no is used by everyone —
+homework, lunch, cleaning a house, washing a car, all shown — then inherits a
+bankrupt factory, fixes its machine by spotting one loose cable, charges an exact
+$1,000, and gets rich. The kid who used to steal his lunch asks for a million
+dollars, and he finally says "No." His neck shoots through the roof: "And for the
+first time in my life, I couldn't be happier." The first and last demands come from
+the same person; only the answer flips (#497). The same film carries the reverse
+device: a worthless gift — an abandoned, bankrupt factory with one broken machine —
+becomes the fortune after one small noticed repair. A locked hatch stamped with a
+vanished father's initials never opens at all, and the film is the argument around
+it (#491). **Rule: a refusal lands in proportion to the yeses the audience watched
+first. Spend the film making the hero agreeable, then let one "no" cost him
+everything it costs.**
+
+## 50. The body is a container other people steal from, a little at a time (new in the redo, #450–#499)
+
+Section 42 made the body a place; these films make it a stockroom with a thief. A
+fry-carton boy pulls fries from his own head and dips them in a sleeping girl's
+topping — "Just one little dip." / "Okay, maybe two dips" — the theft is countable
+(#486). A thief climbs in at night and scoops hair mask out of her classmate's
+glass-jar head, then comes back with friends (#490). A blue can man drains the red
+can girl overnight; in the morning she is dented and empty (#488). Hot oil on a corn
+man's belly pops popcorn out of his own body, and the family sells it (#487).
+Opening the container can itself be the attack: a boy chainsaws the lid off a small
+girl's sealed "mystery pot" head, the bowl is empty, and she collapses (#484). The
+defence is a trap matched to the thing replaced: the girl refills her topping with
+jalapeño sauce whisked to pistachio's exact colour and wears it under a sign
+reading "PISTACHIO — DO NOT DIP"; the sign invites the crime it forbids (#486).
+**Rule: if a body holds something others want, the story can run on small counted
+thefts — one dip, then two — and the victim's counter-move is to poison the stock,
+not to guard it.**
+
+## 51. Identity is proved by habits and labels, not by faces (new in the redo, #395–#499)
+
+A boy reincarnated as a dog recognises his family in three pound dogs by their
+habits — one always stands in front, one shares the bigger half, one scratches
+doors three times (#479). Status can be a detachable object: headbands print CEO /
+CLEANER / GAMBLER / JOBLESS, and Tia switched hers with Lily's so someone would
+pick her (#400). A label can move, and the move is the plot: every character wears
+their job on their forehead, the failing daughter is labelled "Influenciadora," her
+farmer mother films her own routine, goes viral, and finds "Influenciadora" on her
+own forehead in the mirror (#496). Names are pencil tags worn on the body; the hero
+escapes the debt collector by erasing his tag and answering "My name is Gerald"
+(#481). In the auction film the "lonely bachelor" insult starts on the dad and ends
+on the beaten rival — the label transfers with the loss (#472). Physical evidence
+left behind names the culprit: the thieves leave a star earring in the victim's
+room and Grandma names them from it (#490); the villain keeps the hit-and-run video
+on his own office monitor, in frame (#485). **Rule: when faces drift and renders
+change, give each character one repeated habit, one worn label, or one object they
+always leave behind — the audience will identify them by that when the face fails.**
+
+## 52. Small trades with stated amounts make the clock (new in the redo, #450–#499)
+
+A bus driver's sleep counter is traded up in exact spoken amounts — coffee to
+1,500; windows +10, radio +10, jokes +100, +50, +30, +80, a cow joke +200 — then
+the gains shrink (60, 40, 20) and the counter hits zero; a planted ice cube pays
+off when lemonade down his back shoots him to 10,000 (#476). The same shape works
+as pure comedy: bids escalate in invented numbers ("500 gazillion,"
+"Skibidi-Billion") until the dad wins by listing assets and buying the entire
+auction hall in cash — buying the room is both the joke and the win (#472). What
+matters is that each amount is stated and the order is clear; invented prices work
+as well as exact ones. What fails is a price that is hard to find — one maker's
+"17 credits" appears only inside a screenshot, never in the text (#468). **Rule:
+a ladder of small stated trades, with the returns shrinking, is a plot and a clock
+in one. State every amount out loud; never hide the price inside a picture.**
+
+## 53. One shot, one repeated block, and the post text doing story work (new in the redo, #450–#499)
+
+A single continuous shot can carry a complete arc: 9 seconds, one shot — a creature
+licks a pancake, takes one bite, falls asleep with its face on the napkin (#471);
+a 14-second shot of a kitten riding a tricycle off a canyon ledge, holding a
+paw-raise pose mid-flight, the push-in doing the editing (#453). A compilation
+holds together with a fixed cast and one repeated block shape, not a plot: an
+8-minute chihuahua cooking compilation runs harvest, cook, serve, eat again and
+again with one fixed pair — a deadpan cook and a helper who tastes, leaps a fire
+pot, and dances in flour (#499). Disconnected gags with a shifting render style and
+no repeated shape end in a melodrama nothing prepared (#458). The post text can do
+story work the clip does not: a 12-second clip of two wigged cats firing guns has
+no plot, and its one-line past-tense caption supplies the whole "fond memory"
+framing (#493); another post text promises a revenge the film deliberately never
+shows (#490). **Rule: a compilation needs a repeated block and a fixed pair, not a
+premise; and a caption can promise, frame, or withhold on the film's behalf — but
+the film still has to hold up its half.**
+
+## 54. Showing the work beats describing it — the transparency strategy (new in the redo, #395–#499)
+
+A second kind of account runs through this stretch, opposite to the factories'
+finished-product-only feed: makers who publish prompts, workflows, doubts, and
+failures. Asked in a reply, one maker pasted his full 96-word prompt nine minutes
+later, with no funnel (#409). Another argues by listening test — the same acted
+lines three ways, his hybrid winning, with the rival's strength conceded on camera
+and the full recipe given (#411). A lab article prints a fill-in template (GOAL /
+OUTPUT / TIME / LOOK / MOTION / SHOTS / BANNED / QA), damping and stagger numbers,
+notes in frame numbers instead of feelings, and a 71-point numeric audit over all
+480 frames of one piece (#416). One maker ships a failed trick and says so in the
+post text (#422). The signature of these posts is saves, not applause: bookmarks
+run at 191% of likes (#425), 179% (#438), 215% (#444), 393% (#416) — far beyond
+the save-heavy fiction in §10 and §22. The same accounts show the other trade: a
+question post built to be answered ("we" recruits the reader, "when" states the
+end as certain) rents attention — replies beat likes, bookmarks near zero (#410) —
+where a caption question on a compilation converted to exactly one reply (#429).
+For tool posts the same rule applies in miniature: a screen recording that performs
+the claimed feature in order earned about 83 times the views of the same account's
+screenshot post (#464 vs #463), and a feature list whose video demonstrates only
+some of its claims reads as a claim, not a proof (#462). **Rule: publish the
+recipe and the failures and people file the post away to use later; ask a question
+and people answer once and leave. Both are real strategies — do not mistake one
+for the other.**
+
+## 55. Corrections and honest flags from the redo's second half (#395–#499)
+
+- **Wall-to-wall narration is a second engine as strong as wordless.** The Stellan
+  films run 91–95% speech at roughly 250–290 words per minute — near-total
+  first-person narration over about one cut per phrase — and carry complete films
+  (#476, #479, #480, #481, #482). Section 18's wordless reach is real, but
+  narration is not the lesser route; these films put everything in the voice and
+  use the picture as the scoreboard. Dialogue-heavy melodrama also works when every
+  line is a plot move (#472, #473, #474, #489, #490).
+- **Serials do not always withhold — and standalone does not always win.** One
+  finale bundle actually resolves: a plain apology, the hero giving the treasure
+  away ("Keep it. It's yours now"), forgiveness, and the rule stated out loud
+  (#403). A standalone that finishes beat its account's serial episode by about
+  6.5 times the views (#405) — while another complete standalone got about half
+  the views and a tenth of the likes of a mid-serial episode from the same account
+  (#418 vs #417). The pair cancels any simple rule about which shape travels.
+- **The score is not always on a body.** It is also a spoken count (#396: 10,000 →
+  9,999), a spoken money ladder (#415, #418), a paper contract (#420), a rigged
+  watch and a timing board (#421), and a like count inside the fiction that lands
+  against the hero (#401). Section 2's rule stands for pictures; a spoken number
+  still lands when its order and arithmetic are clear (§52).
+- **The moral is sometimes stated outright.** One film prints the moral in the post
+  text and has the villain state it himself at the end (#398); another closes with
+  the moral in one spoken line (#403). Elsewhere the darkest point is deliberately
+  never said (#407, #418, #420). Both are choices; the bland version is the moral
+  stated instead of a story, not the moral stated at all.
+- **An unprepared ending is not a withheld ending.** #490, #491 and #492 withhold
+  payoffs that were set up. #458's hospital ending follows unrelated gags and lands
+  as a break, not a hook; #489 ends on the hero thrown flat with no set-up beyond
+  the boyfriend's size.
+- **Captions are not always transcripts, and in-world numbers are not continuity.**
+  One film's burned-in captions are shortened rewrites of the spoken lines (#443);
+  another's one-word captions trail the speech by 3–5 seconds mid-film (#405). One
+  film gives 1.69 in dialogue against 1.58 on the board, and a record as both 1.63
+  and 1.72 (#421); another prices the same service at "1 DOLLARS" in a newspaper
+  and "A BILLION DOLLARS" on a billboard (#433). Treat both as set dressing until
+  checked.
+- **Speech recognition keeps failing in known ways.** Spanish and Portuguese
+  dialogue was repeatedly locked onto English and mis-heard (#487, #491, #492,
+  #496); burned-in subtitles were missed entirely in one film whose plot lines
+  exist only as captions (#452). The shot detector's counts failed often enough
+  in this stretch (#452, #454, #482, #490, #495, #496 and more) that the studies'
+  frame-checked counts are the record, not the detector's.
+- **Eight redo posts were deleted before they could be studied** (#350, #447,
+  #448, #449, #450, #477, #478, #483) — three of one account's eight queued posts
+  pruned on the same evening while the account stayed live. Each is documented
+  with the evidence and not chased again. The lesson is mechanical: capture the
+  media when the link arrives, not when the study starts.
+- **Text-only announcements do not travel, but can still be agreed with.** A
+  lip-sync feature announced with no video drew 3,132 views and zero saves (#466);
+  a bare GitHub link drew 16 views (#461); yet two text posts hold the highest
+  like rates in their account's set (#467, #470). Reach and approval rank opposite
+  again — the same split as #451 vs #452, where the higher-view post has about a
+  third of the other's like rate.
+
+## 56. Consistency is held by one fixed wording and one reference, not by describing harder (new in the distill, #500–#654)
+
+The second half of the corpus is mostly guides, and they agree on the core method
+more than they agree on anything else. One fixed look line, pasted word for word
+into every prompt: a fruit-drama cast sheet gives colour, shape and one accessory —
+"Glossy red strawberry, seeds like freckles, small gold hoop earrings, long
+lashes" (#530); one production kept a single look line in 196 of 254 video prompts
+(#543); one music-video system's written character bank is re-injected into every
+prompt, and removing it dropped measured consistency from 3.07 to 1.22 (#511). Any
+rewording reads as a new person — "brunette" against "shoulder-length dark brown
+hair" tokenize differently (#629); "silver" against "white" against "platinum
+lavender" are separate instructions (#613). Where a reference image carries the
+look, point at it and stop describing: "Keep the woman in the crimson satin coat…"
+then only the new place and action (#519); bind explicitly and exclude — "@Image 2
+defines the courier's face and hair only. Do not use her clothing or the
+background" (#521); on Kling, a long appearance description "can pull the result
+away from" the references (#605); in image-to-video, prompt motion only and never
+re-describe the image (#654). Text alone holds only the broad look — in one Kling
+test the bob and jacket carried over but a scar moved from above the eyebrow to
+the cheek (#519). **Rule: decide the character's wording once, paste it unchanged
+forever, and let one reference carry the face. Every synonym is a recast.**
+
+## 57. The character sheet is a built object with a spec (new in the distill, #500–#654)
+
+The sheet the guides converge on: one character, multiple full-body views (front,
+side, back), neutral pose, plain light background, even light, the series outfit
+only — "Character sheet of [describe your character]. Full body, shown from the
+front, the side and the back, standing in a neutral pose, on a plain light grey
+background with even light" (#552). Hands empty, because a held prop drifts from
+angle to angle and poisons the set (#564, #566). Add a face close-up panel — it is
+the panel that holds identity, because models lose small details they only ever
+see wide (#564, #566); close-up panels also cover scars and accessories. A costume
+change means a second sheet, never a re-description (#552, #564, #566); a planned
+look change gets its own sheet before the story reaches it (#540, #544). Generate
+a few sheet options and lock one as canonical before any video exists (#564,
+#566). Attach the sheet as a reference image, never as the first frame — the clip
+would open on the sheet (#552) — and say what each image is and what to keep
+before the shot description (#552). When a shot drifts, fix the sheet, not the
+shot, and re-anchor to the master reference rather than the latest output, because
+chaining off the last output compounds drift (#564, #566, #579). A separate
+expression sheet — one face, named moods, plain background — lets prompts call
+moods by name (#546); splitting identity (fixed) from expression (changeable) and
+swapping only the emotion slot is the same idea in text (#505). Two disagreements
+stand open: Luma prescribes one angle per image and warns a combined sheet leaks
+artifacts into later generations, against the combined sheet of #552, #564, #566
+and #554 (#579); and a joint cast line-up — the whole cast in one image, solos
+cropped out of it, relative height baked in — was essential in one finished film
+(#637), while a dialogue guide prescribes separate solo references and warns
+against images containing both characters (#638). Neither side tests the other's
+method. **Rule: build the sheet before the first scene, to the spec, and repair
+the sheet when identity breaks. The shared ground under both disagreements is
+full angle coverage on a plain background before anything moves.**
+
+## 58. Prompt structure in the guides: fixed slots, short prompts, one job per clip (new in the distill, #500–#654)
+
+Every model gets a fixed slot order and the guides repeat it like a form. Veo 3.1:
+Cinematography + Subject + Action + Context + Style & Ambiance (#525, #569).
+Kling: Subject + Subject Movement + Scene + Camera Language + Lighting and
+Atmosphere (#654). Seedance: Subject + Action + Scene + Visual Style + Camera +
+Audio, only the first two required (#521). The working length is short: 60–100
+words "usually outperforms" a prompt that fills the 2,500-character limit (#654);
+under 60 words the model fills gaps with defaults, over 120 it loses early
+elements (#602). One subject, one conflict, one action, one stated final frame:
+"A single verb that resolves inside the clip. Two verbs is two clips" and "State
+what the last frame shows. A prompt without an ending drifts to a stop" (#551).
+Inside a clip, time-range every beat — 0-4s / 4-8s / 8-12s / 12-15s, at most one
+line per beat, the final beat always a held reaction rather than new plot (#571,
+#574, #578). End prompts with restated locks — "MEMBER COUNT LOCK (critical): The
+group has exactly four members, never five, never six…" — and put a ban the model
+keeps breaking at both the start and the end (#568, #567). Blocking is spelled out
+in screen coordinates and screen direction ("x 42%, head at y 44%… They never swap
+sides," #568). Spend words on verbs and visible detail, not quality words:
+"stunning, 8k, masterpiece" do no work; name the camera move and describe the
+consequence — "leaves scatter on each impact" (#538). One disagreement stands:
+Frutti's book asserts short shapes survive and long prompts drift (#551), while
+Higgsfield and Flick's residency films run very long, fully structured prompts
+successfully (#568, #554); no entry tests the two head to head. **Rule: fill in
+the model's form, keep it short enough that the early details survive, give the
+clip one job, and state the last frame.**
+
+## 59. Faces are written as muscles, and emotion words render at maximum (new in the distill, #500–#654)
+
+Guides across models give the same instruction: never prompt a feeling word. Happy
+is "a warm natural smile, gently raised cheeks, and relaxed smiling eyes" (#505).
+Quiet sadness is "inner brows raised, lowered gaze, slightly downturned closed
+lips"; skepticism is "one brow raised, slight squint, one mouth corner tightened"
+(#603). Controlled anger is "masseter jaw muscle visibly clenching, corrugator
+supercilii tightening… intense unblinking stare, heavy breathing" (#631). The
+reason is measured in one workflow's failures: in Seedance 2.5, "sad" produced
+hysterical weeping and "wet eyes" streaming tears — emotion words render at
+maximum intensity, so the fix is suppressed physical instructions ("smile without
+smiling," "do not let this become a scene") and micro-behaviours named as muscles:
+tightening eyelids, swallowing before speaking (#582). The same workflow treats
+silence as a prompt element: packing speech, revelation and reaction into four
+seconds "blends the actions into chaotic facial spasms"; the demonstrated fix is
+takes up to 30 seconds with deliberate reaction intervals where the character does
+a small physical task instead of performing (#582). Hands get the same treatment:
+one clear job each, plus a standing sentence — "both hands fully visible, five
+naturally separated fingers on each, left hand holding the cup handle, right palm
+supporting the base" (#603). **Rule: prompt the muscles and the task, never the
+emotion. If a face must be quiet, give it something small to do and time to do
+it.**
+
+## 60. Still first, motion only, short clips joined (new in the distill, #500–#654)
+
+The workflow the guides share: settle the look as stills before spending on video,
+because video costs far more — one production's median was 84 generations per
+finished minute, 72% of them images, and a referenced video take costs 10–60 times
+an image (#543). Design the character on an image model, save one winner, test
+scene one at low resolution, then reuse (#519). The approved still is literal
+frame 0; fix the still before blaming the prompt, because artifacts intensify in
+motion and a still with implied motion fights a contradicting prompt — one worked
+example removed dust and blur from a car still and the same "motionless" prompt
+then worked (#561, #581). In image-to-video, prompt motion only: one primary
+motion, one secondary, specific verbs — "hair blows in wind," "eyes blink"; "move"
+means nothing (#581). Build prompts one element at a time so a bad take names its
+own cause (#558, #561). Generations over about 6 seconds drift visibly, so a 60s
+episode is 12–15 clips of 4–5 seconds, with the ending generated as its own clip
+(#591, #552). A whole storyboard can also be generated as one grid image and split
+— the model sees all frames together, which holds character, set and prop; plant
+the key prop in frame 1 and fix only the failed frame after splitting (#520). The
+open disagreement is chaining: last-frame-to-first-frame chaining is standard
+practice (#552, #561, #629), Luma warns it compounds drift and prescribes
+re-anchoring to the master every time (#579), and Rangy's roughly 60-second
+practical cap on chaining is the middle position (#581). **Rule: approve the
+still, prompt only its motion, keep clips short, and re-anchor to the master
+reference instead of to your last output.**
+
+## 61. Shot design is part of consistency (new in the distill, #500–#654)
+
+A face below about 20% of frame area gets replaced with a generic face, so
+identity beats belong in medium and close-up and wide shots are for context only
+(#629). Medium framing is the default for the same reason — it gives the model
+enough face and outfit detail to hold; in wide shots identity has to ride on
+clothing and silhouette (#636). Moderate motion protects identity: slow turns,
+walking and gestures over running, spinning and fast head movement (#605), and
+hard changes are introduced progressively — medium three-quarter, wider action
+with the same screen direction, close-up after the action settles, profile,
+extreme angle last (#613); a jump from wide landscape to eyeball macro loses
+identity (#631). One clear shot type per generated clip, never a change of shot
+sizes inside one take (#636). The coverage set is five separately generated shots
+— wide (place), medium (action), close-up (reaction), over-the-shoulder
+(exchange), insert (key object) — edited together; approve the close and medium
+frames first, then check screen direction, eyelines, light, clothing, props and
+sound across every cut (#636). An insert of the key object can hide a difficult
+edit and avoid face drift while still carrying story information (#636). Scale is
+locked in words, because characters drift toward the same size across references:
+state a measurement plus a comparison and keep a duo reference whose only job is
+proportions (#567, #553). **Rule: choose the shot size for the identity it can
+hold, not just the information it shows — and when a cut is hard, cut to an
+object.**
+
+## 62. Sound and dialogue in the guides: four layers, one speaker, short lines (new in the distill, #500–#654)
+
+Write sound as four separate layers — dialogue, sound effects, ambience, music —
+or the model invents the missing ones; uninvited music is baked into the clip and
+cannot be removed in the edit, so state "no music" in every prompt when the real
+track is added later (#500). The habit is visible at scale: "No background music"
+appears in 1,679 of 4,096 prompts across 67 films in one platform's count (#540).
+Name specific sound sources, never mood labels — "espresso machine hiss" generates
+audio where mood adjectives generate silence; keep audio sparse, one ambience plus
+one cue, or two or three concrete sources per scene (#569, #596, #573). Dialogue
+is one short line per person per clip, with word budgets by clip length — Kling's
+table runs 3s = 5–7 words up to 15s = 35–45, multi-shot only, and always err
+short, because overfilling causes lip-sync drift, garbled endings and cutoffs
+(#595); speech runs about 2.5 words per second, so 8–15 words fill an 8-second
+clip with reaction time left (#635). Name the speaker and the listener, and keep
+other mouths closed: "only [Name]'s lips move; everyone else keeps their mouth
+closed and listens" (#527); at most two speakers per generation, and never put the
+key line on the last beat, because the model compresses the tail (#527). Dialogue
+syntax is per-model and the corpus does not settle it: Veo takes the line after a
+colon, never in quotes — "She says: Your line here" — because quotes can trigger
+burned-in subtitles (#569); Kling takes the line in quotes with a named speaker
+and delivery note (#573, #595); KreatorFlow puts Seedance lines in braces after an
+@handle (#571); MiniMax H3 uses stable speaker IDs and <d> tags (#578). Even
+Google's own pages disagree with each other about quotation marks in Veo (#500,
+#518 against #525). **Rule: copy the target model's dialogue format exactly, keep
+lines short enough to leave reaction time, and treat every unmentioned sound
+layer as a decision the model will make for you.**
+
+## 63. Negative prompts and filters: name things, expect uneven support, diagnose before rewriting (new in the distill, #500–#654)
+
+Negative-prompt support is uneven, so check the tool first: a real negative field
+exists in Stable Diffusion, Midjourney (--no), Veo 3.1 (only through the Cloud
+field) and the Kling legacy API; FLUX, Runway, Seedance 2.5 and others take none,
+and Runway's own docs warn a negative "may result in the opposite happening"
+(#502, #558). Where there is no field, use a short positive statement plus a short
+Avoid clause — "Preserve [identity, wardrobe, logo, object geometry]. Avoid […]" —
+with exclusions added only for failures already seen (#502). Negatives should name
+things, not give orders (#518), and negations backfire for named objects because
+the model draws what it reads, even inside a "no" (#527). Refusals work the same
+way from the other side: there are three checkpoints, not one — prompt text,
+reference images, and the finished clip are each checked, so a refusal is not
+proof the wording was the problem (#634); the face check reads the media, never
+the prompt, so rewording cannot help a flagged face (#541); Seedance blocks real
+faces outright, and the authorised route is a verified asset the person uploads
+themselves (#523). When a legitimate prompt is refused, diagnose before
+rewriting: cut the prompt in half and resubmit until the trigger phrase is
+isolated (#590); read the error's support code, which names the category (#597);
+swap the single most loaded word for a plain synonym rather than rewriting —
+adding one unrelated harm word raised refusal by up to 49 points in one study, and
+hand-guessed reassuring words like "educational" or "fictional" did nothing
+(#506). Filters score patterns, not intent: open with the genre ("stylized anime
+duel," "choreographed stage combat") before any weapon word, and swap injury
+language for impact language — "blade clashes, sparks fly, both step back" (#560,
+#570, #562). Stop rules matter: after two failed tries on Veo, stop — repeated
+attempts can get an account restricted (#597); log pass/fail wording next to the
+shot so the boundary is learned once (#560, #590). And only one refusal shape is
+honest: a test harness across unnamed services found hard blocks are about 40% of
+rejections, the rest being silent rewrites (billed, wrong output), soft
+degradation, latency throttling, and post-hoc flags most client code never reads
+(#557). **Rule: a refusal is a diagnosis problem before it is a wording problem.
+Check which checkpoint fired, change one thing, and keep a log — the practical
+banned-word list is the one you build from your own rejections.**
+
+## 64. Writing the series before generating it (new in the distill, #500–#654)
+
+The guides that cover whole series all put the writing first. Write the season
+backwards: one-line premise, then the ending, then the six turns, then every
+episode's last line, then every first line (pickup plus a few words of recap),
+middles last — and finish all six scripts before posting Part 1 (#501). A
+30-second episode is three beats and one reveal: cold open mid-argument, 2–3 lines
+cornering a character ending on the reveal, then a new problem landing on a
+reaction shot; at most 3 speaking characters, one locked voice each, no backstory,
+no narrator, no second subplot (#530). One job per scene — one moment, one
+speaker, one visual action, one piece of story progress; a scene that introduces
+the cast, explains backstory, lands a joke and reveals the twist at once "gets
+muddy" (#610). Duration is chosen first and sets story size: 30s is a fast hook
+plus one twist, 60s a fuller mini-story (#610). Relationships change by changing
+the evidence: a contained workplace, a small cast, phones and posts as the
+evidence objects, each episode ending with suspicion changed rather than resolved
+(#522). The finished films in this stretch show the same devices at work: price
+the cost in advance and raise it in steps, then refuse on the second ask (#512);
+plant a question early, dodge it mid-film, pay it off in the last second (#517);
+show state on the body so it reads in any still (#512, #515, #524). **Rule: the
+script is the cheapest place to fix a series. Endings and cliffhangers are written
+before middles, and every episode changes exactly one thing — a suspicion, a
+relationship, a price.**
+
+## 65. Code, captions, and the song as timeline (new in the distill, #500–#654)
+
+A second making tradition runs through the guide half: build the moving parts in
+code, where nothing drifts. Kinetic typography runs off word-level timestamps —
+each word appears when spoken — with a small set of motion patterns worth
+committing to (one or two per piece; a piece that samples all six "is a demo reel,
+not a message," #575) and a reading floor of about a second for every three or
+four words (#572, #508). Word-by-word captions can be built locally with Python
+and FFmpeg: faster-whisper with word timestamps, groups of at most 3 words, one
+subtitle event per word with only the current word highlighted (#533). FFmpeg's
+own visualisers (showcqt, showcwt, showspectrum) turn a track into a moving
+spectrum for free — a usable visual form for instrumental sections (#504, #539).
+Music video runs backwards from the song: compose, force-align every word of the
+known lyrics rather than transcribing, animate scenes that read the timestamps,
+lip-sync to the isolated vocal (#607). Stems are bound to visual parameters in
+advance — decide which stem owns the cuts, which owns the colour, which owns the
+pulse, instead of reacting to overall loudness (#623, #632, #633); as an editing
+rule, cuts land on the snare, colour shifts at verse-to-chorus, close-ups on
+intimate bars, wide shots on the chorus (#632). And never trust one speech
+recognition pass for lyric timing: two runs of the same file found 342 and 380
+words, and one skipped 15 seconds; run it several times and merge per word (#584).
+**Rule: where a machine can hold the timing exactly — captions, beat cuts, lyric
+sync — let it. Save the generative model for the pictures.**
+
+## 66. Model routing and the real budget (new in the distill, #500–#654)
+
+Practitioner consensus routes by shot type, and every guide admits no proper
+benchmark exists: Kling for close-up dialogue and busy multi-shot scenes, Veo for
+outdoors and close performance, Seedance for continuity and reference-to-video,
+Luma for portraits, Runway for region-specific motion (#629, #563, #581, #591).
+Films mix models inside one production — one residency film used 110 Seedance 2.0,
+19 Seedance 2.5 and 18 Kling 3.0 clips (#554) — and dialogue consistency is itself
+a reason to stay on one model, because two models perform the same line
+differently (#634). Some controls are interface switches that wording cannot
+replace: creating a Kling Element is not binding it, and writing "Shot 1" in a
+free-text prompt does not switch on Multi-Shot (#580); Veo's plain Extend button
+silently drops to a lesser model with no audio (#569). The honest budgets: a
+curated narrative film used about 13 generations per kept clip — roughly 700
+segments generated, 55 used, six weeks (#633); a residency production ran a median
+84 generations per finished minute (#543); and consistency work is re-roll budget
+— 20 shots at 200 of 1,000 monthly credits leaves 80 re-rolls, which is where the
+consistency actually comes from (#637). Local generation with LoRA adapters is
+the heavy-duty alternative: training cost paid up front instead of re-roll budget
+per shot (#649). **Rule: pick the model per shot, not per project; count the
+generations a finished minute really takes; and treat re-rolls as a budgeted
+input, not a failure.**
+
+## 67. Honest flags from the guide half (#500–#654)
+
+- **Almost everything in this half is vendor or practitioner content selling the
+  tool, access, or course it describes** — Runway, Kling, Luma, InVideo,
+  Higgsfield, Flick, GenMagic and dozens of smaller sellers. None publish failure
+  rates; most publish no test method at all. The patterns above are stated
+  practice, repeated across sellers who compete with each other, which is why
+  they are collected here — but they are not measurements.
+- **The specific numbers are self-reported.** One vendor's own count says about
+  60% of dialogue prompts work on the first take (#602); one vendor-run test gives
+  24 of 30 shots held with reference plus identity block against 9 of 30
+  prompt-only (#629); one platform's counts of its own users' prompts are
+  best-case residency samples (#540, #543–#548); one audit's refusal percentages
+  rest on seven unnamed services and an unpublished prompt set — the steal-able
+  part is its test harness, not its percentages (#557). The one peer-reviewed
+  source (OVERT, NeurIPS 2025) is text-to-image only; everything it suggests for
+  video is inference (#586).
+- **Reference ceilings do not line up and are left unsettled.** Seedance 2.5 is
+  cited at up to 30 images (#519), up to 50 files with 8 subjects as the real
+  stability limit (#521), and a 50-reference ceiling (#568) — against 9 reference
+  images for Seedance 2.0 (#552). The working rule used above is the conservative
+  one: 2–3 characters per shot hold best (#552, #566).
+- **A few entries are not distills at all.** One is a documented retrieval failure
+  — the tutorial's body could not be retrieved by any route (#529); one profile
+  is a complete retrieval failure with nothing known about the account (#653);
+  one is paywalled past its introduction (#594); one profile's two successful
+  fetches disagree on its follower count and the disagreement is left unresolved
+  (#621). They are recorded as documented, not studied.
+- **Version-dependence is everywhere.** Text-to-speech controls differ by model
+  version — bracketed audio tags are one version's behaviour, break tags
+  another's, and #612 resolves an earlier corpus conflict on exactly that basis
+  (#503, #577, #598, #612). Kling 2.6's dialogue rules may or may not still apply
+  on 3.0; the 3.0 guide does not say (#574). Per-model filter verdicts are
+  explicitly subject to change without notice (#562).
+
 ---
 
-_Synthesis v5 — 2026-12-04, from SOURCES #323–#394 (redo waves 1–12) on top of v4
-(#279–#322), v3 (#199–#278), v2 (#146–#198) and the banked corpus #1–#151. Redo
-progress: 72 of 169 X posts studied, 1 unreachable and documented — 73 of 169
-accounted for, 96 X posts still to go (plus the 146 other links in the redo queue)._
+_Synthesis v5 — 2026-12-05, covering SOURCES #1–#654: the banked corpus #1–#151,
+v2 (#146–#198), v3 (#199–#278), v4 (#279–#322), the completed redo of all 169 X
+posts (#323–#499; 161 studied in full, 8 deleted before capture and documented
+with the evidence), and the 146 read-and-distill links (#500–#654; a few are
+documented retrieval failures or partial captures — #529, #550, #594, #653 —
+rather than distills). Sections 1–34 distill the intake through #322; §35–45 the
+redo's first half; §46–55 the redo's second half; §56–67 the distill half. The
+redo queue is complete; this file keeps updating as new studies land._
