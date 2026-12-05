@@ -27,10 +27,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Identity is copied from the APPROVED reference still (refs/cle_ref_clean_16x9.png),
+ * not from memory and not from a design note: short curly black hair, thick black
+ * mustache, white button-up shirt with an open collar, green trousers, gold rings.
+ * The "completely bald" text that sat here for weeks described a different character. */
 static const char *IDENT =
-    "A middle-aged Black American man, completely bald with a smooth shaved scalp and no hair "
-    "on top, thick black mustache, round head, heavy build, white short-sleeve t-shirt, green "
-    "trousers, brown shoes.";
+    "A heavy-set Black man with short black curly hair in a rounded cap and a clear hairline, "
+    "a thick black horseshoe mustache, thick black eyebrows, large white eyes with small "
+    "pupils, a wide rounded nose, warm brown skin, a white short-sleeve button-up shirt with a "
+    "collar and a placket of small buttons, dark green trousers and a gold ring on his left hand.";
 
 static const char *MOUTH =
     "Clear open mouth shapes on every syllable, visible jaw drop, teeth showing on the syllable, "
@@ -41,8 +46,8 @@ static const char *MOTION =
     "next, the camera drifting slowly to the left over the whole shot.";
 
 static const char *LOOK =
-    "Flat 2D hand-drawn TV anime, clean ink outlines, flat colour fills, one hard shadow tone, "
-    "painted background, warm gold light.";
+    "Flat 2D hand-drawn cartoon in the style of an adult animated sitcom, thick black outlines, "
+    "flat colour fills, one hard shadow tone, no gradients on the skin, warm golden-hour palette.";
 
 static const char *FOOT =
     "No text, no logos, no watermarks, no extra limbs, no morphing.";
@@ -144,8 +149,8 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         "Between phrases his face is alive: brows lift, a slow blink, a half smile, then back "
         "into the next word. Eyes close on the held note, jaw tightens on the last word. "
         "%s "
-        "%s The same bald man with the thick black mustache throughout; his head, face and "
-        "white shirt do not change. %s "
+        "%s The same man with short curly black hair and a thick black mustache throughout; "
+        "his head, face, white button shirt and green trousers do not change. %s "
         "Exactly %d seconds, 16:9 landscape. %s\n",
         seconds, line, MOUTH, line, cam, LOOK, repeat, seconds, FOOT);
 }
