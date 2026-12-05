@@ -71,19 +71,45 @@ def tags_from_caption(text):
         return []
     return ["#" + t for t in re.findall(r"#(\w+)", text)]
 
+def _parse_duration_s(v):
+    """'9s' / '1m 0s' / '20m 9s' / numeric seconds -> float seconds."""
+    if isinstance(v, (int, float)):
+        return float(v)
+    if not isinstance(v, str):
+        return None
+    total_s, found = 0.0, False
+    for num, unit in re.findall(r"([\d.]+)\s*([hms])", v):
+        total_s += float(num) * {"h": 3600, "m": 60, "s": 1}[unit]
+        found = True
+    return total_s if found else None
+
 def ig_row(rec, item, post_id, acct):
     payload = cli_json([os.path.join(BIN, "instagram-cli"),
                         "individual-post-insights",
                         "--account-id", acct, "--id", post_id])
     m = payload.get("metrics") or {}
-    def total(key):
-        v = m.get(key)
-        return v.get("total") if isinstance(v, dict) else v
-    views = total("ig_clips_play_count")
-    likes = total("ig_total_likes_count")
-    comments = total("ig_total_comments_count")
-    shares = total("ig_total_shares_count")
-    avg_watch_ms = m.get("ig_reels_avg_watch_time")
+    avg_watch_ms = None
+    if isinstance(m, list):
+        # Current connector format (2026-12-04): metrics is a list of
+        # {"id", "value"} entries; avg watch time is a duration string.
+        by_id = {e.get("id"): e.get("value") for e in m
+                 if isinstance(e, dict)}
+        views = by_id.get("views")
+        likes = by_id.get("likes")
+        comments = by_id.get("comments")
+        shares = by_id.get("shares")
+        avg_s = _parse_duration_s(by_id.get("avg_watch_time"))
+        if avg_s:
+            avg_watch_ms = avg_s * 1000.0
+    else:
+        def total(key):
+            v = m.get(key)
+            return v.get("total") if isinstance(v, dict) else v
+        views = total("ig_clips_play_count")
+        likes = total("ig_total_likes_count")
+        comments = total("ig_total_comments_count")
+        shares = total("ig_total_shares_count")
+        avg_watch_ms = m.get("ig_reels_avg_watch_time")
     dur = (item or {}).get("duration_s")
     completion = None
     if isinstance(avg_watch_ms, (int, float)) and avg_watch_ms > 0 and dur:
