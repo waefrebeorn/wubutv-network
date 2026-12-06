@@ -31,11 +31,14 @@
  * not from memory and not from a design note: short curly black hair, thick black
  * mustache, white button-up shirt with an open collar, green trousers, gold rings.
  * The "completely bald" text that sat here for weeks described a different character. */
+/* Identity in the tag grammar proven across 34,709 rendered prompts (MOSS-Image Character
+ * Catalog): comma-separated attribute tags say more, more reliably, than prose. "brown skin"
+ * and "button" do not exist in that vocabulary; "dark-skinned male", "white shirt" and
+ * "collared shirt" do. See MODEL_SPEC_CLEVELAND.md for the visual source of every tag. */
 static const char *IDENT =
-    "A heavy-set Black man with short black curly hair in a rounded cap and a clear hairline, "
-    "a thick black horseshoe mustache, thick black eyebrows, large white eyes with small "
-    "pupils, a wide rounded nose, warm brown skin, a white short-sleeve button-up shirt with a "
-    "collar and a placket of small buttons, dark green trousers and a gold ring on his left hand.";
+    "A male human character. Appearance: dark-skinned male, "
+    "mature male, fat man, black hair, short hair, curly hair, mustache, thick eyebrows, "
+    "black eyes, white shirt, collared shirt, green pants.";
 
 static const char *MOUTH =
     "Clear open mouth shapes on every syllable, visible jaw drop, teeth showing on the syllable, "
@@ -45,9 +48,12 @@ static const char *MOTION =
     "His head and shoulders move with the line, he leans in on the big word and rocks back on the "
     "next, the camera drifting slowly to the left over the whole shot.";
 
+/* Style block verbatim from the catalog's verified "Family Guy Style" asset, tightened. */
 static const char *LOOK =
-    "Flat 2D hand-drawn cartoon in the style of an adult animated sitcom, thick black outlines, "
-    "flat colour fills, one hard shadow tone, no gradients on the skin, warm golden-hour palette.";
+    "A Family Guy-style two-dimensional television cartoon, rounded adult facial construction, "
+    "large simple white eyes, compact facial details, steady thick black contours, clean flat "
+    "colors and very limited cel shadows, simplified contours and clearly bounded shapes "
+    "filled with uniform color, no blended modeling.";
 
 static const char *FOOT =
     "No hat, no cap, no headwear, no sunglasses, no text, no logos, no watermarks, no extra "
