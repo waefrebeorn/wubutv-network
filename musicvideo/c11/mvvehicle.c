@@ -50,7 +50,8 @@ static const char *LOOK =
     "flat colour fills, one hard shadow tone, no gradients on the skin, warm golden-hour palette.";
 
 static const char *FOOT =
-    "No text, no logos, no watermarks, no extra limbs, no morphing.";
+    "No hat, no cap, no headwear, no sunglasses, no text, no logos, no watermarks, no extra "
+    "limbs, no morphing. His hair is visible at all times.";
 
 static int word_count(const char *s) {
     int n = 0, in = 0;
