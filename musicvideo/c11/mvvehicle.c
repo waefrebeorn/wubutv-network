@@ -42,11 +42,9 @@ static const char *IDENT =
 
 static const char *MOUTH =
     "Clear open mouth shapes on every syllable, visible jaw drop, teeth showing on the syllable, "
+    "mouth stays wide open singing for the whole shot and never closes, "
     "lips forming distinct shapes, chest rising with the breath, no still mouth.";
 
-static const char *MOTION =
-    "His head and shoulders move with the line, he leans in on the big word and rocks back on the "
-    "next, the camera drifting slowly to the left over the whole shot.";
 
 /* Style block verbatim from the catalog's verified "Family Guy Style" asset, tightened. */
 static const char *LOOK =
@@ -56,7 +54,7 @@ static const char *LOOK =
     "filled with uniform color, no blended modeling.";
 
 static const char *FOOT =
-    "No hat, no cap, no headwear, no sunglasses, no text, no logos, no watermarks, no extra "
+    "No hat, no cap, no headwear, no beard, no sunglasses, no text, no logos, no watermarks, no extra "
     "limbs, no morphing. His hair is visible at all times.";
 
 static int word_count(const char *s) {
@@ -104,8 +102,9 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
                  "He sings the line once, takes a small breath, and sings it again, so the "
                  "mouth keeps working for the whole shot. ");
 
-    if (!strcmp(mode, "t2v") || !strcmp(mode, "plate")) fprintf(out, "%s ", IDENT);
-    if (!strcmp(mode, "t2v") && setting && *setting) fprintf(out, "%s ", setting);
+    /* Style leads (measured: with the style block late in the prompt, the street take came
+     * back photoreal; style-first returned flat 2D on the interiors). */
+    /* LOOK is printed once inside the payload below (style first). */
 
     if (!strcmp(mode, "plate")) {
         /* A plate-building vehicle: an on-model character with the mouth CLOSED, in
@@ -121,11 +120,12 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         return;
     }
 
-    /* Camera variety per take, and the documented MiniMax control syntax: for i2v the model
-     * accepts bracketed commands — [Truck left] [Pan right] [Push in] [Pull out] [Pedestal up]
-     * [Pedestal down] [Tilt up] [Tilt down] [Zoom in] [Zoom out] [Shake] [Tracking shot]
-     * [Static shot] — combinable inside one [] (max 3) and sequential ("...[Push in], then...").
-     * Free prose also works; the command form is documented as more accurate. */
+    /* Payload in the fixed order of references/singing-takes.md.
+     * The dialogue tag is the sync mechanism: without <d>...</d> the model has nothing to
+     * say and a prose "he sings" returns a closed mouth however detailed the rest is
+     * (templates/vehicle-timed.txt, "top failure here"). Style leads, framing is exclusion,
+     * the lyric is quoted twice (timed window + tag), three performance layers, mic in hand,
+     * lips close on the last word, camera command, timed event after the vocal. */
     static const struct { const char *tag, *prose; } CAM[] = {
         {"[Push in]", "The camera pushes in slowly from the waist to the face over the shot."},
         {"[Truck right]", "The camera trucks sideways, his body turning to follow, background sliding past."},
@@ -139,27 +139,41 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
     const char *cam_tag = CAM[h % (sizeof CAM / sizeof CAM[0])].tag;
     const char *cam = CAM[h % (sizeof CAM / sizeof CAM[0])].prose;
 
-    fprintf(out, "%s ", cam_tag);   /* documented command form: most accurate placement */
+    /* identity binds from the plate in i2v; the tag block belongs to text-only fires only */
+    fprintf(out, "%s ", LOOK);                                   /* 1. style first */
+    if (!strcmp(mode, "t2v")) fprintf(out, "%s ", IDENT);       /* identity (t2v only) */
+    if (!strcmp(mode, "t2v") && setting && *setting) {
+        if (strstr(setting, "street") || strstr(setting, "golden hour"))
+            fprintf(stderr, "WARN %s: street settings go photoreal in t2v (measured) — use i2v for streets\n", name);
+        fprintf(out, "%s ", setting);
+    }
     fprintf(out,
-        /* waist-up, hands in frame: the old "head and chest only, no legs, no shoes" kept the
-         * face large and the body frozen, which is what produced forty ventriloquist dummies */
-        "Waist-up framing, his hands visible in the shot. He is already mid-performance on the "
-        "first frame, mouth open on the first word. For the whole %d seconds he sings the words "
-        "'%s' into a stage microphone gripped in his right hand, fingers wrapped around the "
-        "barrel, head tipped slightly back. %s "
-        /* layer 1 — mouth */
-        "Mouth shapes every syllable of '%s', jaw dropping, teeth showing, no still mouth. "
-        /* layer 2 — body on the beat */
-        "Body on the beat: shoulders sway with the line, weight shifts from foot to foot, his "
-        "free hand opens and closes on the accent, chest rises on each breath, knees flex. "
-        /* layer 3 — face alive between the lines */
-        "Between phrases his face is alive: brows lift, a slow blink, a half smile, then back "
-        "into the next word. Eyes close on the held note, jaw tightens on the last word. "
+        /* 2. framing by exclusion: legs out, hands IN (never the old head-and-chest clause) */
+        "Waist-up framing, his hands visible in the shot, legs out of frame, face large, "
+        "mouth unobstructed, facing camera. "
+        /* 3. performance window, lyric quoted once */
+        "From 0.0 to 4.2 seconds he sings clearly and articulately, mouth opening and closing "
+        "on the words '%s'. "
+        /* 4. the dialogue tag — the sync mechanism */
+        "Cleveland (S1), a warm mid-range male voice, waist-up, weight on his left leg, grips a "
+        "stage microphone in his right hand at chest height, clear of his lips, and sings: "
+        "<d>[English] %s.</d> "
+        /* 5. articulation */
         "%s "
-        "%s The same man with short curly black hair and a thick black mustache throughout; "
-        "his head, face, white button shirt and green trousers do not change. %s "
+        /* 6. three layers: body on the beat, face alive between phrases, two tells */
+        "Body on the beat: shoulders sway with the line, weight shifts foot to foot, his free "
+        "hand opens and closes on the accent, chest rises, knees flex. Between phrases his "
+        "face is alive: brows lift, a slow blink, a half smile, then back into the next word. "
+        "Eyes close on the held note, jaw tightens on the last word. "
+        /* 7. mouth state ends on the last word */
+        "His lips close the moment the line ends. "
+        /* 8. camera command + prose, then the timed event after the vocal */
+        "%s %s At 00:03.800, after his last word, the gold light catches the edge of the "
+        "microphone and he holds the pose. "
+        "One continuous shot, no camera cuts. "
+        /* 9. duration + aspect, then the footer */
         "Exactly %d seconds, 16:9 landscape. %s\n",
-        seconds, line, MOUTH, line, cam, LOOK, repeat, seconds, FOOT);
+        line, line, MOUTH, cam_tag, cam, seconds, FOOT);
 }
 
 /* JSON string escaper for --emit-json */
