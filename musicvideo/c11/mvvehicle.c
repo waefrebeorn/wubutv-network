@@ -27,10 +27,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Identity is copied from the APPROVED reference still (refs/cle_ref_clean_16x9.png),
- * not from memory and not from a design note: short curly black hair, thick black
- * mustache, white button-up shirt with an open collar, green trousers, gold rings.
- * The "completely bald" text that sat here for weeks described a different character. */
+/* Identity is copied from REAL show frames (clev_bestof.mkv 158-163s, SAM2-matted panels in
+ * refs_real/), not from a generated still: short curly black hair, thick black mustache,
+ * pale yellow crew-neck t-shirt, dark blue pants. The generated "approved still" this code
+ * previously cited showed a white button-up — an approximation, now superseded. */
 /* Identity in the tag grammar proven across 34,709 rendered prompts (MOSS-Image Character
  * Catalog): comma-separated attribute tags say more, more reliably, than prose. "brown skin"
  * and "button" do not exist in that vocabulary; "dark-skinned male", "white shirt" and
@@ -38,7 +38,7 @@
 static const char *IDENT =
     "A male human character. Appearance: dark-skinned male, "
     "mature male, fat man, black hair, short hair, curly hair, mustache, thick eyebrows, "
-    "black eyes, white shirt, collared shirt, green pants.";
+    "black eyes, yellow shirt, t-shirt, blue pants.";
 
 static const char *MOUTH =
     "Clear open mouth shapes on every syllable, visible jaw drop, teeth showing on the syllable, "
@@ -84,7 +84,7 @@ static void sanitize(const char *in, char *out, size_t cap) {
 
 /* One vehicle. mode "i2v" omits all appearance description; "t2v" carries the block. */
 static void emit(const char *name, const char *line_in, const char *mode, const char *setting,
-                 int seconds, FILE *out) {
+                 int seconds, FILE *out, const char *event) {
     char line[512];
     sanitize(line_in, line, sizeof line);
     int words = word_count(line);
@@ -180,12 +180,11 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         /* 7. mouth state ends on the last word */
         "His lips close the moment the line ends. "
         /* 8. camera command + prose, then the timed event after the vocal */
-        "%s %s At 00:03.800, after his last word, the gold light catches the edge of the "
-        "microphone and he holds the pose. "
+        "%s %s At 00:03.800, after his last word, %s and he holds the pose. "
         "One continuous shot, no camera cuts. "
         /* 9. duration + aspect, then the footer */
         "Exactly %d seconds, 16:9 landscape. %s\n",
-        frame_line, line, line, MOUTH, cam_tag, cam, seconds, FOOT);
+        frame_line, line, line, MOUTH, cam_tag, cam, event ? event : "he settles, breathing easy", seconds, FOOT);
 }
 
 /* JSON string escaper for --emit-json */
@@ -208,7 +207,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--line") && i + 1 < argc) line = argv[++i];
         else if (!strcmp(argv[i], "--seconds") && i + 1 < argc) seconds = atoi(argv[++i]);
     }
-    if (line) { emit("adhoc", line, mode, "", seconds, stdout); return 0; }
+    if (line) { emit("adhoc", line, mode, "", seconds, stdout, NULL); return 0; }
     if (!jobs) {
         fprintf(stderr, "usage: mvvehicle --jobs jobs.json [--mode i2v|t2v]\n"
                         "       mvvehicle --line \"...\" [--mode i2v|t2v] [--seconds 5]\n");
@@ -236,12 +235,13 @@ int main(int argc, char **argv) {
         const char *l = json_str(json_get(j, "line"));
         const char *st = json_str(json_get(j, "setting"));
         const char *rf = json_str(json_get(j, "ref"));
-        if (!as_json) { emit(name, l, mode, st, seconds, stdout); continue; }
+        const char *ev = json_str(json_get(j, "event"));
+        if (!as_json) { emit(name, l, mode, st, seconds, stdout, ev); continue; }
         char line[512];
         sanitize(l, line, sizeof line);
         FILE *tf = tmpfile();
         if (!tf) return 2;
-        emit(name, line, mode, st, seconds, tf);
+        emit(name, line, mode, st, seconds, tf, ev);
         fseek(tf, 0, SEEK_END);
         long tsz = ftell(tf);
         fseek(tf, 0, SEEK_SET);
