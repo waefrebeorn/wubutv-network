@@ -138,6 +138,16 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
     for (const char *p = name; *p; p++) h = h * 131u + (unsigned char)*p;
     const char *cam_tag = CAM[h % (sizeof CAM / sizeof CAM[0])].tag;
     const char *cam = CAM[h % (sizeof CAM / sizeof CAM[0])].prose;
+    static const char *FRAME[] = {
+        "Medium close-up, three-quarter view, face large in frame and mouth unobstructed, his hands visible at the bottom of the frame.",
+        "Medium shot from his left in profile, mouth visible in profile, hands visible, face large.",
+        "Low-angle medium shot looking up at him, face large, mouth unobstructed, hands visible.",
+        "Tight close-up on his face and the microphone, mouth unobstructed, eyes half-lidded.",
+        "Over-the-shoulder medium shot framed past a doorframe, his face in three-quarter, mouth visible.",
+        "Waist-up three-quarter view, face large, mouth unobstructed, hands visible.",
+    };
+    const char *frame_line = FRAME[h % (sizeof FRAME / sizeof FRAME[0])];
+
 
     /* identity binds from the plate in i2v; the tag block belongs to text-only fires only */
     fprintf(out, "%s ", LOOK);                                   /* 1. style first */
@@ -148,9 +158,11 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         fprintf(out, "%s ", setting);
     }
     fprintf(out,
-        /* 2. framing by exclusion: legs out, hands IN (never the old head-and-chest clause) */
-        "Waist-up framing, his hands visible in the shot, legs out of frame, face large, "
-        "mouth unobstructed, facing camera. "
+        /* 2. framing by exclusion + cinematography brief: vary angle/size per take,
+         * three-quarter default, never a lens-stare default; mouth stays unobstructed
+         * in the performance window or the sync cannot read. */
+        "%s "
+        /* hands IN is still the law (the old head-and-chest clause froze the body) */
         /* 3. performance window, lyric quoted once */
         "From 0.0 to 4.2 seconds he sings clearly and articulately, mouth opening and closing "
         "on the words '%s'. "
@@ -173,7 +185,7 @@ static void emit(const char *name, const char *line_in, const char *mode, const 
         "One continuous shot, no camera cuts. "
         /* 9. duration + aspect, then the footer */
         "Exactly %d seconds, 16:9 landscape. %s\n",
-        line, line, MOUTH, cam_tag, cam, seconds, FOOT);
+        frame_line, line, line, MOUTH, cam_tag, cam, seconds, FOOT);
 }
 
 /* JSON string escaper for --emit-json */
