@@ -139,3 +139,13 @@ govern all future writing for this show. Production facts above
 - **Law (sentence 1):** A million petals buys back the garden; every petal costs something she is wearing — one named seller, one stated trade per episode.
 - **Score (visible, in frame):** Shown twice: the tally board AND her dress, losing one visible thing per episode.
 - **Ending law:** The garden was always hers; she stops paying and plants her last petal in the road.
+
+## BRAINROT REGISTER (2026-12-11 — supersedes the story shape above)
+
+Per the user's ruling: the audience rejected these stories as
+written — they want Roblox stories and brainrot, easy to digest,
+with the nuance hidden. This show's audience-register version is
+in WUBUMV/WUBU3D_BRAINROT_SLATE.md, which now governs all future
+writing for this show. The law/price/score machinery in the
+REBUFFED block above stays — buried, never stated, per the
+slate's register rules.

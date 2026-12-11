@@ -166,3 +166,13 @@ govern all future writing for this show. Production facts above
 - **Law (sentence 1):** The seat applauds once a year; whoever it applauds for stays, everyone else is struck from the roster (read from the house card, U1).
 - **Score (visible, in frame):** The corridor of struck acts' costumes, one fuller every episode.
 - **Ending law:** The seat applauds for the usher — the one who never performed. He sits down in the seat. Hold it.
+
+## BRAINROT REGISTER (2026-12-11 — supersedes the story shape above)
+
+Per the user's ruling: the audience rejected these stories as
+written — they want Roblox stories and brainrot, easy to digest,
+with the nuance hidden. This show's audience-register version is
+in WUBUMV/WUBU3D_BRAINROT_SLATE.md, which now governs all future
+writing for this show. The law/price/score machinery in the
+REBUFFED block above stays — buried, never stated, per the
+slate's register rules.

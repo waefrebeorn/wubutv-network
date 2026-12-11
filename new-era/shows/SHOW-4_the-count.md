@@ -161,3 +161,13 @@ govern all future writing for this show. Production facts above
 - **Law (sentence 1):** From E2: when the count reaches the true number of things, the counted things stop. The pilot's disagreement (board vs ledger, one apart) stands as delivered.
 - **Score (visible, in frame):** From E2: the total printed on the Counter's forehead, in every close-up. The skipped number is the serial's small number.
 - **Ending law:** He counts the spoons true — every spoon stops mid-air — and quietly starts counting backwards.
+
+## BRAINROT REGISTER (2026-12-11 — supersedes the story shape above)
+
+Per the user's ruling: the audience rejected these stories as
+written — they want Roblox stories and brainrot, easy to digest,
+with the nuance hidden. This show's audience-register version is
+in WUBUMV/WUBU3D_BRAINROT_SLATE.md, which now governs all future
+writing for this show. The law/price/score machinery in the
+REBUFFED block above stays — buried, never stated, per the
+slate's register rules.

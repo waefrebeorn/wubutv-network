@@ -156,3 +156,13 @@ govern all future writing for this show. Production facts above
 - **Law (sentence 1):** If your name is read aloud, you work the shift; nobody leaves until every name is read, and the book adds names faster.
 - **Score (visible, in frame):** The page: red strikes for names read, wet ink for names added — both countable in any shot.
 - **Ending law:** The first name is the keeper's own, in his own hand; he picks up the pen — cut.
+
+## BRAINROT REGISTER (2026-12-11 — supersedes the story shape above)
+
+Per the user's ruling: the audience rejected these stories as
+written — they want Roblox stories and brainrot, easy to digest,
+with the nuance hidden. This show's audience-register version is
+in WUBUMV/WUBU3D_BRAINROT_SLATE.md, which now governs all future
+writing for this show. The law/price/score machinery in the
+REBUFFED block above stays — buried, never stated, per the
+slate's register rules.

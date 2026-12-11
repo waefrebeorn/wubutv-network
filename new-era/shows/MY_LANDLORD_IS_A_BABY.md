@@ -131,3 +131,13 @@ govern all future writing for this show. Production facts above
 - **Law (sentence 1):** Rent is due when the baby is hungry, and the baby is always hungry by Thursday; the rent book's twelve pages are the season, page twelve is eviction.
 - **Score (visible, in frame):** The baby's size AND the rent book's stamps — torn pages are refusals.
 - **Ending law:** Page twelve: he stamps it with his own handprint and sleeps in Elias's arms — he was collecting a father.
+
+## BRAINROT REGISTER (2026-12-11 — supersedes the story shape above)
+
+Per the user's ruling: the audience rejected these stories as
+written — they want Roblox stories and brainrot, easy to digest,
+with the nuance hidden. This show's audience-register version is
+in WUBUMV/WUBU3D_BRAINROT_SLATE.md, which now governs all future
+writing for this show. The law/price/score machinery in the
+REBUFFED block above stays — buried, never stated, per the
+slate's register rules.

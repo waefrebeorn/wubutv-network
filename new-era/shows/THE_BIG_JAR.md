@@ -131,3 +131,13 @@ govern all future writing for this show. Production facts above
 - **Law (sentence 1):** First to the line keeps his house; the other one's house goes in the jar (BRAN paints it, beat 1).
 - **Score (visible, in frame):** The fill level AND the street's seating (one chair crosses per episode).
 - **Ending law:** No winner named; both carry the jar together, one at each end.
+
+## BRAINROT REGISTER (2026-12-11 — supersedes the story shape above)
+
+Per the user's ruling: the audience rejected these stories as
+written — they want Roblox stories and brainrot, easy to digest,
+with the nuance hidden. This show's audience-register version is
+in WUBUMV/WUBU3D_BRAINROT_SLATE.md, which now governs all future
+writing for this show. The law/price/score machinery in the
+REBUFFED block above stays — buried, never stated, per the
+slate's register rules.

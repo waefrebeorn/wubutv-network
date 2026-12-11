@@ -152,3 +152,13 @@ govern all future writing for this show. Production facts above
 - **Law (sentence 1):** What you are holding survives; what you are not holding is gone — and so is anyone nobody is holding.
 - **Score (visible, in frame):** The chalk carry list on the wall — every mark a held thing that made it; one short means one didn't.
 - **Ending law:** The final unit replays the first; one extra name is chalked: the holder, holding herself.
+
+## BRAINROT REGISTER (2026-12-11 — supersedes the story shape above)
+
+Per the user's ruling: the audience rejected these stories as
+written — they want Roblox stories and brainrot, easy to digest,
+with the nuance hidden. This show's audience-register version is
+in WUBUMV/WUBU3D_BRAINROT_SLATE.md, which now governs all future
+writing for this show. The law/price/score machinery in the
+REBUFFED block above stays — buried, never stated, per the
+slate's register rules.
