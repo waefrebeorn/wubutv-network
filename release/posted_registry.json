@@ -7498,6 +7498,20 @@
    "do_not_touch": true,
    "live_copies": 2,
    "note": "Unledgered second live copy of MORPH-LAST-SEAT-E2 found by release-platform-truth-auditor 2026-12-05 17:01 EST in the profile-media newest-posts scan and confirmed LIVE by direct Threads lookup (post 18013037651808608, created 2026-12-05 16:06:46 EST, private visibility, identical caption to the ledgered copy 17950066548364504 created 8 seconds earlier). No ledger row and no registry record existed for this copy. Item must NOT be re-posted. Removal of one copy is the user's in-app action only."
+  },
+  {
+   "item": "MORPH-ON-AIR-E1",
+   "platform": "threads",
+   "posted": true,
+   "source": "release-lane",
+   "post_ids": [
+    "18096963065688040"
+   ],
+   "ledger_rows": 1,
+   "posted_utc": "2026-12-11T10:10:48Z",
+   "kind": "show-episode",
+   "tier": "current",
+   "caption": "ON AIR — \"The Signed Folder\" · E1 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~\n#WuBuTV #aishow #aimusicvideo"
   }
  ]
 }

@@ -213,3 +213,4 @@
 | ST-024 | The Hall That Kept Walking / The Name The Stamp Hired | 2026-12-05 04:52 EST | 18651159031061822 | STATION — ep024 (ST-024) · WuBuTV canon · ~ WuBu ~ #WuBuTV #stationcanon | posted |
 | MORPH-LAST-SEAT-E1 | THE LAST SEAT E1 — Night One: The Woman with the White Stub | 2026-12-05 06:00 EST | 18120825098027576 | THE LAST SEAT — "Night One: The Woman with the White Stub" · E1 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
 | MORPH-LAST-SEAT-E2 | THE LAST SEAT E2 — Night Two: The Landlord's Test | 2026-12-05 16:06 EST | 17950066548364504 | THE LAST SEAT — "Night Two: The Landlord's Test" · E2 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
+| MORPH-ON-AIR-E1 | ON AIR E1 — The Signed Folder | 2026-12-11 05:10 EST | 18096963065688040 | ON AIR — "The Signed Folder" · E1 · [ARC-1 · THE ONE VIEWER · DEVELOP] · ~ WuBu ~ #WuBuTV #aishow #aimusicvideo | posted |
