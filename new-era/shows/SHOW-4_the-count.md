@@ -150,3 +150,14 @@ the count jumps and the audience hunts the missing digit frame by frame.
   absurdist counting comedy with a dread spine; the engine is no longer
   promise-failure but accumulation — the joke is that the numbers refuse to
   behave, and the dread is that one day they will.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** From E2: when the count reaches the true number of things, the counted things stop. The pilot's disagreement (board vs ledger, one apart) stands as delivered.
+- **Score (visible, in frame):** From E2: the total printed on the Counter's forehead, in every close-up. The skipped number is the serial's small number.
+- **Ending law:** He counts the spoons true — every spoon stops mid-air — and quietly starts counting backwards.

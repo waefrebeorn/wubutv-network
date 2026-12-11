@@ -120,3 +120,14 @@ by this bible. When the parent writes the E1 script:
 (d) **Reaction beats.** Every beat closes on a face changing state
     at poster size (synthesis Rule 10); the payment beats land on
     MARO's face, not only on the jar.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** First to the line keeps his house; the other one's house goes in the jar (BRAN paints it, beat 1).
+- **Score (visible, in frame):** The fill level AND the street's seating (one chair crosses per episode).
+- **Ending law:** No winner named; both carry the jar together, one at each end.

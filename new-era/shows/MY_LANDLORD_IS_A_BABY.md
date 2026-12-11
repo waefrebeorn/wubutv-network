@@ -120,3 +120,14 @@ payment does it.
   TITLE = the question the episode answers; CAPTION = the
   episode SENTENCE (for this show, also the narration's first
   line).
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** Rent is due when the baby is hungry, and the baby is always hungry by Thursday; the rent book's twelve pages are the season, page twelve is eviction.
+- **Score (visible, in frame):** The baby's size AND the rent book's stamps — torn pages are refusals.
+- **Ending law:** Page twelve: he stamps it with his own handprint and sleeps in Elias's arms — he was collecting a father.

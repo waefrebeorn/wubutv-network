@@ -6,6 +6,15 @@ One act across the episode: the dance. One conversation: USHER ↔ DANCER,
 with the seat addressed directly in U1 and U6 (doctrine §3 M4 — a look at
 the seat is a speech act that must want something).
 
+LAW (rebuilt 2026-12-11 per the rebuff): the seat applauds once a year.
+Whoever it applauds for stays. Everyone else is struck from the roster.
+The Usher reads it from the house card in U1 — it is the first thing the
+audience hears, and it prices every act on this stage.
+SCORE (visible): the corridor behind the stage, where the struck acts'
+costumes hang — one more costume every episode. The dance below is
+played against that corridor's slow filling.
+(Story framing rebuilt 2026-12-11 — WUBUMV/WUBU3D_REBUFFED_STORIES.md §5.)
+
 ## Show bible lines (locked for this pilot)
 
 - PALETTE: INK darkness; BONE warm stage light; VERMILION = the Dancer;
@@ -40,8 +49,9 @@ mid-leap toward the one viewer.*
   two paper tickets for a house of one seat. She lands close, huge in
   frame, and dances the first phrase of a step straight at the seat.
 - 3–7s: the phrase builds — she dances FOR the seat, eyes on it.
-- 7–9s LINE — USHER (voice beside the seat, hands in frame) → the seat
-  (warning): "You kept her step. She dances it tonight." (8 words)
+- 7–9s LINE — USHER (voice beside the seat, hands in frame, reading the
+  house card) → DANCER (the law): "The seat applauds once a year. Once."
+  (8 words)
 - 9–10s CLIFF: she stops mid-phrase and looks straight down the lens at
   the seat. Gaze taken.
 - EVENT: a leap lands for an audience of one. MOTIF: aerial leap toward

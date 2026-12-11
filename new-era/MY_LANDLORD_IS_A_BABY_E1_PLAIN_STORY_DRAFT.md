@@ -63,3 +63,15 @@ growth; refuse → shrink and a taking; shut door → the black slip). Proof
 is a positive picture: growth and shrinkage happen on camera, the
 impostor is exposed by a visible wrong detail, never a deduction. The
 premise is re-spent in all six units.
+
+## SERIES LAW (2026-12-11 rebuff — WUBUMV/WUBU3D_REBUFFED_STORIES.md §10)
+
+E1 stands as written (the baby's size is the ledger; the room's
+objects are the balance). Series law: the rent book is the score —
+a picture book the baby STAMPS to accept a payment or TEARS OUT to
+refuse it (the promise-as-payment engine E2 already runs). The book
+has twelve pages; page twelve is the eviction page, and both of them
+can count. Season ending supersedes any earlier finale plan: on
+page twelve the baby stamps the page with his own handprint and
+crawls into Elias's arms and sleeps — the landlord was never
+collecting rent; he was collecting a father.

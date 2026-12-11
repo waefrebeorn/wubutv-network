@@ -144,3 +144,14 @@ complete.
   station is no longer the subject — the machine inside it is; the sitcom
   register gives way to workplace uncanny; episodes no longer need a joke —
   they need a wrongness that survives the cut.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** The machine sings whatever it hears; if it hears your name in the song, you are crew forever. Price (UNC): 'It sang my name in '09.'
+- **Score (visible, in frame):** The printed lyric sheet's margin — names appearing in print, a little more each unit.
+- **Ending law:** Her name completes printing; UNC cuts the take mid-sound; the printed name stays printed.

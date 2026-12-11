@@ -141,3 +141,14 @@ audience hunts it frame by frame.
   depot, and a wall; the engine is no longer promise-failure but
   continuity-under-erasure — the joke is replaced by the question of what
   survives.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** What you are holding survives; what you are not holding is gone — and so is anyone nobody is holding.
+- **Score (visible, in frame):** The chalk carry list on the wall — every mark a held thing that made it; one short means one didn't.
+- **Ending law:** The final unit replays the first; one extra name is chalked: the holder, holding herself.

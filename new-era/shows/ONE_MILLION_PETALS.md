@@ -128,3 +128,14 @@ total across episodes.
 - **Title/caption:** per the template ruling (2026-11-27) —
   TITLE = the question the episode answers; CAPTION = the
   episode SENTENCE.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** A million petals buys back the garden; every petal costs something she is wearing — one named seller, one stated trade per episode.
+- **Score (visible, in frame):** Shown twice: the tally board AND her dress, losing one visible thing per episode.
+- **Ending law:** The garden was always hers; she stops paying and plants her last petal in the road.

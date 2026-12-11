@@ -145,3 +145,14 @@ reading one name each, a chain of strangers keeping the same shift.
   no backstage; the sitcom register gives way to gothic mystery; the engine
   is no longer promise-failure but custody — who keeps whom; episodes no
   longer need a joke or a sale — they need a name the audience cannot forget.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** If your name is read aloud, you work the shift; nobody leaves until every name is read, and the book adds names faster.
+- **Score (visible, in frame):** The page: red strikes for names read, wet ink for names added — both countable in any shot.
+- **Ending law:** The first name is the keeper's own, in his own hand; he picks up the pen — cut.

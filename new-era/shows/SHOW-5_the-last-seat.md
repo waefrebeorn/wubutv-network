@@ -155,3 +155,14 @@ flip as a sing-along, cat vs girl, the audience picks a side.
   promise-failure but audition — every episode performs for a judge who never
   speaks, and the verdict is survival: acts the seat liked persist, acts it
   didn't are culled.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** The seat applauds once a year; whoever it applauds for stays, everyone else is struck from the roster (read from the house card, U1).
+- **Score (visible, in frame):** The corridor of struck acts' costumes, one fuller every episode.
+- **Ending law:** The seat applauds for the usher — the one who never performed. He sits down in the seat. Hold it.

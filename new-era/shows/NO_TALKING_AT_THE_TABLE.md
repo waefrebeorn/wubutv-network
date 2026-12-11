@@ -106,3 +106,14 @@ to be summarised, because nothing is withheld.
 - **Title/caption:** per the template ruling (2026-11-27) — the
   caption is the episode SENTENCE; the title is the question the
   episode answers.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** First to talk loses his chair; last one sitting inherits the house.
+- **Score (visible, in frame):** The chairs — empties stay at the table, set with plates, all season; the mother's place always laid.
+- **Ending law:** He speaks her name, gives the child his chair, stands behind it like a waiter.

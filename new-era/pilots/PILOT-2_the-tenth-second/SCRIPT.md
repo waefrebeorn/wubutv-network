@@ -5,8 +5,18 @@ Source chain: SHOW-2 treatment, Chain T1-1 "The Parcel" (OPEN). Unit 1 line is t
 FIRST-SECOND DOCTRINE §4 SHOW-2 opening line. Chain lines adapted to the ≤9-word
 unit rule (show grammar: exactly one spoken line per unit, at 7–9s).
 
-Stake: the courier's record — 400 culls, zero lost parcels. This parcel is
-addressed to someone who no longer exists in this version of the street.
+LAW (sentence 1, rebuilt 2026-12-11 per the rebuff): what you are holding
+survives the cull. What you are not holding is gone — and so is anyone
+nobody is holding.
+PRICE: the courier's record — 400 culls, zero lost parcels — is a record
+of holding on. This parcel is addressed to someone who no longer exists
+in this version of the street, because at the last cull nobody was
+holding him.
+SCORE (visible, in frame): the chalk tally wall is the CARRY LIST — every
+mark is a held thing that made it through; one mark short means one
+thing didn't. Any still of the wall reads the street's losses.
+(Story framing rebuilt 2026-12-11 — WUBUMV/WUBU3D_REBUFFED_STORIES.md §2.
+Takes on disk map to the prior framing where they differ.)
 Cast: THE COURIER, THE WATCHER. Handoff device: THE CARRY — the parcel is
 visibly in a named hand in the first 1.5s of every unit and changes hands or
 state in-frame at the joints. Characters know the cull rule and work it;
@@ -37,8 +47,8 @@ parcel offered to it.*
 - 1.5–4 STATE: she holds the offer, professional, unbothered; he counts
   the tally marks with the chalk stub, stops one short.
 - 4–7 TURN: the last tally mark is missing — the count does not close.
-- 7–9 LINE — COURIER to WATCHER (command): "Hold this. The street is
-  leaving." (6 words)
+- 7–9 LINE — COURIER to WATCHER (the law, as a command): "Hold this.
+  What nobody holds, the street takes." (8 words)
 - 9–10 CLIFF: her arm still extended, parcel in hand, light shifting —
   the cull arrives mid-offer.
 - Motif: REACH / OFFER. Unspent fact: the tally is one mark short.
@@ -108,7 +118,9 @@ swapping away.*
 - 1.5–4 STATE: she raises the chalk an inch above the parcel. He steps
   back, giving her the moment.
 - 4–7 TURN: the cull light rises EARLY — shadows slide, and at the far
-  end of the street the buildings begin swapping mid-frame.
+  end of the street the buildings begin swapping mid-frame. She crosses
+  to the chalk wall instead, and writes her own name on the carry list —
+  holding herself.
 - 7–9 LINE — COURIER to WATCHER (refusal): "Then the next me signs it.
   Not me." (8 words)
 - 9–10 CLIFF: chalk hovering an inch above the parcel, unsigned, cull

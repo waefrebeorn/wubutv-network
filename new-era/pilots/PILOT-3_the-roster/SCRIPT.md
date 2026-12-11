@@ -3,11 +3,20 @@
 One episode, one name across the whole episode: the KEEPER's own.
 6 units × 10s = 60s · 1440 frames @ 24fps · one conversation chain.
 Arc: ARC-2 "The Roster That Keeps Everyone", Chain 1 (OPEN) extended to
-pilot length. Stake: the Keeper's own name — if the roster kept him, he
-was never free; if it didn't, he came back for nothing.
+pilot length.
+LAW (sentence 1, rebuilt 2026-12-11 per the rebuff): if your name is
+read aloud from the roster, you work the shift. Nobody leaves until
+every name has been read — and the book adds names faster than they
+can be read.
+PRICE: the Keeper's own name is in the book, circled — reading is how
+he got the job, and how he will lose his replacement.
+SCORE (visible, in frame): the page itself — names read are struck
+through in red; names added stand in wet ink. Both columns countable
+in any shot; upstairs, each struck name is a worker who arrived.
 Lore shown, never explained: the circled name, the kept shift, the chair
 that is occupied on the monitor and empty in the room, UNC's refusal to
 erase. The pen is never found. Nothing resolves.
+(Story framing rebuilt 2026-12-11 — WUBUMV/WUBU3D_REBUFFED_STORIES.md §3.)
 
 Transition device (show law): every unit ends with a name spoken aloud;
 the next unit opens with that name ALREADY WRITTEN somewhere new.
@@ -35,8 +44,8 @@ pen lying across the page, no hand in the room. The Keeper's hand
 enters and stops above the circle, not touching. Camera eases back:
 the Keeper leaning over the page, UNC behind him at the frame edge.
 Motion motif: the hovering, stopped hand.
-LINE 7–9s — KEEPER to UNC (accusation, wants the culprit):
-"The ink is wet, UNC. Who held the pen?" (9 words)
+LINE 7–9s — KEEPER to UNC (the law, staring at his own circled name):
+"If it's read aloud, UNC, he works the shift." (9 words)
 CLIFF: UNC, flat, speaks the next name: "VASQUEZ."
 Unspent fact: a name was circled moments ago in an empty room.
 

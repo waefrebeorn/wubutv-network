@@ -129,3 +129,14 @@ long-form escalation.
   a feature — it is the wall.
 - **Title/caption:** per the template ruling (2026-11-27) — TITLE =
   the question the episode answers; CAPTION = the episode SENTENCE.
+
+## REBUFFED LAW / PRICE / SCORE / ENDING (2026-12-11)
+
+Per the user's ruling and the rebuff (WUBUMV/WUBU3D_REBUFFED_STORIES.md):
+the story shape in this bible is superseded by the following, which
+govern all future writing for this show. Production facts above
+(cast cards, tokens, delivered state) stand.
+
+- **Law (sentence 1):** What she took, she must wear; what he takes back costs him something of his to hold (the trade law).
+- **Score (visible, in frame):** Her wearing his things; him missing hers — readable in any frame.
+- **Ending law:** He refuses the final trade; the wedding photo shows them both smiling.

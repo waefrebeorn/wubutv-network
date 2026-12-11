@@ -55,3 +55,15 @@ line is a move and is answered (offer → refusal → counter-offer; bet →
 handshake; demand → refusal → proof). Proof is a positive picture: the
 melting petal and the witnesses' three faces, never a deduction. The
 premise is re-spent in all six units.
+
+## SERIES LAW (2026-12-11 rebuff — WUBUMV/WUBU3D_REBUFFED_STORIES.md §9)
+
+E1 stands as written (board repainted every unit, one named seller,
+stated trades — already the rebuff's shape). Series law: run the
+season on the small daily price, not the million — one seller, one
+stated trade per episode — and show the count twice: the tally board
+AND Lila's dress, which loses one visible thing per episode. Season
+twist (the rule re-read, never broken): the garden was never the
+sellers' to sell; the town has been charging her to buy back her own
+garden. Ending: she stops paying, plants her last petal in the road,
+and the town brings her petals for free.

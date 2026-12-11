@@ -10,6 +10,11 @@ The loser carries the winner's jar home on his head."
 
 1. A giant empty glass jar stands between two houses. A line painted near
    the top says FAIR DAY. Both neighbours are already dropping things in.
+   Widow BRAN paints the rule under the line, in big letters, while they
+   watch: FIRST TO THE LINE KEEPS HIS HOUSE. THE OTHER ONE'S HOUSE GOES
+   IN THE JAR. (Price added 2026-12-11, per the rebuff — the race was
+   never for pride; every tile and button dropped in is a man spending
+   the house he stands to lose.)
 2. The tall neighbour puts in his roof tiles, one by one. His roof gets
    emptier. The short neighbour puts in his coat buttons. His coat falls open.
 3. The short neighbour finds one of the tall neighbour's tiles hidden in his
@@ -20,9 +25,15 @@ The loser carries the winner's jar home on his head."
    dinner, his chair, and his hat. The jar passes the short neighbour's side.
 5. The short neighbour puts in the last thing he has — his door key. The jar
    reaches the FAIR DAY line. The fair bell rings.
-6. The tall neighbour carries the full jar home on his head, past both
-   houses, while the short neighbour walks beside him holding the door key
-   he won back. The jar is home. The race is over and somebody lost.
+6. (Ending rebuilt 2026-12-11, per the rebuff — the first version ended
+   exactly as predicted, which the corpus's ending law forbids.) BRAN
+   looks at the jar on the line, and at the two emptied houses, and
+   paints a second line through both men's names: NO WINNER. She will
+   not name one — both men put in the thing they could not spare. So
+   both neighbours carry the jar home together, one at each end, past
+   both half-houses, the short neighbour still holding his door key —
+   which opens a house that is now mostly in the jar he is carrying.
+   The race is over and the rule was re-read, not broken.
 
 ## Legibility check (synthesis §1, on paper)
 
@@ -36,3 +47,11 @@ The loser carries the winner's jar home on his head."
 Open parent items before script: name the two neighbours; decide what the
 invader texture is in the background (fruit characters moving into the
 emptied houses — shown, never explained); then write the script by hand.
+
+## SERIES LAW (2026-12-11 rebuff — WUBUMV/WUBU3D_REBUFFED_STORIES.md §6)
+
+E1 amended in place above (BRAN's price painted in beat 1; the ending
+rebuilt — no winner named, both men carry the jar together). Series
+score, from E2: the street's seating is the second scoreboard — one
+chair crosses to the other side of the jar per episode, beside the
+fill level. The count is always shown in two places.

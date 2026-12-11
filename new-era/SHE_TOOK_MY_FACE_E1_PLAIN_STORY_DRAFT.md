@@ -44,3 +44,13 @@ smile moves, is worn, misbehaves and cracks; every state reads off faces.
 Every line is a move and is answered (demand → refusal → public exposure).
 Proof is a positive picture: the printed wedding photo, two identical smiles
 beside one flat face. The premise is re-spent in all six units.
+
+## SERIES LAW (2026-12-11 rebuff — WUBUMV/WUBU3D_REBUFFED_STORIES.md §7)
+
+E1 stands as written (the body-ledger was already the engine). From
+E2, the collection runs on the TRADE LAW: what she took, she must
+wear; what he takes back, he must give her something of his to hold.
+Every recovery is a trade with a stated price — the smile costs his
+laugh for a day, the voice costs his name spoken aloud. Season
+ending: he refuses the final trade (her face for his), and the
+wedding photo ends showing them both smiling.

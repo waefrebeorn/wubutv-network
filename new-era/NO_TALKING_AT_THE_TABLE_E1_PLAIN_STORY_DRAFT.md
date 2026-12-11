@@ -50,3 +50,15 @@ no dialogue at all; every move is an act answered by an act (squeak → saw,
 trick → exposure → saw, laugh → chair carried out). Proof is always a
 positive picture: the phone held up still talking, the chair leaving the
 room. The premise is re-spent in all six units.
+
+## SERIES LAW (2026-12-11 rebuff — WUBUMV/WUBU3D_REBUFFED_STORIES.md §8)
+
+E1 stands as written (the chair-inch economy is E1's form and it is
+corpus-grade). Season law above it: the caption's second line — THE
+LAST ONE SITTING INHERITS THE HOUSE — and the empty chairs stay at
+the table, set with plates, all season: the chairs are the score.
+One thing identical while everything else changes: the mother's
+place is always laid, though she has not sat in it since before the
+rule. Season ending: the last two are an old man and a child; he
+speaks one word — her name — gives the child his chair, and stands
+behind it like a waiter.

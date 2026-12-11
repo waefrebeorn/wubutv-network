@@ -5,12 +5,20 @@ across the episode (Pair Law — one exchange per unit; pairs close by
 8.5s). Transition device: THE MOUTH HANDOFF — every unit ends on a
 SUNG word's onset, never dialogue; the cliff fragment is device and
 is not charged to any word budget.
-Stake: LAURA's credibility with UNC — if she is wrong she is the new
-hire crying wolf; if she is right, the machine is lying — and now so,
-perhaps, is he. (SHOW-1 Chain M1-1 stake, carried and escalated.)
+Stake (story framing rebuilt 2026-12-11 per the rebuff — units and
+lines below unchanged; they carry the new reading without a word
+altered): the machine sang UNC's name in '09 and he never left. His
+mouth moves first in this episode because the machine is not copying
+him — it is PLAYING him, the way it plays any take it owns. LAURA is
+not proving the machine lies; she is proving UNC is a take. If she is
+right, the record refiles him as the singer and the room keeps him
+forever. If she is wrong, her name finishes printing and she is next.
+(SHOW-1 law: the machine sings whatever it hears; a name sung is a
+person kept. Price: PILOT-1 U2. Score: the lyric sheet's margin.)
 Premise spent: the pilot's bridge cliff (PL-5 / F-015) — UNC's mouth
 mirrored the monitor's — escalated: simultaneous → anticipatory →
-causal.
+causal. Read under the law: each escalation is the machine tightening
+its ownership of a take it already holds.
 Bible: palette INK black / CADMIUM yellow-gold / COBALT screen-blue /
 FOREST green accent · light = monitor glow key + one warm practical ·
 camera locked or slow push · texture: slight codec softness,
