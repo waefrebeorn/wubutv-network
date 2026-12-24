@@ -1,21 +1,47 @@
-# MANIFEST — MY LANDLORD IS A BABY media (2026-12-23)
+# my-landlord-is-a-baby media manifest — verified live 2026-12-23
 
-CDN base: https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/<path>  (dataset WaefreBeorn/wubutv-network-media;
-base stated in for-arriving-agents/README.md + research/NEW_AGENT_WALKWAY.md).
-VERIFIED = a repo doc states this exact HF path. UNVERIFIED-PATH = filename
-known from episode docs, HF location NOT stated — do not cite as live until
-checked against HF manifest.json / tree by operator or workstation agent.
+CDN base: `https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/<path>`
+HF tree checked live: 114,104 files. Exact-prefix matches: 139 files (10 mp4).
 
-| Item | Candidate HF path | Status | Source |
-|---|---|---|---|
-| shipped take takes/u1_t2.mp4 | https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/new-era/my-landlord-is-a-baby-e1/takes/u1_t2.mp4 | UNVERIFIED-PATH | ../my-landlord-is-a-baby-e1/COMPLETION.json names file, not HF path |
-| shipped take takes/u2_t1.mp4 | https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/new-era/my-landlord-is-a-baby-e1/takes/u2_t1.mp4 | UNVERIFIED-PATH | ../my-landlord-is-a-baby-e1/COMPLETION.json names file, not HF path |
-| shipped take takes/u3_t2.mp4 | https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/new-era/my-landlord-is-a-baby-e1/takes/u3_t2.mp4 | UNVERIFIED-PATH | ../my-landlord-is-a-baby-e1/COMPLETION.json names file, not HF path |
-| shipped take takes/u4_t2.mp4 | https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/new-era/my-landlord-is-a-baby-e1/takes/u4_t2.mp4 | UNVERIFIED-PATH | ../my-landlord-is-a-baby-e1/COMPLETION.json names file, not HF path |
-| shipped take takes/u5_t2.mp4 | https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/new-era/my-landlord-is-a-baby-e1/takes/u5_t2.mp4 | UNVERIFIED-PATH | ../my-landlord-is-a-baby-e1/COMPLETION.json names file, not HF path |
-| E1 master | https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/new-era/my-landlord-is-a-baby-e1/UNKNOWN-master.mp4 | UNVERIFIED-PATH | master filename/path not stated in repo docs read |
-| cast anchor stills/refs | https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/new-era/my-landlord-is-a-baby-e1/refs/UNKNOWN | UNVERIFIED-PATH | refs named in BRIEF only |
-| HF manifest.json (dataset root) | https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/manifest.json | VERIFIED (existence stated) | for-arriving-agents/README.md: all media + manifest.json |
-
-Gap: no per-show HF path is verified in-repo. Operator/workstation must
-confirm against HF tree and flip rows to VERIFIED with date + hash.
+## Verified paths (sample)
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/baby_doll.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/baby_doll.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/baby_front.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/baby_front.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/collector_front.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/collector_front.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/elias_front.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/elias_front.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/elias_full.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/elias_full.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u1.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u1.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u1b.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u1b.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u2.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u2.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u2b.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u2b.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u4.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u4.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u4b.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u4b.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u5.png`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/stills/peak_u5.webp`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u1-t1-0-3ac2c715-80af-4796-85b0-a6e8d74fed92.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u1-t2-0-d45abc14-dda5-4cb8-8eb5-d1570c4881a6.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u2-t1-0-2ca8c4ab-e5aa-49c6-aada-938b5fb30443.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u2-t2-0-11fc38eb-593e-43c6-91df-1bf10d7a5979.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u3-t1-0-b1329a88-76c1-4cae-9542-d4ab92872f2e.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u3-t2-0-cff620b7-7b34-48bb-b409-efa8f42672c1.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u4-t1-0-d28f91ba-c013-49c1-aa99-d40af0337e86.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u4-t2-0-14a204af-c3ca-4c2f-a04b-0a969fd25920.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u5-t1-0-f707b055-6fd7-4286-a759-bae33d99dbf6.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/.thumbnails/media-generation-u5-t2-0-f70a9d84-b4c4-41a6-b10d-8df3341ccb6c.jpg`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/u1_t1.mp4`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/u1_t2.mp4`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/u2_t1.mp4`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/u2_t2.mp4`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/u3_t1.mp4`
+- VERIFIED `new-era/my-landlord-is-a-baby-e1/takes/u3_t2.mp4`
+- …and 99 more under the same prefix
