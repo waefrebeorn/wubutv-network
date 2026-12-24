@@ -1,3 +1,20 @@
+<!-- PROMPT CONSTRUCTION (2026-12-23, superseded-by-SAUCE-02 where it
+conflicts): every vehicle is built in this order — binds (one job each:
+face / pose / costume+light / composition-ignore-text; real-person
+identity in images only, never described) -> set + named light source ->
+plain-verb action, one visible event -> mouth state -> camera -> ban list
+last. Speaking beat: line quoted TWICE + articulation clause (clear open
+mouth shapes every syllable, visible jaw drop, lips close when the line
+ends), non-speakers "mouth remains closed", never whisper/mumble/hushed/
+softly (this supersedes any whisper delivery note/tag below). Action beat:
+stick-figure plate (no likeness) + binds, mouth closed, end facing camera;
+speaking/action never mixed. Real-camera 7 in every vehicle: named light
+source, focal length, camera position, real human detail/no plastic skin,
+physical movement, camera move with a reason, one grade, never "8K".
+Ban list adds: no watermark, no extra limbs, face unchanged from
+reference; crash-out guest-only, only when it lands. 10s unit = container,
+event inside ~8s + end-state hold. Per-show PRODUCTION_CARD.md carries the
+paste-ready block. -->
 <!-- TEMPLATE ALIGNMENT (2026-12-23, SAUCE/19): this template is the show
 brief form; where it conflicts with newer doctrine, newer wins:
 brainrot register (WUBUMV/WUBU3D_BRAINROT_SLATE.md) governs writing;
@@ -857,8 +874,9 @@ CHAIN: outgoing last frame (harvested after conform) = image 1 ·
   gated PEAK = image 2. Snapshot/resume chaining is NOT a
   continuity mechanism until the video-api lab's specified test is
   run and recorded (Pass 1 F7).
-COMPOSITION_REF (learn-deeply 2026-11-27 — sketch-first class,
-  ESCALATION ONLY): a drawn/blocked composition image whose only
+COMPOSITION_REF (learn-deeply 2026-11-27 — sketch-first class;
+  SAUCE/02: stick-figure plate is the DEFAULT for action beats,
+  escalation-only for speaking beats): a drawn/blocked composition image whose only
   job is framing: ____ / NONE. It carries composition and NO
   identity — nothing in it can drift a face. Used for shots that
   keep failing on staging, never as a default; a unit that needed
@@ -925,8 +943,9 @@ ACTION / SCENE SENTENCES: renderable content only — no staging
   own sentence. A speaking beat with a second action on the
   speaker is split — the action moves to the REACTION entry or
   the next unit — never deleted from the story.)
-DELIVERY_NOTE per line (how THIS line is played — pause / overlap /
-  whisper — lives here, not in the voice spec): ____
+DELIVERY_NOTE per line (how THIS line is played — pause / overlap;
+  NEVER whisper/mumble/hushed/softly per SAUCE/02 — lives here, not
+  in the voice spec): ____
 LINE LEDGER (v3 — per spoken line, beside the SPEECH BLOCK):
   line_move (accuse / deny / dodge / plead / offer / refuse /
   demand / expose / decide / react): ____
@@ -971,7 +990,10 @@ HARVEST RECORD (v6 — the keep-list harvest, DIALOGUE_METHOD
   compression is the HARVEST CUT failure class and needs a
   written showrunner ruling naming what the removal buys):
   ____
-SPEECH BLOCK (last, isolated; one speaker per entry):
+SPEECH BLOCK (last, isolated; one speaker per entry; SAUCE/02:
+  line quoted TWICE + articulation clause — clear open mouth shapes
+  every syllable, visible jaw drop, lips close when the line ends;
+  non-speakers: "mouth remains closed"):
   Rendered per MODEL_SYNTAX (§0). For veo-colon-noquotes:
     NAME (visible trait, delivery): the line
   — no quotation marks anywhere in the prompt; no unison entries
