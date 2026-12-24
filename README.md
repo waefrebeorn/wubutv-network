@@ -1,3 +1,61 @@
+# wubutv-network — the ~ WuBu ~ network
+
+The network repo: shows, episodes, research corpus, station, and the shared
+brain every agent in the network reads. Text and code only — media lives on
+Hugging Face (`WaefreBeorn/wubutv-network-media`).
+
+**Agent landing here? Start at [START_HERE.md](START_HERE.md), then
+[SAUCE/README.md](SAUCE/README.md) and pick your path by task.**
+
+## Table of contents
+- [Read order](#read-order) · [SAUCE index](#sauce-index) ·
+  [Map](#map) · [Rules](#rules) · [Start work](#start-work)
+
+## Read order
+1. [START_HERE.md](START_HERE.md) — walkway by task type.
+2. [SAUCE/README.md](SAUCE/README.md) — WuBu in text; doctrine to decision trees.
+3. [for-arriving-agents/README.md](for-arriving-agents/README.md) — skills,
+   tools, models, learnings for new agents.
+4. [research/AGGREGATE_LEARNING_SYNTHESIS.md](research/AGGREGATE_LEARNING_SYNTHESIS.md)
+   — 664 studied sources distilled; sent stories outrank house lore.
+5. [research/NEW_AGENT_WALKWAY.md](research/NEW_AGENT_WALKWAY.md)
+
+## SAUCE index
+[SAUCE/](SAUCE/README.md) 01 Doctrine · 02 Prompts · 03 QC · 04 Autopsies ·
+05 Synthesis Index · 06 Casting Law · 07 Distribution · 08 Engine/wuBu3D ·
+09 Restart Playbook · 10 Worked Examples · 11 Before/After ·
+12 Decision Trees · 13 Per-MV Lessons · 14 Timeline ·
+15 Plates & Storyboards.
+
+## Map
+- `research/` — corpus, synthesis, lilypads, method files.
+- `musicvideo/`, `music/` — MV work (main MV home is WUBUMV repo).
+- `slate/`, `serials/`, `originals/`, `new-era/`, `relaunch/` — shows.
+- `station/`, `network/`, `channel` files — CHANNEL_GRID.md, station ops.
+- `canon_inbox/`, `continuity/`, `rules/` — canon and standing rules.
+- `tools/`, `labs/`, `agentwork/` — tooling and agent work areas.
+- `tiktok/`, `instagram/`, `threads/`, `outlet/` — distribution surfaces.
+- `archive/` — old eras; read for lessons, not instructions.
+- Root ledgers: EPISODE_LEDGER.md, LEARNING_LOG.md, MANIFEST.md,
+  COHERENCE_CONTRACT.md, HANDOFF_DIRECTOR.md.
+
+## Rules
+- Plain language. Content over money. Research every step, never assume.
+- Text/code only on GitHub; media on HF. Never pay. CPU-first.
+- Push finished work immediately, verify remote. Background machinery OFF
+  unless the user restarts it ([SAUCE/09](SAUCE/09_RESTART_PLAYBOOK.md)).
+- Held pieces / TikTok bans: [SAUCE/07](SAUCE/07_DISTRIBUTION.md).
+
+## Start work
+- **New MV:** go to WUBUMV repo, START_HERE there.
+- **New show/episode:** SAUCE path "Writing a show", then `slate/`.
+- **Research:** SAUCE/05 + synthesis; aggregate learning, not cataloguing.
+- **Engine/wuBu3D:** SAUCE/08; check GitHub before inventing meanings.
+
+---
+
+## Previous README (kept)
+
 # WuBuTV — network repository
 
 **Identity:** WuBuTV. **"B — A Foundation."**
