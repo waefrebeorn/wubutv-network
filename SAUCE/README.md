@@ -39,4 +39,7 @@ Something interesting every 3 seconds. Finish the whole thing, push it,
 verify on the remote, report plainly. Local-only work is invisible work.
 
 ## Routing + precedence (audit fix 2026-12-23)
-See 16_WALKIN_AUDIT.md and ../CURRENT_SLATE.md. Newer SAUCE wins conflicts.
+See [16 Walk-in Audit](16_WALKIN_AUDIT.md), [17 QC Numbers](17_QC_NUMBERS.md),
+[18 Model Routing](18_MODEL_ROUTING.md), [19 Contradiction Sweep](19_CONTRADICTION_SWEEP.md)
+and ../CURRENT_SLATE.md (+ new-era/<show>/PRODUCTION_CARD.md per live show).
+Newer SAUCE wins conflicts. Decide model/machine lane (18) before firing.

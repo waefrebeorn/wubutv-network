@@ -1,3 +1,5 @@
+> **HISTORICAL (2026-12-23 sweep, SAUCE/19):** not current instructions. Live slate = ../CURRENT_SLATE.md (5 new-era shows, 6x10s) — path from repo root: CURRENT_SLATE.md. Do not produce from this doc without operator order.
+
 # MANIFEST
 you share this filesystem, so do NOT wait for me to retransmit bytes. READ THESE PATHS DIRECTLY. Full canon = 52 markdown files, 269,460 bytes, root /home/wubu/wubuwizard/research/master-engine-compendium/WuBuTV
 T1| WRITING_ROOM/CHARACTER_BIBLE.md - Old UNC, ORB-1, the Colonel, every rule

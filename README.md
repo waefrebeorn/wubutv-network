@@ -25,7 +25,9 @@ Hugging Face (`WaefreBeorn/wubutv-network-media`).
 05 Synthesis Index · 06 Casting Law · 07 Distribution · 08 Engine/wuBu3D ·
 09 Restart Playbook · 10 Worked Examples · 11 Before/After ·
 12 Decision Trees · 13 Per-MV Lessons · 14 Timeline ·
-15 Plates & Storyboards.
+15 Plates & Storyboards · 16 Walk-in Audit ·
+17 QC Numbers · 18 Model Routing · 19 Contradiction Sweep.
+Live shows: [CURRENT_SLATE.md](CURRENT_SLATE.md) + `new-era/<show>/PRODUCTION_CARD.md`.
 
 ## Map
 - `research/` — corpus, synthesis, lilypads, method files.

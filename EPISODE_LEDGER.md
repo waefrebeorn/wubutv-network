@@ -1,3 +1,5 @@
+> **HISTORICAL (2026-12-23 sweep, SAUCE/19):** not current instructions. Live slate = ../CURRENT_SLATE.md (5 new-era shows, 6x10s) — path from repo root: CURRENT_SLATE.md. Do not produce from this doc without operator order.
+
 # EPISODE LEDGER — 100-episode WuBu TV network repository
 
 Target: 100 episodes. Standard: 30s / 3 scenes / 1280x720 / `~ WuBu ~` corner bug.

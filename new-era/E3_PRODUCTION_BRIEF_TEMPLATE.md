@@ -1,3 +1,13 @@
+<!-- TEMPLATE ALIGNMENT (2026-12-23, SAUCE/19): this template is the show
+brief form; where it conflicts with newer doctrine, newer wins:
+brainrot register (WUBUMV/WUBU3D_BRAINROT_SLATE.md) governs writing;
+Mouth Test at script lock; dialogue ~30-45 words/10s unit (v9) supersedes
+F-25 script cap; fail-once-then-ship (1+1 refire/unit); prompt path
+SAUCE/02+15, QC numbers SAUCE/17, model/machine routing SAUCE/18,
+distribution SAUCE/07; live slate CURRENT_SLATE.md + per-show
+new-era/<show>/PRODUCTION_CARD.md. Real-person likeness = image only
+(SAUCE/02); invented cast = canon text + refs. -->
+
 # E3 PRODUCTION BRIEF TEMPLATE — v6 (2026-11-19, writing rework landed; v7 authorship rebuild 2026-11-25)
 
 **AUTHORSHIP — HARD RULE (user msg 748, 2026-11-20, STANDING —

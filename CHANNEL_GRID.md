@@ -1,3 +1,5 @@
+> **HISTORICAL (2026-12-23 sweep, SAUCE/19):** not current instructions. Live slate = ../CURRENT_SLATE.md (5 new-era shows, 6x10s) — path from repo root: CURRENT_SLATE.md. Do not produce from this doc without operator order.
+
 # 📡 ~ WUBU ~ TELEVISION — CHANNEL GRID (canonical)
 # One spec per channel. Source: channel-identity-*.md + bumper-scripts-v1.md.
 # Handles are CONCEPT files (not yet registered on X/Twitter).

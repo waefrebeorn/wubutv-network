@@ -6,7 +6,9 @@ Weak agent, strong repo. Follow the path for your task exactly.
 - **Music video from a song** → WUBUMV repo `START_HERE.md`, then
   [SAUCE/README.md](SAUCE/README.md) path 1. Do not build MVs here.
 - **Show / episode / story** → [SAUCE/README.md](SAUCE/README.md) path 3,
-  then `slate/` and the synthesis. Plain plot, brainrot surface, every
+  then [CURRENT_SLATE.md](CURRENT_SLATE.md),
+  the show's `new-era/<show>/PRODUCTION_CARD.md`, its bible in
+  `new-era/shows/`, `new-era/VERDICT_LEDGER.md`, and the synthesis. Plain plot, brainrot surface, every
   line does something, therefore/but beats.
 - **Research a link** → [SAUCE/05](SAUCE/05_SYNTHESIS_INDEX.md); learn how
   it was made, fold into synthesis, push.

@@ -1,3 +1,5 @@
+> **PRECEDENCE (2026-12-23):** production card ../the-big-jar/PRODUCTION_CARD.md + this bible's REBUFFED/BRAINROT blocks (end of file) govern future writing over the story shape below; cast/tokens/format facts stand. Check ../VERDICT_LEDGER.md before planning.
+
 # BIBLE — THE BIG JAR
 
 Written 2026-11-27 (writing loop fold, user msg 1253) — packet First

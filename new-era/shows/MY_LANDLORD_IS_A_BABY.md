@@ -1,3 +1,5 @@
+> **PRECEDENCE (2026-12-23):** production card ../my-landlord-is-a-baby/PRODUCTION_CARD.md + this bible's REBUFFED/BRAINROT blocks (end of file) govern future writing over the story shape below; cast/tokens/format facts stand. Check ../VERDICT_LEDGER.md before planning.
+
 # BIBLE — MY LANDLORD IS A BABY
 
 Written 2026-11-27 (writing loop fold, user msg 1253) — packet First

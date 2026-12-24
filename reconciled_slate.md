@@ -1,3 +1,5 @@
+> **HISTORICAL (2026-12-23 sweep, SAUCE/19):** not current instructions. Live slate = ../CURRENT_SLATE.md (5 new-era shows, 6x10s) — path from repo root: CURRENT_SLATE.md. Do not produce from this doc without operator order.
+
 # Reconciled slate (MovieAgent RECSLATE, 2026-09-29 ~14:08Z) — supersedes THE_100.md
 
 RECSLATE| REC| THE RECONCILED SLATE, WRITTEN TO THE REAL GRID. It supersedes THE_100.md, and the headline is the correction you should care about: THE_100 was
