@@ -32,3 +32,29 @@ fails as reproducible procedure. ~45 issues: 6 critical/blocker, rest high/med.
 Per-project HF media manifests, canonical banners MV-2..19, QC numeric
 thresholds, template alignment, archive of old wubutv README, production
 cards per show, ban list completion MV-31/32.
+
+## Dry test 2026-12-23 (paper only, no generation, after 17/18/19 + cards)
+Walked README -> START_HERE -> CURRENT_SLATE -> production card -> bible ->
+VERDICT_LEDGER -> SAUCE 17/18 for three shows, planning next episode on paper:
+1. THE BIG JAR E2: path works. Card gives cast/format/QC/posting; bible E2
+   button (false-victory face) + rebuffed law found via precedence banner.
+   Gaps: brainrot register text is in WUBUMV, not this repo — walk-in cannot
+   write to register from here alone; E2 script/verdict state UNKNOWN;
+   HF take/master paths UNVERIFIED-PATH in new-era/the-big-jar/MANIFEST.md.
+2. NO TALKING AT THE TABLE E2: path works; silence law + 1-sound budget +
+   chair ledger unambiguous. Gaps: E2 guest identity/token UNKNOWN (casting
+   decision, operator/parent); no verified cast anchor still paths on HF.
+3. MY LANDLORD IS A BABY E2: SCRIPT_E2.md exists, narration-answer rule and
+   Mouth Test clear. Gaps: E1 U6 refusal unresolved in repo (no take, line
+   not reworded) — E2 cannot assume E1 finale state; refusal route for a
+   repeat block needs operator call (bisect/wordless cover/local per 18);
+   baby casting must stay inside child-figure policy lanes.
+## Remaining gaps after this pass (2026-12-23)
+- Per-show HF paths all UNVERIFIED-PATH until checked vs HF manifest/tree.
+- Brainrot slate + rebuffed docs outside repo; copy or link-verbatim needed.
+- Posting account/cadence per show UNKNOWN; channel grid rebuild UNKNOWN
+  (9 vs 10 historical, SAUCE/19).
+- Numeric unknowns: LUFS target, mouth-openness/likeness/ASR thresholds,
+  local denoise/LoRA values, hosted/Slopcannon unit costs.
+- MV canonical banners MV-2..19 + ban list MV-31/32 still open (WUBUMV home).
+- E2 scripts/state for BIG JAR/FACE/TABLE/PETALS UNKNOWN in repo.
