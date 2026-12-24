@@ -37,3 +37,6 @@ Lyrics are the script. Likeness lives in images, never described in text.
 Singing and action are separate takes; cut between them to repair.
 Something interesting every 3 seconds. Finish the whole thing, push it,
 verify on the remote, report plainly. Local-only work is invisible work.
+
+## Routing + precedence (audit fix 2026-12-23)
+See 16_WALKIN_AUDIT.md and ../CURRENT_SLATE.md. Newer SAUCE wins conflicts.
